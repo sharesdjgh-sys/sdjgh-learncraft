@@ -1,5 +1,6 @@
 // 학생용 소개 페이지 데이터
-// - 앱 화면은 실제 LearnCraft에서 AI 답변을 받아 캡처한 이미지입니다 (public/images/landing).
+// - 영상과 캡처는 모두 실제 LearnCraft에서 질문하고 받은 화면입니다
+//   (public/videos/landing, public/images/landing).
 // - 시각 자료 전시의 일부 카드는 앱의 실제 렌더러로 고정 데이터를 그립니다 (AI 호출 없음).
 
 export type LandingScreen = {
@@ -10,167 +11,173 @@ export type LandingScreen = {
   label: string;
 };
 
-export const screens = {
-  answer: {
-    src: "/images/landing/app-answer.webp",
-    width: 2000,
-    height: 1250,
-    alt: "공통수학1 ‘이차함수의 최대, 최소’ 단원에서 최댓값 구하는 법을 질문하고 개념부터 단계로 답변을 받은 LearnCraft 학습 화면",
-    label: "learncraft · 학습",
-  },
-  unit: {
-    src: "/images/landing/app-unit.webp",
-    width: 1800,
-    height: 1204,
-    alt: "교육과정 목차에서 공통수학1 2.2.2 단원을 고르면 단원 학습 목표, 학습 준비 확인, 답변 방식이 나오는 화면",
-    label: "learncraft · 공통수학 1",
-  },
-  levels: {
-    src: "/images/landing/app-levels.webp",
-    width: 1200,
-    height: 840,
-    alt: "빠른 요약, 개념부터, 문제 적용, 원리 탐구 4가지 답변 방식과 단계별 질문 예시 화면",
-    label: "learncraft · 답변 방식",
-  },
-  graph: {
-    src: "/images/landing/app-graph.webp",
-    width: 1200,
-    height: 965,
-    alt: "AI 답변 안에 그려진 y = −x² + 4x + 1 그래프. 꼭짓점 (2, 5), y절편, 대칭축 x = 2가 표시되어 있음",
-    label: "learncraft · 답변 속 그래프",
-  },
-  quiz: {
-    src: "/images/landing/app-quiz.webp",
-    width: 1200,
-    height: 1216,
-    alt: "AI가 낸 확인 문제에 답 −5를 입력하고 힌트 1개를 연 뒤 ‘정답이에요!’ 채점과 풀이가 나온 화면",
-    label: "learncraft · 확인 문제",
-  },
-  notebook: {
-    src: "/images/landing/app-notebook.webp",
-    width: 2000,
-    height: 1250,
-    alt: "과학·사회·수학 답변 3개가 과목과 단원별로 정리된 학습 북마크 화면",
-    label: "learncraft · 학습 북마크",
-  },
-} satisfies Record<string, LandingScreen>;
+export type LandingVideo = {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  label: string;
+  /** 화면 낭독기용 설명 */
+  description: string;
+};
 
-/** 휴대폰(390px) 화면에서 캡처한 같은 장면 */
-export const phoneScreens = {
-  answer: {
-    src: "/images/landing/phone-answer.webp",
-    width: 780,
-    height: 1688,
-    alt: "휴대폰에서 이차함수 최댓값 질문에 개념부터 단계로 답변을 받은 LearnCraft 화면",
-    label: "learncraft",
-  },
-  unit: {
-    src: "/images/landing/phone-unit.webp",
-    width: 780,
-    height: 1688,
-    alt: "휴대폰에서 공통수학1 2.2.2 단원의 학습 목표, 학습 준비 확인, 답변 방식을 보여 주는 화면",
-    label: "learncraft",
-  },
-  notebook: {
-    src: "/images/landing/phone-notebook.webp",
-    width: 780,
-    height: 1688,
-    alt: "휴대폰에서 저장한 답변 3개가 보이는 학습 북마크 화면",
-    label: "learncraft",
-  },
-} satisfies Record<string, LandingScreen>;
-
-function block(language: string, value: unknown) {
-  return ["```" + language, JSON.stringify(value), "```"].join("\n");
+function video(name: string, width: number, height: number, label: string, description: string): LandingVideo {
+  return { src: `/videos/landing/${name}.mp4`, poster: `/videos/landing/${name}.webp`, width, height, label, description };
 }
+
+export const videos = {
+  askDesktop: video(
+    "ask-desktop",
+    1920,
+    1248,
+    "learncraft · 공통수학 1",
+    "이차함수 단원에서 최솟값을 그래프와 함께 알려 달라고 입력하자, 교과서 단원에 맞춘 풀이가 작성되고 꼭짓점이 표시된 그래프가 그려지는 실제 화면 녹화",
+  ),
+  askPhone: video(
+    "ask-phone",
+    780,
+    1688,
+    "learncraft",
+    "휴대폰에서 이차함수 최댓값을 그래프로 보여 달라고 입력하자 풀이가 작성되는 실제 화면 녹화",
+  ),
+  unit: video(
+    "unit",
+    1920,
+    1248,
+    "learncraft · 교육과정",
+    "교과서 목차에서 단원을 고르면 학습 목표와 학습 준비 확인이 나오고, 답변 방식을 바꿀 때마다 질문 예시가 달라지는 실제 화면 녹화",
+  ),
+  easier: video(
+    "easier",
+    1920,
+    1248,
+    "learncraft · 이어서 학습하기",
+    "답변 아래 ‘더 쉽게 설명’을 누르자 쉬운 말과 비유로 다시 설명하는 답변이 작성되는 실제 화면 녹화",
+  ),
+  quiz: video(
+    "quiz",
+    1920,
+    1248,
+    "learncraft · 확인 문제",
+    "‘확인 문제 풀기’로 그래프가 포함된 문제를 받고, 힌트를 연 뒤 답 8을 입력해 ‘정답이에요!’ 채점을 받는 실제 화면 녹화",
+  ),
+  bookmark: video(
+    "bookmark",
+    1920,
+    1248,
+    "learncraft · 학습 북마크",
+    "답변을 북마크한 뒤 학습 북마크로 이동하면 과목·단원별로 정리된 저장 목록이 보이는 실제 화면 녹화",
+  ),
+  phoneUnit: video(
+    "phone-unit",
+    780,
+    1688,
+    "learncraft",
+    "휴대폰에서 목차 시트를 열어 단원을 고르고, 답변 방식을 바꾸면 질문 예시가 달라지는 실제 화면 녹화",
+  ),
+  phoneEasier: video(
+    "phone-easier",
+    780,
+    1688,
+    "learncraft",
+    "휴대폰에서 ‘더 쉽게 설명’을 누르자 시소와 엘리베이터 비유로 다시 설명하는 실제 화면 녹화",
+  ),
+  phoneQuiz: video(
+    "phone-quiz",
+    780,
+    1688,
+    "learncraft",
+    "휴대폰에서 확인 문제를 받고 힌트를 연 뒤 답 6을 입력해 ‘정답이에요!’ 채점을 받는 실제 화면 녹화",
+  ),
+  phoneBookmark: video(
+    "phone-bookmark",
+    780,
+    1688,
+    "learncraft",
+    "휴대폰에서 답변을 북마크하고 아래 메뉴의 학습 북마크로 이동해 저장 목록을 보는 실제 화면 녹화",
+  ),
+} satisfies Record<string, LandingVideo>;
+
+export const graphShot: LandingScreen = {
+  src: "/images/landing/app-graph.webp",
+  width: 1200,
+  height: 965,
+  alt: "AI 답변 안에 그려진 y = −x² + 4x + 1 그래프. 꼭짓점 (2, 5), y절편, 대칭축 x = 2가 표시되어 있음",
+  label: "learncraft · 답변 속 그래프",
+};
 
 export type LandingVisualItem = {
   id: string;
   subject: string;
   label: string;
   caption: string;
-  markdown?: string;
-  image?: { src: string; alt: string; width: number; height: number };
+  image: { src: string; alt: string; width: number; height: number };
 };
 
-export const landingVisuals: LandingVisualItem[] = [
+/** 첫 줄: 크게 보여 줄 그림 */
+export const featuredVisuals: LandingVisualItem[] = [
   {
     id: "map",
     subject: "한국사",
     label: "시대 지도",
-    caption: "“지도로 보여 줘” 한마디에 장수왕의 남진 경로와 평양·한성·충주 고구려비를 지도에 표시해요.",
+    caption: "“지도로 보여 줘” 한마디에 장수왕의 남진 경로와 평양·한성·충주 고구려비를 표시해요.",
     image: {
-      src: "/images/landing/gallery-map.webp",
+      src: "/images/landing/viz-map.webp",
       alt: "5세기 후반 고구려의 전성기와 남진을 나타낸 시대 지도. 평양 천도, 한성 함락, 충주 고구려비가 표시되어 있음",
       width: 1200,
-      height: 745,
+      height: 746,
     },
   },
   {
     id: "illustration",
     subject: "통합과학",
     label: "AI 개념 그림",
-    caption: "“그림으로 설명해 줘”라고 하면 광합성과 세포 호흡의 물질 순환을 한 장의 그림으로 새로 그려요.",
+    caption: "“그림으로 설명해 줘”라고 하면 광합성과 세포 호흡의 순환을 한 장으로 새로 그려요.",
     image: {
-      src: "/images/landing/gallery-illustration.webp",
+      src: "/images/landing/viz-illustration.webp",
       alt: "광합성과 세포 호흡의 물질 순환과 에너지 흐름을 나타낸 AI 생성 개념 그림",
       width: 1200,
-      height: 930,
+      height: 940,
     },
   },
+];
+
+/** 둘째 줄: 같은 크기 카드 */
+export const moreVisuals: LandingVisualItem[] = [
   {
     id: "graph",
     subject: "수학",
     label: "함수 그래프",
-    caption: "식만 보면 헷갈리는 진폭의 차이를 좌표평면 위에서 한눈에 비교해요.",
-    markdown: block("learncraft-graph", {
-      title: "진폭이 다른 두 사인 곡선",
-      xRange: [-0.5, 6.8],
-      yRange: [-2.5, 2.5],
-      curves: [
-        { expression: "sin(x)", label: "y = \\sin x" },
-        { expression: "2*sin(x)", label: "y = 2\\sin x" },
-      ],
-      points: [
-        { x: 1.5708, y: 1, label: "최댓값 1" },
-        { x: 1.5708, y: 2, label: "최댓값 2" },
-      ],
-    }),
+    caption: "진폭이 다른 두 곡선을 한 좌표평면에 겹쳐 비교해요.",
+    image: {
+      src: "/images/landing/viz-sine.webp",
+      alt: "y = sin x와 y = 2 sin x를 한 좌표평면에 그리고 최댓값 1과 2를 표시한 그래프",
+      width: 1200,
+      height: 993,
+    },
   },
   {
     id: "figure",
     subject: "수학",
     label: "기하 도형",
-    caption: "문제 속 직각·길이 조건을 정확한 도형으로 옮겨 무엇이 주어졌는지 바로 봐요.",
-    markdown: block("learncraft-figure", {
-      kind: "diagram",
-      title: "직각삼각형 ABC",
-      description: "B에서 직각인 삼각형 ABC. AB는 3, BC는 4이다.",
-      xRange: [-1, 5],
-      yRange: [-1, 4],
-      shapes: [
-        { type: "polygon", points: [[0, 3], [0, 0], [4, 0]] },
-        { type: "point", at: [0, 3], label: "A" },
-        { type: "point", at: [0, 0], label: "B" },
-        { type: "point", at: [4, 0], label: "C" },
-        { type: "rightAngle", vertex: [0, 0], from: [0, 3], to: [4, 0], size: 0.25 },
-        { type: "text", at: [-0.4, 1.5], text: "3" },
-        { type: "text", at: [2, -0.4], text: "4" },
-      ],
-    }),
+    caption: "문제 속 직각·길이 조건을 정확한 도형으로 옮겨요.",
+    image: {
+      src: "/images/landing/viz-figure.webp",
+      alt: "B에서 직각이고 AB는 3, BC는 4인 직각삼각형 ABC",
+      width: 1116,
+      height: 874,
+    },
   },
   {
-    id: "music",
-    subject: "음악",
-    label: "오선 악보",
-    caption: "장3도와 단3도가 오선 위에서 어떻게 다른지 음 하나 차이로 비교해요.",
-    markdown: block("learncraft-visual", {
-      kind: "music",
-      title: "장3도와 단3도",
-      description: "첫 화음은 도와 미의 장3도, 둘째 화음은 도와 미♭의 단3도입니다. 두 화음은 각각 2분음표입니다.",
-      clef: "treble",
-      time: "4/4",
-      measures: [[{ keys: ["c/4", "e/4"], duration: "h" }, { keys: ["c/4", "eb/4"], duration: "h" }]],
-    }),
+    id: "flow",
+    subject: "통합사회",
+    label: "흐름도",
+    caption: "원인과 결과가 이어지는 과정을 단계별 흐름도로 정리해요.",
+    image: {
+      src: "/images/landing/viz-flow.webp",
+      alt: "수요 증가, 초과 수요 발생, 가격 상승, 공급량 증가와 수요량 감소, 새로운 균형 가격 순으로 이어지는 흐름도",
+      width: 1200,
+      height: 950,
+    },
   },
 ];

@@ -7,7 +7,7 @@ import { FeatureStory } from "./feature-story";
 import { Hero } from "./hero";
 import { LandingInstallButton } from "./landing-install-button";
 import { Reveal, ScrollLitText, ScrollProgressBar } from "./scroll-kit";
-import { VisualScroller } from "./visual-scroller";
+import { VisualShowcase } from "./visual-showcase";
 import styles from "./landing.module.css";
 
 const manifestoLines = [
@@ -21,7 +21,7 @@ const manifestoLines = [
 const compareRows: Array<{ label: string; generic: string; ours: string }> = [
   { label: "설명 범위", generic: "배우지 않은 공식도 섞여요", ours: "우리 학교 교과서 단원 안에서" },
   { label: "설명 수준", generic: "매번 말로 요청해야 해요", ours: "4단계 선택 + 더 쉽게·더 깊게" },
-  { label: "시각 자료", generic: "대부분 글로만 설명해요", ours: "그래프·지도·도형·악보 자동 첨부" },
+  { label: "시각 자료", generic: "대부분 글로만 설명해요", ours: "그래프·지도·도형·흐름도를 그려 줘요" },
   { label: "이해 확인", generic: "문제를 따로 부탁해야 해요", ours: "확인 문제·단계별 힌트·즉시 채점" },
   { label: "복습", generic: "채팅 목록에 흩어져요", ours: "과목·단원별 북마크와 오답 노트" },
   { label: "기록", generic: "대화가 계속 쌓여요", ours: "일반 대화는 서버에 남기지 않아요" },
@@ -56,7 +56,7 @@ export function StudentLanding() {
       </a>
 
       <header className={cn(styles.header, "fixed inset-x-0 top-0 z-50")}>
-        <div className="mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-6 px-5 sm:px-8">
+        <div className={cn(styles.shell, "flex h-16 items-center justify-between gap-6")}>
           <Logo />
           <Link
             href="/login"
@@ -75,10 +75,10 @@ export function StudentLanding() {
 
         <FeatureStory />
 
-        <VisualScroller />
+        <VisualShowcase />
 
         {/* 범용 AI와 비교 */}
-        <section aria-labelledby="compare-title" className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-36">
+        <section aria-labelledby="compare-title" className={cn(styles.shell, styles.compareLayout, "py-24 sm:py-36")}>
           <Reveal>
             <p className={cn(styles.eyebrow, "text-brand")}>한눈에 비교</p>
             <h2 id="compare-title" className={cn(styles.sectionTitle, "mt-4")}>
@@ -88,7 +88,7 @@ export function StudentLanding() {
             </h2>
           </Reveal>
 
-          <div className={cn(styles.compareTable, "mt-12 sm:mt-16")}>
+          <div className={styles.compareTable}>
             <div className={styles.compareHead} aria-hidden="true">
               <span />
               <span>범용 AI</span>
@@ -124,7 +124,7 @@ export function StudentLanding() {
 
         {/* 약속 */}
         <section aria-labelledby="promise-title" className="border-t border-line bg-surface">
-          <div className="mx-auto max-w-[1180px] px-5 py-24 sm:px-8 sm:py-32">
+          <div className={cn(styles.shell, "py-24 sm:py-32")}>
             <Reveal>
               <p className={cn(styles.eyebrow, "text-brand")}>믿고 쓸 수 있도록</p>
               <h2 id="promise-title" className={cn(styles.sectionTitle, "mt-4")}>
@@ -152,7 +152,7 @@ export function StudentLanding() {
         {/* 마무리 */}
         <section className={styles.finale}>
           <div className={styles.finaleGlow} aria-hidden="true" />
-          <div className="relative mx-auto max-w-[1180px] px-5 py-28 text-center sm:px-8 sm:py-40">
+          <div className={cn(styles.shell, "relative py-28 text-center sm:py-40")}>
             <Reveal>
               <h2 className={cn(styles.displayTitle, "mx-auto text-white")}>
                 오늘 막힌 것 하나,
@@ -178,7 +178,7 @@ export function StudentLanding() {
       </main>
 
       <footer className="bg-[#0b0c18] pb-10 pt-12 text-[.84rem] text-white/55">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap px-5 sm:px-8 items-center justify-between gap-6">
+        <div className={cn(styles.shell, "flex flex-wrap items-center justify-between gap-6")}>
           <div className="flex flex-wrap items-center gap-3.5">
             <span className="flex h-11 items-center rounded-[12px] bg-white px-3">
               <Image src="/images/sdj-school-logo.webp" alt="서대전여자고등학교" width={177} height={28} className="h-7 w-auto" />

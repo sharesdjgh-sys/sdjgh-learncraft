@@ -57,10 +57,12 @@ export function Reveal({
   children,
   className,
   delay = 0,
+  style,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
+  style?: CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
@@ -86,7 +88,7 @@ export function Reveal({
       ref={ref}
       data-shown={shown}
       className={cn(styles.reveal, className)}
-      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties}
+      style={{ ...style, "--reveal-delay": `${delay}ms` } as CSSProperties}
     >
       {children}
     </div>

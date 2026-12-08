@@ -1,5 +1,13 @@
 /* ───────── 기본 ───────── */
 
+/* 화면 폭을 넓게 쓰는 공통 컨테이너 */
+.shell {
+  width: 100%;
+  max-width: 1760px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 4.5rem);
+}
+
 .page {
   background: #fbfbff;
   color: var(--ink);
@@ -123,15 +131,69 @@
   }
 }
 
+.heroGrid {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 3.5rem;
+  padding-top: clamp(3.5rem, 8vh, 6rem);
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+}
+@media (min-width: 1024px) {
+  .heroGrid {
+    min-height: calc(100dvh - 4rem);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: clamp(2.5rem, 4vw, 5rem);
+  }
+}
+
+.heroTitle {
+  font-size: clamp(2.5rem, 3.6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.055em;
+}
+
 .heroStage {
   --tilt: 1;
-  perspective: 1800px;
+  perspective: 2200px;
 }
 .heroTilt {
-  transform-origin: 50% 0%;
-  transform: rotateX(calc(var(--tilt) * 22deg)) scale(calc(1 - var(--tilt) * 0.06));
+  transform-origin: 0% 50%;
+  transform: rotateY(calc(var(--tilt) * -9deg)) rotateX(calc(var(--tilt) * 3deg));
   will-change: transform;
-  animation: heroIn 1.1s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (max-width: 1023px) {
+  .heroTilt {
+    transform: none;
+  }
+}
+
+.liveDot {
+  position: relative;
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #ef4444;
+}
+.liveDot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 2px solid rgba(239, 68, 68, 0.35);
+  animation: livePulse 1.6s ease-out infinite;
+}
+@keyframes livePulse {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
 }
 
 .appWindow {
@@ -164,6 +226,15 @@
   background: rgba(247, 247, 252, 0.9);
   padding: 0 1rem;
 }
+.chromeLabel {
+  margin-left: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-4);
+}
 .chromeDot {
   width: 0.65rem;
   height: 0.65rem;
@@ -171,14 +242,6 @@
   background: #dcdbe8;
 }
 
-.bob {
-  animation: bob 1.8s ease-in-out infinite;
-}
-@keyframes bob {
-  50% {
-    transform: translateY(4px);
-  }
-}
 
 /* ───────── 한 단어씩 켜지는 문장 ───────── */
 
@@ -280,8 +343,30 @@
   transition-delay: 0.08s;
 }
 
+.storyGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.74fr) minmax(0, 1.26fr);
+  align-items: center;
+  gap: clamp(2.5rem, 4vw, 5rem);
+}
+.storyTitle {
+  font-size: clamp(1.9rem, 2.7vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
 .storyStage {
-  height: min(40rem, calc(100dvh - 9rem));
+  position: relative;
+  height: calc(100dvh - 9rem);
+}
+/* 모든 단계가 같은 비율(녹화 화면 1920×1248)·같은 크기로 보이도록 고정 */
+.stageFrame {
+  width: min(100%, calc((100dvh - 9rem - 2.6rem) * 1920 / 1248));
+}
+.stageBox {
+  position: relative;
+  aspect-ratio: 1920 / 1248;
+  background: #fff;
 }
 
 .storyPanel {
@@ -302,16 +387,6 @@
   transform: none;
 }
 
-.storyScreen {
-  width: fit-content;
-  max-width: 100%;
-}
-.storyScreenImage {
-  width: auto !important;
-  max-width: 100%;
-  max-height: calc(min(40rem, 100dvh - 9rem) - 2.6rem);
-}
-
 .panelGlow {
   position: absolute;
   inset: 8% 4%;
@@ -320,58 +395,86 @@
   filter: blur(30px);
 }
 
-/* ───────── 가로 전시장 ───────── */
+/* ───────── 그림 전시(벤토) ───────── */
 
-.gallerySection {
-  --gallery: 0;
+.showcase {
   position: relative;
+  overflow: hidden;
   background: #0d0e1d;
   color: #fff;
 }
-.galleryAurora {
+.showcaseAurora {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(40rem 26rem at calc(15% + var(--gallery) * 60%) 20%, rgba(124, 92, 255, 0.32), transparent 70%),
-    radial-gradient(34rem 24rem at calc(85% - var(--gallery) * 50%) 90%, rgba(56, 189, 248, 0.18), transparent 70%);
+    radial-gradient(46rem 30rem at 12% 8%, rgba(124, 92, 255, 0.3), transparent 70%),
+    radial-gradient(40rem 28rem at 92% 92%, rgba(56, 189, 248, 0.16), transparent 70%);
   pointer-events: none;
 }
-.galleryTrack {
-  will-change: transform;
+.showcaseRow {
+  display: grid;
+  gap: 1rem;
 }
-.galleryCard {
+@media (min-width: 1024px) {
+  /* 두 그림의 높이가 같아지도록 각자의 가로세로 비율만큼 폭을 나눔 */
+  .showcaseRow {
+    display: flex;
+    gap: 1.25rem;
+  }
+  .showcaseFeatured {
+    flex: var(--aspect) 1 0;
+    min-width: 0;
+  }
+}
+.showcaseCard {
+  margin: 0;
   display: flex;
-  width: min(84vw, 540px);
-  flex-shrink: 0;
   flex-direction: column;
   overflow: hidden;
   border-radius: 22px;
   background: #fff;
   color: var(--ink);
-  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 30px 70px -28px rgba(0, 0, 0, 0.6);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
 }
-.galleryRender {
-  display: flex;
-  height: min(52dvh, 440px);
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  padding: 0.75rem 1rem;
+.showcaseCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 40px 80px -28px rgba(0, 0, 0, 0.7);
 }
-.galleryRender > * {
-  width: 100%;
-  max-height: 100%;
-}
-.galleryMeter {
-  height: 100%;
-  border-radius: 999px;
+/* 모바일은 그림 원래 비율, 세 장이 나란히 놓이는 화면부터는 같은 크기 */
+.showcaseBox {
+  position: relative;
+  aspect-ratio: var(--aspect);
   background: #fff;
-  transform: scaleX(calc(0.08 + var(--gallery) * 0.92));
-  transform-origin: left;
+}
+@media (min-width: 768px) {
+  .showcaseBox {
+    aspect-ratio: 5 / 4;
+  }
+}
+.showcaseCaption {
+  flex: 1;
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.25rem 1.15rem;
 }
 
 /* ───────── 비교표 ───────── */
 
+.compareLayout {
+  display: grid;
+  gap: 3rem;
+}
+@media (min-width: 1024px) {
+  .compareLayout {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.45fr);
+    align-items: start;
+    gap: clamp(3rem, 5vw, 6rem);
+  }
+  .compareLayout > :first-child {
+    position: sticky;
+    top: 7rem;
+  }
+}
 .compareTable {
   border-top: 2px solid var(--ink);
 }
@@ -428,7 +531,7 @@
 @media (prefers-reduced-motion: reduce) {
   .heroIn,
   .heroTilt,
-  .bob {
+  .liveDot::after {
     animation: none;
   }
   .heroTilt {

@@ -1,57 +1,59 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type { LandingScreen } from "./landing-data";
 import styles from "./landing.module.css";
 
-/** 실제 LearnCraft 화면 캡처를 브라우저 창 모양 틀에 담아 보여 줍니다. */
-export function AppScreen({
-  shot,
-  sizes,
-  preload = false,
-  className,
-  imageClassName,
+/** 실제 화면을 담는 틀: 브라우저 창(window) 또는 휴대폰(phone) */
+export function DeviceFrame({
   variant = "window",
+  label,
+  className,
+  children,
 }: {
-  shot: LandingScreen;
-  sizes: string;
-  preload?: boolean;
-  className?: string;
-  imageClassName?: string;
   variant?: "window" | "phone";
+  label?: string;
+  className?: string;
+  children: ReactNode;
 }) {
   if (variant === "phone") {
-    return (
-      <figure className={cn(styles.phoneFrame, "m-0", className)}>
-        <Image
-          src={shot.src}
-          alt={shot.alt}
-          width={shot.width}
-          height={shot.height}
-          sizes={sizes}
-          preload={preload}
-          className={cn("block h-auto w-full", imageClassName)}
-        />
-      </figure>
-    );
+    return <div className={cn(styles.phoneFrame, className)}>{children}</div>;
   }
-
   return (
-    <figure className={cn(styles.appWindow, "m-0", className)}>
+    <div className={cn(styles.appWindow, className)}>
       <div className={styles.appChrome} aria-hidden="true">
         <span className={styles.chromeDot} />
         <span className={styles.chromeDot} />
         <span className={styles.chromeDot} />
-        <span className="ml-3 truncate text-[.74rem] font-semibold text-ink-4">{shot.label}</span>
+        {label && <span className={styles.chromeLabel}>{label}</span>}
       </div>
+      {children}
+    </div>
+  );
+}
+
+/** 실제 LearnCraft 화면 캡처 이미지 */
+export function AppScreen({
+  shot,
+  sizes,
+  className,
+  imageClassName,
+}: {
+  shot: LandingScreen;
+  sizes: string;
+  className?: string;
+  imageClassName?: string;
+}) {
+  return (
+    <DeviceFrame label={shot.label} className={className}>
       <Image
         src={shot.src}
         alt={shot.alt}
         width={shot.width}
         height={shot.height}
         sizes={sizes}
-        preload={preload}
         className={cn("block h-auto w-full", imageClassName)}
       />
-    </figure>
+    </DeviceFrame>
   );
 }
