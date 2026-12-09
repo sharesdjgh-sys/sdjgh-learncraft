@@ -7,16 +7,17 @@ import { Comparison } from "./comparison";
 import { FeatureStory } from "./feature-story";
 import { Hero } from "./hero";
 import { PencilCursor } from "./pencil-cursor";
+import { LandingNavigation } from "./landing-navigation";
 import { LandingInstallButton } from "./landing-install-button";
 import { Reveal, ScrollIntroText, ScrollProgressBar } from "./scroll-kit";
 import { VisualShowcase } from "./visual-showcase";
 import styles from "./landing.module.css";
 
 const manifestoLines = [
-  { text: "AI에게 물어봤는데, 오히려 더 헷갈린 적 있나요?" },
-  { text: "설명은 길고 어렵고, 아직 안 배운 내용까지 나오니까요." },
+  { text: "AI는 많은 것을 알지만, 내가 어디까지 배웠는지는 몰라요." },
+  { text: "그래서 설명이 길고 어렵고, 안 배운 내용까지 나오죠." },
   { text: "LearnCraft는 내가 배우는 교과서와 학년을 기준으로,", accent: true },
-  { text: "우리가 이해할 수 있는 수준으로 설명해요.", accent: true },
+  { text: "우리가 쉽게 이해할 수 있는 방법으로 설명해요.", accent: true },
 ];
 
 const questions = [
@@ -34,12 +35,7 @@ export function StudentLanding() {
       <header className={styles.header}>
         <div className={cn(styles.shell, styles.headerInner)}>
           <Logo />
-          <nav className={styles.headerNav} aria-label="소개 페이지 메뉴">
-            <a href="#how-it-works">공부하는 방법</a>
-            <a href="#visuals">그림으로 보기</a>
-            <a href="#comparison">무엇이 다른가요?</a>
-            <a href="#getting-started">처음이라면</a>
-          </nav>
+          <LandingNavigation />
           <Link href="/login" className={styles.headerLogin}>로그인 <ArrowUpRight size={14} aria-hidden="true" /></Link>
         </div>
         <ScrollProgressBar />

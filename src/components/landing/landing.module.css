@@ -24,9 +24,14 @@
 .skipLink:focus { top: 1rem; }
 .header { position: fixed; inset: 0 0 auto; z-index: 50; background: #faf9f6ed; backdrop-filter: blur(18px); border-bottom: 1px solid #29253f12; }
 .headerInner { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
-.headerNav { display: flex; align-items: center; gap: 2rem; font-size: .86rem; font-weight: 600; color: var(--ink-3); }
-.headerNav a { transition: color .2s; }
-.headerNav a:hover { color: var(--brand); }
+.headerNav { display: flex; align-items: center; gap: 1.6rem; }
+.headerNavLink { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .4rem 0; color: var(--ink-3); font-size: .83rem; font-weight: 600; white-space: nowrap; transition: color .2s; }
+.headerNavIcon { display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; }
+.headerNavIcon img { display: block; max-width: none; object-fit: contain; }
+.headerNavLink:hover { color: var(--brand); }
+/* Slight emphasis without changing text width as the active section changes. */
+.headerNavLink[aria-current="location"] { color: var(--brand-dark); text-shadow: .25px 0 currentColor; }
+@media (prefers-reduced-motion: reduce) { .headerNavLink { transition: none; } }
 .headerLogin { display: inline-flex; min-height: 42px; gap: .65rem; align-items: center; padding: 0 1.15rem; border-radius: 50px; background: var(--ink); color: white; font-size: .83rem; font-weight: 700; transition: background .2s, transform .2s; }
 .headerLogin:hover { background: var(--brand-dark); transform: translateY(-1px); }
 .progressBar { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; }
@@ -277,7 +282,9 @@
   .galleryHint { display: none; }
   .gettingStarted { gap: 2.5rem; }
   .finaleGraphic { transform: scale(.8); transform-origin: right; }
-  .headerNav { gap: 1.2rem; font-size: .77rem; }
+  .headerNav { gap: .45rem; }
+  .headerNavLink { width: 46px; height: 46px; padding: 0; }
+  .headerNavLabel { display: none; }
 }
 @media (max-width: 639px) {
   .headerInner { height: 64px; gap: .5rem; }
