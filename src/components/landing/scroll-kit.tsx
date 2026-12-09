@@ -95,6 +95,29 @@ export function Reveal({
   );
 }
 
+/** Draw one marker stroke when the highlighted words are actually visible. */
+export function TextMarkerSweep({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLSpanElement>(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    element.dataset.sweep = "pending";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < .6) return;
+      element.dataset.sweep = "shown";
+      observer.disconnect();
+    }, { threshold: .6, rootMargin: "0px 0px -56px 0px" });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      delete element.dataset.sweep;
+    };
+  }, []);
+
+  return <span ref={ref} className={styles.textMarkerSweep}>{children}</span>;
+}
+
 /** 페이지 맨 위 읽기 진행 막대 */
 export function ScrollProgressBar() {
   const barRef = useRef<HTMLDivElement>(null);
@@ -150,7 +173,7 @@ export function ScrollIntroText({ lines }: { lines: Array<{ text: string; accent
   return (
     <section id="why-learncraft" ref={sectionRef} aria-labelledby="intro-title" className={styles.introSection}>
       <div className={styles.introContent}>
-        <h2 id="intro-title" className={styles.introEyebrow}>LearnCraft의 생각</h2>
+        <h2 id="intro-title" className={styles.introEyebrow}>우리에게 LearnCraft가 필요한 진짜 이유</h2>
         <p ref={textRef} className={styles.introText}>
           {lines.map(({ text, accent }, index) => (
             <span key={text} className={cn(styles.introLine, accent && styles.introAccent)}

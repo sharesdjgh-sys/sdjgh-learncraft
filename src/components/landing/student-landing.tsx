@@ -8,7 +8,9 @@ import { FeatureStory } from "./feature-story";
 import { Hero } from "./hero";
 import { LandingNavigation } from "./landing-navigation";
 import { LandingInstallButton } from "./landing-install-button";
-import { Reveal, ScrollIntroText, ScrollProgressBar } from "./scroll-kit";
+import { LearningPath } from "./learning-path";
+import { LandingScrollSnap } from "./landing-scroll-snap";
+import { Reveal, ScrollIntroText, ScrollProgressBar, TextMarkerSweep } from "./scroll-kit";
 import { VisualShowcase } from "./visual-showcase";
 import styles from "./landing.module.css";
 
@@ -28,7 +30,8 @@ const questions = [
 
 export function StudentLanding() {
   return (
-    <div className={cn(styles.page, "min-h-dvh")}>
+    <div data-landing-page className={cn(styles.page, "min-h-dvh")}>
+      <LandingScrollSnap />
       <a href="#main" className={styles.skipLink}>본문으로 건너뛰기</a>
       <header className={styles.header}>
         <div className={cn(styles.shell, styles.headerInner)}>
@@ -44,7 +47,7 @@ export function StudentLanding() {
 
         <ScrollIntroText lines={manifestoLines} />
 
-        <section className={styles.learningBridgeSection} aria-labelledby="bridge-title">
+        <section id="learning-flow" className={styles.learningBridgeSection} aria-labelledby="bridge-title">
           <div className={cn(styles.shell, styles.learningBridge)}>
             <Reveal className={styles.bridgeArt}>
               <span className={styles.artOrbit} aria-hidden="true" />
@@ -54,15 +57,9 @@ export function StudentLanding() {
             </Reveal>
             <Reveal className={styles.bridgeCopy}>
               <p className={styles.eyebrow}>혼자 공부해도, 혼자 막히지 않게</p>
-              <h2 id="bridge-title" className={styles.sectionTitle}>‘알 것 같아’에서,<br />‘혼자 풀 수 있어’까지.</h2>
+              <h2 id="bridge-title" className={styles.sectionTitle}>‘알 것 같아’에서,<br />‘<TextMarkerSweep>혼자 풀 수 있어</TextMarkerSweep>’까지.</h2>
               <p className={styles.bridgeDescription}>내 학년과 과목, 공부할 단원을 고른 뒤 궁금한 것을 물어보세요.<br className="hidden sm:block" /> 확인 문제로 이해를 점검하고, 필요한 설명은 저장해 다시 꺼내 보세요.</p>
-              <ol className={styles.learningPath}>
-                <li><span>01</span><strong>학년·과목 고르기</strong><small>내가 공부할 과목부터</small></li>
-                <li><span>02</span><strong>단원 고르기</strong><small>교과서 목차에서 선택</small></li>
-                <li><span>03</span><strong>궁금한 내용 묻기</strong><small>어려우면 더 쉽게</small></li>
-                <li><span>04</span><strong>확인 문제 풀기</strong><small>힌트로 이해를 점검</small></li>
-                <li><span>05</span><strong>북마크로 복습</strong><small>저장한 설명 다시 보기</small></li>
-              </ol>
+              <LearningPath />
             </Reveal>
           </div>
         </section>

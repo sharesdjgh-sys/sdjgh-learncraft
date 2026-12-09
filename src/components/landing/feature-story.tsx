@@ -2,7 +2,7 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppScreen, DeviceFrame } from "./app-screen";
 import { AppVideo } from "./app-video";
@@ -11,49 +11,60 @@ import { Reveal, useScrollProgress } from "./scroll-kit";
 import styles from "./landing.module.css";
 
 type Step = {
-  key: string; label: string; title: string; body: string;
-  question: string; watch: string; points: string[];
+  key: string; label: string; title: [string, string];
+  body: Array<{ text: string; emphasis: string }>;
+  question: string; points: string[];
   video?: LandingVideo; phoneVideo?: LandingVideo;
   selection?: string[];
 };
 const steps: Step[] = [
   {
-    key: "textbook", label: "학년·과목·단원 고르기", title: "내 학년과 과목부터, 오늘 공부할 단원까지.",
-    body: "먼저 내 학년과 공부할 과목을 골라요. 그다음 우리 학교 교과서 목차에서 단원을 선택해요. 학습 목표와 질문 예시를 확인하면, 무엇부터 물어볼지 정하기 쉬워져요.",
+    key: "textbook", label: "학년·과목·단원 고르기", title: ["내 학년과 과목부터,", "오늘 공부할 단원까지."],
+    body: [
+      { text: "내 학년과 과목을 고른 뒤, ", emphasis: "교과서 목차에서 단원을 선택해요." },
+      { text: "무엇부터 물어볼지 막막하다면 ", emphasis: "학습 목표와 질문 예시부터 살펴보세요." },
+    ],
     question: "내가 배우는 내용으로 시작하고 싶어.",
-    watch: "학년 → 교과·수강 과목 → 단원을 고르는 순서를 확인해 보세요.",
     points: ["우리 학교 교과서 목차", "질문이 막막할 땐 예시부터"],
     selection: ["학년", "과목", "단원"],
     video: videos.selection, phoneVideo: videos.phoneSelection,
   },
   {
-    key: "question", label: "질문하고 이해하기", title: "고른 단원에서, 궁금한 것부터.",
-    body: "단원을 고른 뒤 질문창에 궁금한 내용을 적어요. 무엇을 물어볼지 막막하면 질문 예시로 시작해도 좋아요. 설명이 어렵다면 ‘더 쉽게 설명’으로 다시 물어보세요.",
+    key: "question", label: "질문하고 이해하기", title: ["고른 단원에서,", "궁금한 것부터."],
+    body: [
+      { text: "궁금한 내용을 직접 적거나 ", emphasis: "질문 예시로 시작해 보세요." },
+      { text: "설명이 어렵다면 ", emphasis: "‘더 쉽게 설명’으로 다시 물어보세요." },
+    ],
     question: "이 부분이 왜 이렇게 되는지 모르겠어.",
-    watch: "선택한 단원에서 질문을 입력하고 답변을 받는 과정을 보세요.",
     points: ["직접 질문하거나 예시로 시작", "4가지 답변 방식과 쉬운 재설명"],
     video: videos.askDesktop, phoneVideo: videos.askPhone,
   },
   {
-    key: "visual", label: "그림으로 이해하기", title: "글로 안 풀리면, 그림으로.",
-    body: "식만 봐서는 감이 오지 않을 때, 그래프를 함께 요청해 보세요. 꼭짓점과 대칭축이 어디인지 눈으로 짚어볼 수 있어요.",
+    key: "visual", label: "그림으로 이해하기", title: ["글로 안 풀리면,", "그림으로."],
+    body: [
+      { text: "식만 봐서는 감이 오지 않을 때, ", emphasis: "그래프를 함께 요청해 보세요." },
+      { text: "꼭짓점과 대칭축을 짚으며 ", emphasis: "식과 그림을 연결해 이해해요." },
+    ],
     question: "이 식은 어떤 모양의 그래프야?",
-    watch: "식과 그래프의 꼭짓점·대칭축을 함께 확인해 보세요.",
     points: ["설명과 그림을 한 화면에서", "그래프·지도·도형·흐름도"],
   },
   {
-    key: "quiz", label: "직접 확인하기", title: "알 것 같다면, 한 문제.",
-    body: "방금 배운 내용으로 확인 문제를 풀어봐요. 막히면 힌트를 열고, 답을 입력한 뒤 채점과 풀이를 확인해요.",
+    key: "quiz", label: "직접 확인하기", title: ["알 것 같다면,", "한 문제."],
+    body: [
+      { text: "방금 배운 내용으로 ", emphasis: "확인 문제를 직접 풀어봐요." },
+      { text: "막히면 힌트를 열고, ", emphasis: "채점과 풀이로 이해를 점검해요." },
+    ],
     question: "진짜 이해한 건지 확인하고 싶어.",
-    watch: "힌트를 열고 답을 입력하면 채점 결과가 나와요.",
     points: ["필요한 만큼 단계별 힌트", "바로 확인하는 채점과 풀이"],
     video: videos.quiz, phoneVideo: videos.phoneQuiz,
   },
   {
-    key: "review", label: "다시 꺼내 보기", title: "좋은 설명은, 내 북마크에.",
-    body: "다시 보고 싶은 답변을 저장해 두세요. 과목과 단원별로 찾아보고, 그림이 담긴 PDF로도 꺼내볼 수 있어요.",
+    key: "review", label: "다시 꺼내 보기", title: ["좋은 설명은,", "내 북마크에."],
+    body: [
+      { text: "다시 보고 싶은 설명은 ", emphasis: "북마크에 저장해 두세요." },
+      { text: "과목·단원별로 찾거나 ", emphasis: "그림이 담긴 PDF로 꺼내 보세요." },
+    ],
     question: "이 설명, 시험 전에 다시 보고 싶어.",
-    watch: "저장한 답변이 학습 북마크에 모이는 과정을 보세요.",
     points: ["과목·단원별 정리와 검색", "북마크와 PDF로 복습"],
     video: videos.bookmark, phoneVideo: videos.phoneBookmark,
   },
@@ -63,9 +74,10 @@ function StepText({ index }: { index: number }) {
   const step = steps[index];
   return (
     <div className={styles.stepCopy}>
+      <div className={styles.stepHeading}>
       <p className={styles.stepNumber}><span>0{index + 1}</span> {step.label}</p>
       <p className={styles.studentQuestion}>“{step.question}”</p>
-      <h3 className={styles.storyTitle}>{step.title}</h3>
+      <h3 className={styles.storyTitle}>{step.title[0]}<br /><span>{step.title[1]}</span></h3>
       {step.selection && (
         <ol className={styles.selectionSequence} aria-label="학습 범위 선택 순서">
           {step.selection.map((label, index) => (
@@ -73,7 +85,10 @@ function StepText({ index }: { index: number }) {
           ))}
         </ol>
       )}
-      <p className={styles.stepBody}>{step.body}</p>
+      </div>
+      <div className={styles.stepBody}>{step.body.map(({ text, emphasis }) => (
+        <p key={emphasis}>{text}<strong>{emphasis}</strong></p>
+      ))}</div>
       <ul className={styles.stepPoints}>{step.points.map(point => (
         <li key={point}><Check size={15} aria-hidden="true" />{point}</li>
       ))}</ul>
@@ -86,7 +101,7 @@ function StepMedia({ step, active, mobile = false }: { step: Step; active: boole
     <figure className={styles.stepFigure}>
       {mobile ? (
         step.phoneVideo ? (
-          <DeviceFrame variant="phone" className="mx-auto max-w-[270px]">
+          <DeviceFrame variant="phone" className="mx-auto max-w-[340px]">
             <AppVideo video={step.phoneVideo} active={active} />
           </DeviceFrame>
         ) : <AppScreen shot={graphShot} sizes="92vw" />
@@ -98,10 +113,6 @@ function StepMedia({ step, active, mobile = false }: { step: Step; active: boole
           </div>
         </DeviceFrame>
       )}
-      <figcaption className={styles.watchCaption}>
-        <span><ArrowUpRight size={14} aria-hidden="true" /> 여기 보세요</span>
-        {step.watch}
-      </figcaption>
     </figure>
   );
 }
@@ -109,9 +120,17 @@ function StepMedia({ step, active, mobile = false }: { step: Step; active: boole
 function PinnedStory() {
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const [playingStep, setPlayingStep] = useState(-1);
   useScrollProgress(sectionRef, progress => {
-    setActive(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
-    sectionRef.current?.style.setProperty("--story", progress.toFixed(4));
+    // Match each horizontal scene to its existing vertical snap position.
+    const position = Math.max(0, Math.min(steps.length - 1, progress * steps.length - .1));
+    setActive(Math.round(position));
+    // Pause recordings during travel; decode only the scene that has landed.
+    const bounds = sectionRef.current?.getBoundingClientRect();
+    const visible = bounds && bounds.top < window.innerHeight * .45 && bounds.bottom > 0;
+    setPlayingStep(visible && Math.abs(position - Math.round(position)) < .015 ? Math.round(position) : -1);
+    sectionRef.current?.style.setProperty("--story-position", position.toFixed(5));
+    sectionRef.current?.style.setProperty("--story-completion", ((position + 1) / steps.length).toFixed(5));
   });
 
   function jumpTo(index: number) {
@@ -123,41 +142,40 @@ function PinnedStory() {
   }
 
   return (
-    <section ref={sectionRef} className={styles.pinnedStory} aria-label="다섯 단계 학습 안내">
+    <section ref={sectionRef} data-horizontal-story className={styles.pinnedStory} aria-label="다섯 단계 학습 안내">
       {steps.map((step, index) => (
-        <span key={step.key} className={styles.storySnapPoint} aria-hidden="true"
+        <span key={step.key} data-snap-point className={styles.storySnapPoint} aria-hidden="true"
           style={{ "--snap-position": (index + 0.1) / steps.length } as CSSProperties} />
       ))}
       <div className={styles.storySticky}>
         <div className={styles.shell}>
           <nav className={styles.storyNav} aria-label="학습 단계 바로 보기">
             {steps.map((step, index) => (
-              <button type="button" key={step.key} aria-current={active === index ? "step" : undefined}
+              <button type="button" key={step.key} aria-current={active === index ? "step" : undefined} aria-controls={`learning-step-${step.key}`}
                 onClick={() => jumpTo(index)} className={cn(styles.storyNavItem, active === index && styles.storyNavActive)}>
                 <span>0{index + 1}</span>{step.label}
               </button>
             ))}
           </nav>
-          <div className={styles.storyGrid}>
-            <div className={styles.storyCopyStack}>
+          <div className={styles.storyViewport}>
+            <div className={styles.storyTrack}>
               {steps.map((step, index) => (
-                <div key={step.key} className={cn(styles.storyText, index === active && styles.storyTextShown)}
+                <article id={`learning-step-${step.key}`} key={step.key} className={cn(styles.storySlide, styles.storyGrid)} data-copy-ready={index === playingStep}
                   aria-hidden={index !== active} inert={index !== active}>
                   <StepText index={index} />
-                </div>
-              ))}
-            </div>
-            <div className={styles.storyStage}>
-              <div className={styles.panelGlow} aria-hidden="true" />
-              {steps.map((step, index) => (
-                <div key={step.key} className={cn(styles.storyPanel, index === active && styles.storyPanelShown, index < active && styles.storyPanelPast)}
-                  aria-hidden={index !== active} inert={index !== active}>
-                  <StepMedia step={step} active={index === active} />
-                </div>
+                  <div className={styles.storyStage}>
+                    <div className={styles.panelGlow} aria-hidden="true" />
+                    <div className={styles.storyMedia}><StepMedia step={step} active={index === playingStep} /></div>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
-          <p className={styles.storyScrollHint}>스크롤하면 다음 단계로 이어져요 <ArrowDown size={13} aria-hidden="true" /></p>
+          <div className={styles.storyJourney}>
+            <p className={styles.storyScrollHint}>스크롤하면 옆으로 이어져요 <ArrowRight size={13} aria-hidden="true" /></p>
+            <div className={styles.storyJourneyLine} aria-hidden="true"><span /></div>
+            <span className={styles.storyCount}>0{active + 1}<span> / 05</span></span>
+          </div>
         </div>
       </div>
     </section>
