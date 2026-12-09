@@ -148,15 +148,18 @@ export function ScrollIntroText({ lines }: { lines: Array<{ text: string; accent
   }, []);
 
   return (
-    <section id="why-learncraft" ref={sectionRef} aria-label="LearnCraft를 만든 이유" className={styles.introSection}>
-      <p ref={textRef} className={styles.introText}>
-        {lines.map(({ text, accent }, index) => (
-          <span key={text} className={cn(styles.introLine, accent && styles.introAccent)}
-            style={{ "--line-delay": index < 2 ? "0ms" : "1800ms" } as CSSProperties}>
-            {text}{index < lines.length - 1 ? " " : null}
-          </span>
-        ))}
-      </p>
+    <section id="why-learncraft" ref={sectionRef} aria-labelledby="intro-title" className={styles.introSection}>
+      <div className={styles.introContent}>
+        <h2 id="intro-title" className={styles.introEyebrow}>LearnCraft의 생각</h2>
+        <p ref={textRef} className={styles.introText}>
+          {lines.map(({ text, accent }, index) => (
+            <span key={text} className={cn(styles.introLine, accent && styles.introAccent)}
+              style={{ "--line-delay": index < 2 ? "0ms" : "1800ms" } as CSSProperties}>
+              {text}{index < lines.length - 1 ? " " : null}
+            </span>
+          ))}
+        </p>
+      </div>
     </section>
   );
 }

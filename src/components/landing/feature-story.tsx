@@ -14,23 +14,25 @@ type Step = {
   key: string; label: string; title: string; body: string;
   question: string; watch: string; points: string[];
   video?: LandingVideo; phoneVideo?: LandingVideo;
+  selection?: string[];
 };
 const steps: Step[] = [
   {
-    key: "textbook", label: "단원 고르기", title: "오늘 배운 그 단원부터.",
-    body: "학년과 과목을 고르고 교과서 목차에서 단원을 찾아요. 학습 목표를 확인한 뒤, 배운 내용에 맞춰 질문할 수 있어요.",
-    question: "어디부터 물어봐야 하지?",
-    watch: "단원을 고르면 학습 목표와 질문 예시가 나와요.",
+    key: "textbook", label: "학년·과목·단원 고르기", title: "내 학년과 과목부터, 오늘 공부할 단원까지.",
+    body: "먼저 내 학년과 공부할 과목을 골라요. 그다음 우리 학교 교과서 목차에서 단원을 선택해요. 학습 목표와 질문 예시를 확인하면, 무엇부터 물어볼지 정하기 쉬워져요.",
+    question: "내가 배우는 내용으로 시작하고 싶어.",
+    watch: "학년 → 교과·수강 과목 → 단원을 고르는 순서를 확인해 보세요.",
     points: ["우리 학교 교과서 목차", "질문이 막막할 땐 예시부터"],
-    video: videos.unit, phoneVideo: videos.phoneUnit,
+    selection: ["학년", "과목", "단원"],
+    video: videos.selection, phoneVideo: videos.phoneSelection,
   },
   {
-    key: "level", label: "내 수준에 맞추기", title: "모르겠으면, 더 쉽게.",
-    body: "빠른 요약부터 원리 탐구까지 설명 방식을 골라요. 답변이 어렵다면 ‘더 쉽게 설명’으로 한 번 더 물어보세요.",
-    question: "읽어도 모르겠어. 조금만 쉽게!",
-    watch: "‘더 쉽게 설명’을 누른 뒤 달라지는 설명을 보세요.",
-    points: ["4가지 답변 방식", "비유로 쉽게, 원리까지 깊게"],
-    video: videos.easier, phoneVideo: videos.phoneEasier,
+    key: "question", label: "질문하고 이해하기", title: "고른 단원에서, 궁금한 것부터.",
+    body: "단원을 고른 뒤 질문창에 궁금한 내용을 적어요. 무엇을 물어볼지 막막하면 질문 예시로 시작해도 좋아요. 설명이 어렵다면 ‘더 쉽게 설명’으로 다시 물어보세요.",
+    question: "이 부분이 왜 이렇게 되는지 모르겠어.",
+    watch: "선택한 단원에서 질문을 입력하고 답변을 받는 과정을 보세요.",
+    points: ["직접 질문하거나 예시로 시작", "4가지 답변 방식과 쉬운 재설명"],
+    video: videos.askDesktop, phoneVideo: videos.askPhone,
   },
   {
     key: "visual", label: "그림으로 이해하기", title: "글로 안 풀리면, 그림으로.",
@@ -64,6 +66,13 @@ function StepText({ index }: { index: number }) {
       <p className={styles.stepNumber}><span>0{index + 1}</span> {step.label}</p>
       <p className={styles.studentQuestion}>“{step.question}”</p>
       <h3 className={styles.storyTitle}>{step.title}</h3>
+      {step.selection && (
+        <ol className={styles.selectionSequence} aria-label="학습 범위 선택 순서">
+          {step.selection.map((label, index) => (
+            <li key={label}><span>{index + 1}</span>{label}</li>
+          ))}
+        </ol>
+      )}
       <p className={styles.stepBody}>{step.body}</p>
       <ul className={styles.stepPoints}>{step.points.map(point => (
         <li key={point}><Check size={15} aria-hidden="true" />{point}</li>
@@ -171,6 +180,7 @@ function StackedStory() {
   );
 }
 
+/** Lead with written guidance; the adjacent recording illustrates each step. */
 export function FeatureStory() {
   return (
     <section id="how-it-works" aria-labelledby="story-title" className={styles.storySection}>
@@ -179,7 +189,7 @@ export function FeatureStory() {
           <p className={styles.eyebrow}>나에게 맞는 공부의 순서</p>
           <h2 id="story-title" className={styles.sectionTitle}>질문 하나에서,<br /><span className={styles.accentText}>내가 아는 것</span> 하나로.</h2>
         </Reveal>
-        <p className={styles.sectionDescription}>단원을 고르는 순간부터 시험 전 복습까지.<br />실제 LearnCraft 화면으로 따라가 보세요.</p>
+        <p className={styles.sectionDescription}>학년·과목·단원 선택부터 질문과 복습까지.<br />단계별 설명과 실제 화면으로 살펴보세요.</p>
       </div>
       <PinnedStory />
       <StackedStory />

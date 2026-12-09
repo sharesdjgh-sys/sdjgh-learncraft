@@ -40,6 +40,20 @@ export const videos = {
     "learncraft",
     "휴대폰에서 이차함수 최댓값을 그래프로 보여 달라고 입력하자 풀이가 작성되는 실제 화면 녹화",
   ),
+  selection: video(
+    "selection-tour",
+    1280,
+    832,
+    "learncraft · 학년·과목·단원 선택",
+    "1학년을 선택한 뒤 교과 목록에서 수학, 수강 과목에서 공통수학 1을 고르고 교과서 목차의 이차함수의 최대, 최소 단원으로 들어가는 실제 PC 화면 녹화",
+  ),
+  phoneSelection: video(
+    "phone-selection-tour",
+    390,
+    844,
+    "learncraft · 학년·과목·단원 선택",
+    "휴대폰의 수강 과목 선택 창에서 1학년과 수학, 공통수학 1을 고른 뒤 학습 주제 선택에서 이차함수의 최대, 최소 단원으로 들어가는 실제 화면 녹화",
+  ),
   unit: video(
     "unit",
     1920,

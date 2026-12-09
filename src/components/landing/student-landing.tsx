@@ -6,7 +6,6 @@ import { cn } from "@/lib/utils";
 import { Comparison } from "./comparison";
 import { FeatureStory } from "./feature-story";
 import { Hero } from "./hero";
-import { PencilCursor } from "./pencil-cursor";
 import { LandingNavigation } from "./landing-navigation";
 import { LandingInstallButton } from "./landing-install-button";
 import { Reveal, ScrollIntroText, ScrollProgressBar } from "./scroll-kit";
@@ -30,7 +29,6 @@ const questions = [
 export function StudentLanding() {
   return (
     <div className={cn(styles.page, "min-h-dvh")}>
-      <PencilCursor />
       <a href="#main" className={styles.skipLink}>본문으로 건너뛰기</a>
       <header className={styles.header}>
         <div className={cn(styles.shell, styles.headerInner)}>
@@ -46,23 +44,27 @@ export function StudentLanding() {
 
         <ScrollIntroText lines={manifestoLines} />
 
-        <section className={cn(styles.shell, styles.learningBridge)} aria-labelledby="bridge-title">
-          <Reveal className={styles.bridgeArt}>
-            <span className={styles.artOrbit} aria-hidden="true" />
-            <Image src="/images/landing/learning-notebook.webp" alt="" width={1000} height={1000}
-              sizes="(max-width: 639px) 75vw, 360px" className={styles.notebookArt} />
-            <span className={styles.artSticker}>배운 것을, 내 것으로.</span>
-          </Reveal>
-          <Reveal className={styles.bridgeCopy}>
-            <p className={styles.eyebrow}>혼자 공부해도, 혼자 막히지 않게</p>
-            <h2 id="bridge-title" className={styles.sectionTitle}>답만 읽고 넘기기엔,<br />내 공부니까.</h2>
-            <p className={styles.bridgeDescription}>모르는 걸 묻는 순간부터 다시 풀어보는 순간까지.<br className="hidden sm:block" /> LearnCraft는 그 사이를 함께해요.</p>
-            <ol className={styles.learningPath}>
-              <li><span>01</span><strong>내 말로 묻고</strong><small>교과서 단원에서 출발</small></li>
-              <li><span>02</span><strong>내 속도로 이해하고</strong><small>쉬운 설명과 시각 자료</small></li>
-              <li><span>03</span><strong>내 것으로 만들기</strong><small>확인 문제와 북마크</small></li>
-            </ol>
-          </Reveal>
+        <section className={styles.learningBridgeSection} aria-labelledby="bridge-title">
+          <div className={cn(styles.shell, styles.learningBridge)}>
+            <Reveal className={styles.bridgeArt}>
+              <span className={styles.artOrbit} aria-hidden="true" />
+              <Image src="/images/landing/learning-notebook.webp" alt="" width={1000} height={1000}
+                sizes="(max-width: 639px) 75vw, 360px" className={styles.notebookArt} />
+              <span className={styles.artSticker}>묻고, 풀고, 다시 보고.</span>
+            </Reveal>
+            <Reveal className={styles.bridgeCopy}>
+              <p className={styles.eyebrow}>혼자 공부해도, 혼자 막히지 않게</p>
+              <h2 id="bridge-title" className={styles.sectionTitle}>‘알 것 같아’에서,<br />‘혼자 풀 수 있어’까지.</h2>
+              <p className={styles.bridgeDescription}>내 학년과 과목, 공부할 단원을 고른 뒤 궁금한 것을 물어보세요.<br className="hidden sm:block" /> 확인 문제로 이해를 점검하고, 필요한 설명은 저장해 다시 꺼내 보세요.</p>
+              <ol className={styles.learningPath}>
+                <li><span>01</span><strong>학년·과목 고르기</strong><small>내가 공부할 과목부터</small></li>
+                <li><span>02</span><strong>단원 고르기</strong><small>교과서 목차에서 선택</small></li>
+                <li><span>03</span><strong>궁금한 내용 묻기</strong><small>어려우면 더 쉽게</small></li>
+                <li><span>04</span><strong>확인 문제 풀기</strong><small>힌트로 이해를 점검</small></li>
+                <li><span>05</span><strong>북마크로 복습</strong><small>저장한 설명 다시 보기</small></li>
+              </ol>
+            </Reveal>
+          </div>
         </section>
 
         <FeatureStory />

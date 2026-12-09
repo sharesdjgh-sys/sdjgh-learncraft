@@ -1,21 +1,37 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import styles from "./landing.module.css";
+import { usePathname } from "next/navigation";
+import styles from "./pencil-cursor.module.css";
 
 type InkPoint = { x: number; y: number; time: number; start: boolean };
 const INK_LIFETIME = 360;
 const INK_LENGTH = 160;
 
+
+// Editing, drawing and dragging tools need their native interaction feedback.
+function usesNativeCursor(target: Element) {
+  if (target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), video, audio, iframe, canvas, dialog[open], button:disabled, [aria-disabled="true"], [role="slider"], [data-native-cursor]')) return true;
+  for (let element: Element | null = target; element; element = element.parentElement) {
+    if (element instanceof HTMLElement || element instanceof SVGElement) {
+      const cursor = element.style.cursor;
+      if (cursor && !["auto", "default", "pointer"].includes(cursor)) return true;
+    }
+    if (Array.from(element.classList).some(name => /(?:^|:)cursor-(?:grab|grabbing|crosshair|move|text|vertical-text|not-allowed|wait|progress|zoom-in|zoom-out|(?:[a-z]+-)?resize)$/.test(name))) return true;
+  }
+  return false;
+}
+
 /** A mirrored logo pencil with a tapered color ribbon, inspired by the supplied reference. */
 export function PencilCursor() {
+  const pathname = usePathname();
   const cursorRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const cursor = cursorRef.current;
     const canvas = trailRef.current;
-    const surface = cursor?.parentElement;
+    const surface = document.body;
     if (!cursor || !canvas || !surface) return;
     const context = canvas.getContext("2d");
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -41,6 +57,7 @@ export function PencilCursor() {
     const hide = () => {
       cursor.dataset.visible = "false";
       delete surface.dataset.pencilCursor;
+      surface.classList.remove(styles.activeSurface);
       clearInk();
     };
     const draw = (now: number) => {
@@ -48,7 +65,7 @@ export function PencilCursor() {
       const target = document.elementFromPoint(x, y);
       if (!mouseActive || !target || !surface.contains(target) ||
         !images.every(image => image.complete && image.naturalWidth > 0) ||
-        target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), video, dialog[open], button:disabled, [aria-disabled="true"]')) {
+        usesNativeCursor(target)) {
         moved = false;
         hide();
         return;
@@ -58,6 +75,7 @@ export function PencilCursor() {
       cursor.dataset.interactive = String(!!target.closest('a, button, summary, [role="button"]'));
       cursor.dataset.visible = "true";
       surface.dataset.pencilCursor = "active";
+      surface.classList.add(styles.activeSurface);
       if (moved && !motion.matches && context) {
         const last = points.at(-1);
         const distance = last ? Math.hypot(x - last.x, y - last.y) : 0;
@@ -141,6 +159,8 @@ export function PencilCursor() {
     const motionChange = () => { clearInk(); schedule(); };
     document.addEventListener("pointermove", move, { passive: true });
     document.addEventListener("pointerdown", move, { passive: true });
+    document.addEventListener("pointerover", move, { passive: true });
+    document.addEventListener("focusin", blur);
     document.addEventListener("pointerout", leave, { passive: true });
     document.addEventListener("scroll", scroll, { passive: true, capture: true });
     window.addEventListener("blur", blur);
@@ -152,6 +172,8 @@ export function PencilCursor() {
       hide();
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerdown", move);
+      document.removeEventListener("pointerover", move);
+      document.removeEventListener("focusin", blur);
       document.removeEventListener("pointerout", leave);
       document.removeEventListener("scroll", scroll, true);
       window.removeEventListener("blur", blur);
@@ -159,7 +181,7 @@ export function PencilCursor() {
       motion.removeEventListener("change", motionChange);
       images.forEach(image => image.removeEventListener("load", schedule));
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <>

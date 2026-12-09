@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import localFont from "next/font/local";
 import { PwaProvider } from "@/components/pwa/pwa-provider";
 import { PwaInstallAction } from "@/components/pwa/pwa-install-action";
+import { PencilCursor } from "@/components/layout/pencil-cursor";
 import { MobilePortraitGuard } from "@/components/layout/mobile-portrait-guard";
 import { SsoSessionGuard } from "@/components/auth/sso-session-guard";
 import "katex/dist/katex.min.css";
@@ -66,7 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko" data-scroll-behavior="smooth" className={pretendard.variable}>
-      <body><PwaProvider>{children}<SsoSessionGuard /><PwaInstallAction promptOnly /><MobilePortraitGuard /></PwaProvider></body>
+      <body><PencilCursor /><PwaProvider>{children}<SsoSessionGuard /><PwaInstallAction promptOnly /><MobilePortraitGuard /></PwaProvider></body>
     </html>
   );
 }

@@ -1,0 +1,22 @@
+/* Show an actual page-rendered cursor only after a mouse event and successful image loading. */
+.pencilCursor { position: fixed; top: 0; left: 0; width: 40px; height: 40px; z-index: 1000; pointer-events: none; opacity: 0; }
+.pencilCursor[data-visible="true"] { opacity: 1; }
+.pencilCursor img { transform: scaleX(-1); position: absolute; inset: 0; width: 40px; height: 40px; pointer-events: none; user-select: none; }
+
+
+
+.activeSurface, .activeSurface * { cursor: none !important; }
+
+.pencilTrail { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 999; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .pencilTrail { display: none; } }
+
+.pencilSparkle { position: absolute; left: -1px; top: 21px; width: 14px; height: 14px; opacity: 0; pointer-events: none; transform-origin: center; }
+.pencilCursor[data-interactive="true"] .pencilSparkle { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .pencilCursor[data-visible="true"][data-interactive="true"] .pencilSparkle { animation: pencilTwinkle 1.8s ease-in-out infinite; }
+}
+@keyframes pencilTwinkle {
+  0%, 100% { opacity: .65; transform: scale(.82) rotate(-8deg); filter: drop-shadow(0 0 0 transparent); }
+  45% { opacity: 1; transform: scale(1.1) rotate(8deg); filter: drop-shadow(0 0 2px #ffe9a0b3); }
+  70% { opacity: .85; transform: scale(.94) rotate(0deg); filter: drop-shadow(0 0 1px #ffe9a066); }
+}

@@ -1,0 +1,64 @@
+{
+  "source": "Actual local LearnCraft UI, authorized development login",
+  "capture": "Compositor JPEG frames with timestamps; no live encoding",
+  "frameOrderCorrections": 13,
+  "composition": "Actual UI, 1.35× close-up returning to full view; logo pencil composited along recorded input trajectories at 60fps without cursor trails",
+  "cuts": [
+    {
+      "reason": "Remove loading wait",
+      "from": 9.102,
+      "to": 11.569953203201294
+    },
+    {
+      "reason": "Remove loading wait",
+      "from": 13.985,
+      "to": 17.053385019302368
+    }
+  ],
+  "cues": [
+    {
+      "label": "1학년",
+      "time": 1.725
+    },
+    {
+      "label": "교과 선택국어",
+      "time": 3.348
+    },
+    {
+      "label": "수학",
+      "time": 5.205
+    },
+    {
+      "label": "수강 과목을 선택하세요",
+      "time": 6.878
+    },
+    {
+      "label": "공통수학 118개 주제",
+      "time": 9.102
+    },
+    {
+      "label": "course-loading-start",
+      "time": 9.102
+    },
+    {
+      "label": "course-loaded",
+      "time": 9.102
+    },
+    {
+      "label": "2.2.2이차함수의 최대, 최소",
+      "time": 11.517046796798706
+    },
+    {
+      "label": "unit-loading-start",
+      "time": 11.517046796798706
+    },
+    {
+      "label": "unit-loaded",
+      "time": 11.517046796798706
+    }
+  ],
+  "file": "selection-tour.mp4",
+  "poster": "selection-tour.webp",
+  "width": 1280,
+  "height": 832
+}
