@@ -123,36 +123,40 @@ export function ScrollProgressBar() {
   return <div ref={barRef} className={styles.progressBar} aria-hidden="true" />;
 }
 
-/** 스크롤에 맞춰 한 단어씩 불이 켜지는 문장 무대 */
-export function ScrollLitText({ lines }: { lines: Array<{ text: string; accent?: boolean }> }) {
+/** 도착하면 공감 두 줄과 답변 두 줄을 한 번씩 보여주는 소개. */
+export function ScrollIntroText({ lines }: { lines: Array<{ text: string; accent?: boolean }> }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const words = lines.flatMap((line, lineIndex) =>
-    line.text.split(" ").map((word, wordIndex) => ({ word, accent: line.accent, lineIndex, first: wordIndex === 0 })),
-  );
+  const textRef = useRef<HTMLParagraphElement>(null);
 
-  useScrollProgress(sectionRef, (progress) => {
-    // 앞뒤 여백을 두고 0.1~0.85 구간에서 문장이 모두 켜지도록 보정
-    const eased = Math.min(1, Math.max(0, (progress - 0.1) / 0.75));
-    sectionRef.current?.style.setProperty("--lit", eased.toFixed(4));
-  });
+  useEffect(() => {
+    const section = sectionRef.current;
+    const text = textRef.current;
+    if (!section || !text) return;
+    // Keep server-rendered copy readable without JavaScript.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    section.dataset.reveal = "pending";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      section.dataset.reveal = "shown";
+      observer.disconnect();
+    }, { threshold: 0.35, rootMargin: "0px 0px -12% 0px" });
+    observer.observe(text);
+    return () => {
+      observer.disconnect();
+      delete section.dataset.reveal;
+    };
+  }, []);
 
   return (
-    <section ref={sectionRef} aria-label="LearnCraft를 만든 이유" className={styles.litSection}>
-      <div className={styles.litSticky}>
-        <p className={styles.litText} style={{ "--n": words.length } as CSSProperties}>
-          {words.map(({ word, accent, lineIndex, first }, index) => (
-            <span key={index}>
-              {first && lineIndex > 0 ? <br /> : index > 0 ? " " : null}
-              <span
-                className={cn(styles.litWord, accent && styles.litAccent)}
-                style={{ "--i": index } as CSSProperties}
-              >
-                {word}
-              </span>
-            </span>
-          ))}
-        </p>
-      </div>
+    <section id="why-learncraft" ref={sectionRef} aria-label="LearnCraft를 만든 이유" className={styles.introSection}>
+      <p ref={textRef} className={styles.introText}>
+        {lines.map(({ text, accent }, index) => (
+          <span key={text} className={cn(styles.introLine, accent && styles.introAccent)}
+            style={{ "--line-delay": index < 2 ? "0ms" : "1800ms" } as CSSProperties}>
+            {text}{index < lines.length - 1 ? " " : null}
+          </span>
+        ))}
+      </p>
     </section>
   );
 }

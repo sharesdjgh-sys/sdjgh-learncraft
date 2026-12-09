@@ -1,196 +1,129 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, ChevronRight, CircleAlert, Gauge, Minus, ShieldCheck, type LucideIcon } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BookOpenText, Check, ChevronRight, Plus } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
+import { Comparison } from "./comparison";
 import { FeatureStory } from "./feature-story";
 import { Hero } from "./hero";
+import { PencilCursor } from "./pencil-cursor";
 import { LandingInstallButton } from "./landing-install-button";
-import { Reveal, ScrollLitText, ScrollProgressBar } from "./scroll-kit";
+import { Reveal, ScrollIntroText, ScrollProgressBar } from "./scroll-kit";
 import { VisualShowcase } from "./visual-showcase";
 import styles from "./landing.module.css";
 
 const manifestoLines = [
-  { text: "ChatGPT도, Gemini도 똑똑해요." },
-  { text: "하지만 아직 안 배운 공식으로 풀고," },
-  { text: "글만 길게 늘어놓고, 대화가 쌓이면 사라지죠." },
-  { text: "LearnCraft는 처음부터 우리 학교 교과서와", accent: true },
-  { text: "공부하는 흐름에 맞춰 만들었어요.", accent: true },
+  { text: "AI에게 물어봤는데, 오히려 더 헷갈린 적 있나요?" },
+  { text: "설명은 길고 어렵고, 아직 안 배운 내용까지 나오니까요." },
+  { text: "LearnCraft는 내가 배우는 교과서와 학년을 기준으로,", accent: true },
+  { text: "우리가 이해할 수 있는 수준으로 설명해요.", accent: true },
 ];
 
-const compareRows: Array<{ label: string; generic: string; ours: string }> = [
-  { label: "설명 범위", generic: "배우지 않은 공식도 섞여요", ours: "우리 학교 교과서 단원 안에서" },
-  { label: "설명 수준", generic: "매번 말로 요청해야 해요", ours: "4단계 선택 + 더 쉽게·더 깊게" },
-  { label: "시각 자료", generic: "대부분 글로만 설명해요", ours: "그래프·지도·도형·흐름도를 그려 줘요" },
-  { label: "이해 확인", generic: "문제를 따로 부탁해야 해요", ours: "확인 문제·단계별 힌트·즉시 채점" },
-  { label: "복습", generic: "채팅 목록에 흩어져요", ours: "과목·단원별 북마크와 오답 노트" },
-  { label: "기록", generic: "대화가 계속 쌓여요", ours: "일반 대화는 서버에 남기지 않아요" },
-];
-
-const promises: Array<{ title: string; body: string; icon: LucideIcon }> = [
-  {
-    title: "AI도 틀릴 수 있어요",
-    body: "시험 정답과 채점 기준은 학교 공식 해설과 담당 선생님 안내가 우선이에요. 답이 다르면 조건과 풀이를 비교해 보고 선생님께 물어보세요.",
-    icon: CircleAlert,
-  },
-  {
-    title: "일반 대화는 서버에 남기지 않아요",
-    body: "내가 직접 저장한 북마크·오답·성찰만 남아요. 나의 학습 기록과 분석은 나에게만 보여요.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "하루 질문 횟수가 정해져 있어요",
-    body: "모두가 안정적으로 쓸 수 있도록 하루 질문 횟수가 있어요. 남은 횟수는 학습 화면에서 언제든 확인할 수 있어요.",
-    icon: Gauge,
-  },
+const questions = [
+  { title: "처음인데, 뭘 물어보면 좋을까요?", body: "로그인한 뒤 학년·과목·단원을 골라 보세요. 학습 화면의 질문 예시로 시작해도 좋아요. ‘이 개념을 쉽게 설명해 줘’처럼 지금 궁금한 것을 편하게 적어보세요." },
+  { title: "설명이 너무 어렵거나 답이 이상하면요?", body: "어려운 설명은 ‘더 쉽게 설명’으로 다시 물어보세요. AI는 틀릴 수 있으니 중요한 답은 교과서와 학교 공식 해설을 함께 확인해 주세요. 채점 기준은 담당 선생님 안내가 우선이에요." },
+  { title: "휴대폰에서도 쓸 수 있나요?", body: "네. 휴대폰 브라우저에서도 이용할 수 있어요. 홈 화면에 추가하면 앱처럼 열 수 있고, iPhone은 Safari의 공유 메뉴에서 ‘홈 화면에 추가’를 선택하면 돼요." },
+  { title: "나중에 다시 보려면 어떻게 하나요?", body: "답변의 북마크 버튼을 눌러 직접 저장해 주세요. 학습 북마크에서 과목과 단원별로 찾아볼 수 있어요. 하루에 질문할 수 있는 남은 횟수는 학습 화면에서 확인할 수 있어요." },
 ];
 
 export function StudentLanding() {
   return (
     <div className={cn(styles.page, "min-h-dvh")}>
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
-      >
-        본문으로 건너뛰기
-      </a>
-
-      <header className={cn(styles.header, "fixed inset-x-0 top-0 z-50")}>
-        <div className={cn(styles.shell, "flex h-16 items-center justify-between gap-6")}>
+      <PencilCursor />
+      <a href="#main" className={styles.skipLink}>본문으로 건너뛰기</a>
+      <header className={styles.header}>
+        <div className={cn(styles.shell, styles.headerInner)}>
           <Logo />
-          <Link
-            href="/login"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4.5 text-[.86rem] font-bold text-white transition-colors hover:bg-brand-dark"
-          >
-            로그인
-          </Link>
+          <nav className={styles.headerNav} aria-label="소개 페이지 메뉴">
+            <a href="#how-it-works">공부하는 방법</a>
+            <a href="#visuals">그림으로 보기</a>
+            <a href="#comparison">무엇이 다른가요?</a>
+            <a href="#getting-started">처음이라면</a>
+          </nav>
+          <Link href="/login" className={styles.headerLogin}>로그인 <ArrowUpRight size={14} aria-hidden="true" /></Link>
         </div>
         <ScrollProgressBar />
       </header>
 
-      <main id="main" className="pt-16">
+      <main id="main" className={styles.main}>
         <Hero />
 
-        <ScrollLitText lines={manifestoLines} />
+        <ScrollIntroText lines={manifestoLines} />
+
+        <section className={cn(styles.shell, styles.learningBridge)} aria-labelledby="bridge-title">
+          <Reveal className={styles.bridgeArt}>
+            <span className={styles.artOrbit} aria-hidden="true" />
+            <Image src="/images/landing/learning-notebook.webp" alt="" width={1000} height={1000}
+              sizes="(max-width: 639px) 75vw, 360px" className={styles.notebookArt} />
+            <span className={styles.artSticker}>배운 것을, 내 것으로.</span>
+          </Reveal>
+          <Reveal className={styles.bridgeCopy}>
+            <p className={styles.eyebrow}>혼자 공부해도, 혼자 막히지 않게</p>
+            <h2 id="bridge-title" className={styles.sectionTitle}>답만 읽고 넘기기엔,<br />내 공부니까.</h2>
+            <p className={styles.bridgeDescription}>모르는 걸 묻는 순간부터 다시 풀어보는 순간까지.<br className="hidden sm:block" /> LearnCraft는 그 사이를 함께해요.</p>
+            <ol className={styles.learningPath}>
+              <li><span>01</span><strong>내 말로 묻고</strong><small>교과서 단원에서 출발</small></li>
+              <li><span>02</span><strong>내 속도로 이해하고</strong><small>쉬운 설명과 시각 자료</small></li>
+              <li><span>03</span><strong>내 것으로 만들기</strong><small>확인 문제와 북마크</small></li>
+            </ol>
+          </Reveal>
+        </section>
 
         <FeatureStory />
-
         <VisualShowcase />
+        <Comparison />
 
-        {/* 범용 AI와 비교 */}
-        <section aria-labelledby="compare-title" className={cn(styles.shell, styles.compareLayout, "py-24 sm:py-36")}>
+        <section id="getting-started" className={cn(styles.shell, styles.gettingStarted)} aria-labelledby="start-title">
           <Reveal>
-            <p className={cn(styles.eyebrow, "text-brand")}>한눈에 비교</p>
-            <h2 id="compare-title" className={cn(styles.sectionTitle, "mt-4")}>
-              그냥 AI 말고,
-              <br />
-              <span className={styles.gradientText}>공부용 AI</span>가 필요한 이유.
-            </h2>
+            <p className={styles.eyebrow}>준비는 간단해요</p>
+            <h2 id="start-title" className={styles.sectionTitle}>처음이어도,<br />이렇게 시작해요.</h2>
+            <ol className={styles.startSteps}>
+              <li><span>1</span><div><strong>학교 계정으로 로그인</strong><p>학교에서 받은 학번 또는 아이디를 준비해요.</p></div></li>
+              <li><span>2</span><div><strong>오늘 공부할 단원 선택</strong><p>학년과 과목을 고르고 교과서 목차를 찾아요.</p></div></li>
+              <li><span>3</span><div><strong>궁금한 것 하나 질문</strong><p>어디서 막혔는지 한 문장으로 시작하면 돼요.</p></div></li>
+            </ol>
+            <Link href="/login" className={styles.textLink}>내 단원으로 시작하기 <ArrowRight size={16} aria-hidden="true" /></Link>
           </Reveal>
-
-          <div className={styles.compareTable}>
-            <div className={styles.compareHead} aria-hidden="true">
-              <span />
-              <span>범용 AI</span>
-              <span className="text-brand-dark">LearnCraft</span>
-            </div>
-            <dl>
-              {compareRows.map((row, index) => (
-                <Reveal key={row.label} delay={index * 70}>
-                  <div className={styles.compareRow}>
-                    <dt className="text-[.84rem] font-bold text-ink-4">{row.label}</dt>
-                    <dd className="flex items-start gap-2 text-[.92rem] leading-6 text-ink-4">
-                      <Minus size={16} className="mt-1 shrink-0 text-ink-5" aria-hidden="true" />
-                      <span>
-                        <span className="sr-only">범용 AI: </span>
-                        {row.generic}
-                      </span>
-                    </dd>
-                    <dd className="flex items-start gap-2 text-[.98rem] font-semibold leading-6 text-ink">
-                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand text-white">
-                        <Check size={13} strokeWidth={3} aria-hidden="true" />
-                      </span>
-                      <span>
-                        <span className="sr-only">LearnCraft: </span>
-                        {row.ours}
-                      </span>
-                    </dd>
-                  </div>
-                </Reveal>
-              ))}
-            </dl>
-          </div>
+          <Reveal className={styles.faqList} delay={100}>
+            <p className={styles.faqLabel}>미리 궁금할 것들</p>
+            {questions.map(({ title, body }, index) => (
+              <details key={title} className={styles.faqItem} open={index === 0}>
+                <summary>{title}<Plus size={18} aria-hidden="true" /></summary>
+                <p>{body}</p>
+              </details>
+            ))}
+            <p className={styles.faqNote}><BookOpenText size={16} aria-hidden="true" /> AI의 설명은 학습을 돕는 참고 자료예요.</p>
+          </Reveal>
         </section>
 
-        {/* 약속 */}
-        <section aria-labelledby="promise-title" className="border-t border-line bg-surface">
-          <div className={cn(styles.shell, "py-24 sm:py-32")}>
-            <Reveal>
-              <p className={cn(styles.eyebrow, "text-brand")}>믿고 쓸 수 있도록</p>
-              <h2 id="promise-title" className={cn(styles.sectionTitle, "mt-4")}>
-                먼저 솔직하게
-                <br />
-                말씀드릴게요.
-              </h2>
-            </Reveal>
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {promises.map(({ title, body, icon: Icon }, index) => (
-                <Reveal key={title} delay={index * 90}>
-                  <div className="h-full rounded-[22px] border border-line bg-canvas p-7">
-                    <span className="grid size-11 place-items-center rounded-[14px] bg-surface text-brand shadow-[var(--lift-1)]">
-                      <Icon size={20} aria-hidden="true" />
-                    </span>
-                    <h3 className="mt-6 text-[1.14rem] font-bold tracking-[-0.03em] text-ink">{title}</h3>
-                    <p className="mt-2.5 text-[.92rem] leading-7 text-ink-3">{body}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 마무리 */}
-        <section className={styles.finale}>
+        <section className={styles.finale} aria-labelledby="finale-title">
           <div className={styles.finaleGlow} aria-hidden="true" />
-          <div className={cn(styles.shell, "relative py-28 text-center sm:py-40")}>
+          <div className={cn(styles.shell, styles.finaleInner)}>
             <Reveal>
-              <h2 className={cn(styles.displayTitle, "mx-auto text-white")}>
-                오늘 막힌 것 하나,
-                <br />
-                지금 물어볼까요?
-              </h2>
-              <p className="mx-auto mt-6 max-w-[36rem] text-[1.02rem] leading-8 text-white/65">
-                학교에서 받은 학번 또는 아이디로 로그인하면 바로 시작해요.
-                {" "}
-                <br className="hidden sm:block" />
-                휴대폰에서는 홈 화면에 추가해 앱처럼 쓸 수 있어요.
-              </p>
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-                <Link href="/login" className={cn(styles.primaryCta, styles.primaryCtaLight)}>
-                  학습 시작하기
-                  <ArrowRight size={18} aria-hidden="true" />
-                </Link>
+              <p className={styles.finaleEyebrow}>이제, 나의 공부를 시작할 시간</p>
+              <h2 id="finale-title" className={styles.displayTitle}>오늘의 “모르겠어”가<br />내일의 <span>“알겠어!”</span>로.</h2>
+              <p className={styles.finaleDescription}>오늘 배운 것 중, 딱 하나만 물어보세요.</p>
+              <div className={styles.finaleActions}>
+                <Link href="/login" className={cn(styles.primaryCta, styles.primaryCtaLight)}>학교 계정으로 시작하기 <ArrowRight size={18} aria-hidden="true" /></Link>
                 <LandingInstallButton />
               </div>
+              <p className={styles.finaleNote}><Check size={14} aria-hidden="true" /> 우리 학교 교과서를 기준으로 · 나만의 속도로</p>
             </Reveal>
+            <div className={styles.finaleGraphic} aria-hidden="true">
+              <span className={styles.graphicQuestion}>?</span><ArrowDown size={30} /><span className={styles.graphicAnswer}>!</span>
+              <span className={styles.graphicCaption}>질문이 이해로 바뀌는 곳</span>
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="bg-[#0b0c18] pb-10 pt-12 text-[.84rem] text-white/55">
-        <div className={cn(styles.shell, "flex flex-wrap items-center justify-between gap-6")}>
-          <div className="flex flex-wrap items-center gap-3.5">
-            <span className="flex h-11 items-center rounded-[12px] bg-white px-3">
-              <Image src="/images/sdj-school-logo.webp" alt="서대전여자고등학교" width={177} height={28} className="h-7 w-auto" />
-            </span>
-            <div>
-              <p className="font-bold text-white/90">서대전여자고등학교 · LearnCraft</p>
-              <p className="mt-0.5">만든 사람 디지털튜터 임성민</p>
-            </div>
+      <footer className={styles.footer}>
+        <div className={cn(styles.shell, styles.footerInner)}>
+          <div className={styles.footerSchool}>
+            <Image src="/images/sdj-school-logo.webp" alt="서대전여자고등학교" width={177} height={28} className="h-7 w-auto" />
+            <div><p>서대전여자고등학교 · LearnCraft</p><small>만든 사람 디지털튜터 임성민</small></div>
           </div>
-          <Link href="/login" className="inline-flex min-h-11 items-center gap-1 font-semibold text-white/75 transition-colors hover:text-white">
-            선생님이신가요? 로그인 <ChevronRight size={15} aria-hidden="true" />
-          </Link>
+          <Link href="/login">선생님 로그인 <ChevronRight size={15} aria-hidden="true" /></Link>
         </div>
       </footer>
     </div>

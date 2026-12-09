@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppScreen, DeviceFrame } from "./app-screen";
 import { AppVideo } from "./app-video";
@@ -11,217 +11,161 @@ import { Reveal, useScrollProgress } from "./scroll-kit";
 import styles from "./landing.module.css";
 
 type Step = {
-  key: string;
-  eyebrow: string;
-  title: ReactNode;
-  body: string;
-  points: string[];
-  video?: LandingVideo;
-  /** 휴대폰 화면에서 따로 녹화한 같은 장면 */
-  phoneVideo?: LandingVideo;
+  key: string; label: string; title: string; body: string;
+  question: string; watch: string; points: string[];
+  video?: LandingVideo; phoneVideo?: LandingVideo;
 };
-
 const steps: Step[] = [
   {
-    key: "textbook",
-    eyebrow: "교과서 기준",
-    title: (
-      <>
-        우리 학교 교과서
-        <br />
-        목차 그대로.
-      </>
-    ),
-    body: "학년·교과·수강 과목을 고르면 우리 학교 교과서 목차가 그대로 펼쳐져요. 단원을 누르면 학습 목표와 미리 알아야 할 개념을 먼저 보여 주고, 그 범위 안에서 설명해요.",
-    points: ["단원별 학습 목표와 학습 준비 확인", "아직 안 배운 공식으로 풀지 않아요"],
-    video: videos.unit,
-    phoneVideo: videos.phoneUnit,
+    key: "textbook", label: "단원 고르기", title: "오늘 배운 그 단원부터.",
+    body: "학년과 과목을 고르고 교과서 목차에서 단원을 찾아요. 학습 목표를 확인한 뒤, 배운 내용에 맞춰 질문할 수 있어요.",
+    question: "어디부터 물어봐야 하지?",
+    watch: "단원을 고르면 학습 목표와 질문 예시가 나와요.",
+    points: ["우리 학교 교과서 목차", "질문이 막막할 땐 예시부터"],
+    video: videos.unit, phoneVideo: videos.phoneUnit,
   },
   {
-    key: "level",
-    eyebrow: "수준 맞춤",
-    title: (
-      <>
-        어려우면 더 쉽게,
-        <br />
-        궁금하면 더 깊게.
-      </>
-    ),
-    body: "빠른 요약부터 원리 탐구까지 4가지 답변 방식을 고를 수 있어요. 답을 듣고도 어렵다면 ‘더 쉽게 설명’ 한 번이면 비유와 쉬운 말로 다시 설명해 줘요.",
-    points: ["빠른 요약 · 개념부터 · 문제 적용 · 원리 탐구", "더 쉽게 설명 · 원리까지 깊게 · 전체 풀이 보기"],
-    video: videos.easier,
-    phoneVideo: videos.phoneEasier,
+    key: "level", label: "내 수준에 맞추기", title: "모르겠으면, 더 쉽게.",
+    body: "빠른 요약부터 원리 탐구까지 설명 방식을 골라요. 답변이 어렵다면 ‘더 쉽게 설명’으로 한 번 더 물어보세요.",
+    question: "읽어도 모르겠어. 조금만 쉽게!",
+    watch: "‘더 쉽게 설명’을 누른 뒤 달라지는 설명을 보세요.",
+    points: ["4가지 답변 방식", "비유로 쉽게, 원리까지 깊게"],
+    video: videos.easier, phoneVideo: videos.phoneEasier,
   },
   {
-    key: "visual",
-    eyebrow: "그림으로 이해",
-    title: (
-      <>
-        그래프가 필요하면
-        <br />
-        그래프를 그려 줘요.
-      </>
-    ),
-    body: "“그래프로도 보여 줘”라고 하면 답변 안에 정확한 그래프를 그려요. 꼭짓점, 절편, 대칭축까지 이름표를 달아 식과 그림을 함께 보며 이해할 수 있어요.",
-    points: ["좌표·점·이름표까지 정확한 그래프", "지도·도형·흐름도·개념 그림도 그려요"],
+    key: "visual", label: "그림으로 이해하기", title: "글로 안 풀리면, 그림으로.",
+    body: "식만 봐서는 감이 오지 않을 때, 그래프를 함께 요청해 보세요. 꼭짓점과 대칭축이 어디인지 눈으로 짚어볼 수 있어요.",
+    question: "이 식은 어떤 모양의 그래프야?",
+    watch: "식과 그래프의 꼭짓점·대칭축을 함께 확인해 보세요.",
+    points: ["설명과 그림을 한 화면에서", "그래프·지도·도형·흐름도"],
   },
   {
-    key: "quiz",
-    eyebrow: "확인 문제",
-    title: (
-      <>
-        이해했는지
-        <br />
-        바로 확인해요.
-      </>
-    ),
-    body: "‘확인 문제 풀기’를 누르면 방금 배운 내용으로 문제가 나와요. 힌트를 한 단계씩 열어 보고, 답을 입력하면 바로 채점과 풀이를 보여 줘요.",
-    points: ["단계별 힌트 · 즉시 채점 · 풀이", "틀린 문제는 오답 기록으로 다시"],
-    video: videos.quiz,
-    phoneVideo: videos.phoneQuiz,
+    key: "quiz", label: "직접 확인하기", title: "알 것 같다면, 한 문제.",
+    body: "방금 배운 내용으로 확인 문제를 풀어봐요. 막히면 힌트를 열고, 답을 입력한 뒤 채점과 풀이를 확인해요.",
+    question: "진짜 이해한 건지 확인하고 싶어.",
+    watch: "힌트를 열고 답을 입력하면 채점 결과가 나와요.",
+    points: ["필요한 만큼 단계별 힌트", "바로 확인하는 채점과 풀이"],
+    video: videos.quiz, phoneVideo: videos.phoneQuiz,
   },
   {
-    key: "review",
-    eyebrow: "다시 공부",
-    title: (
-      <>
-        저장한 것만 모아
-        <br />
-        시험 전에 다시.
-      </>
-    ),
-    body: "마음에 든 답변은 북마크 한 번으로 저장돼요. 과목·단원별 목차로 자동 정리되고, 검색하거나 그림까지 담긴 PDF로 저장해 시험 전에 다시 볼 수 있어요.",
-    points: ["과목·단원별 북마크 목차와 검색", "저장한 답변 · 오답 기록 · PDF 저장"],
-    video: videos.bookmark,
-    phoneVideo: videos.phoneBookmark,
+    key: "review", label: "다시 꺼내 보기", title: "좋은 설명은, 내 북마크에.",
+    body: "다시 보고 싶은 답변을 저장해 두세요. 과목과 단원별로 찾아보고, 그림이 담긴 PDF로도 꺼내볼 수 있어요.",
+    question: "이 설명, 시험 전에 다시 보고 싶어.",
+    watch: "저장한 답변이 학습 북마크에 모이는 과정을 보세요.",
+    points: ["과목·단원별 정리와 검색", "북마크와 PDF로 복습"],
+    video: videos.bookmark, phoneVideo: videos.phoneBookmark,
   },
 ];
 
-function StepText({ index, compact = false }: { index: number; compact?: boolean }) {
+function StepText({ index }: { index: number }) {
   const step = steps[index];
   return (
-    <div>
-      <p className="flex items-center gap-2.5 text-[.86rem] font-bold text-brand">
-        <span className="tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-        <span className="h-px w-6 bg-brand/40" />
-        {step.eyebrow}
-      </p>
-      <h3 className={cn(styles.storyTitle, compact ? "mt-3" : "mt-4")}>{step.title}</h3>
-      <p className="mt-5 max-w-[32rem] text-[1rem] leading-8 text-ink-3 sm:text-[1.05rem]">{step.body}</p>
-      <ul className="mt-6 space-y-2.5">
-        {step.points.map((point) => (
-          <li key={point} className="flex items-start gap-2.5 text-[.94rem] font-semibold leading-6 text-ink-2">
-            <CheckCircle2 size={17} className="mt-[3px] shrink-0 text-brand" />
-            {point}
-          </li>
-        ))}
-      </ul>
+    <div className={styles.stepCopy}>
+      <p className={styles.stepNumber}><span>0{index + 1}</span> {step.label}</p>
+      <p className={styles.studentQuestion}>“{step.question}”</p>
+      <h3 className={styles.storyTitle}>{step.title}</h3>
+      <p className={styles.stepBody}>{step.body}</p>
+      <ul className={styles.stepPoints}>{step.points.map(point => (
+        <li key={point}><Check size={15} aria-hidden="true" />{point}</li>
+      ))}</ul>
     </div>
   );
 }
 
-/** 단계별 화면: 데스크톱은 모든 단계를 같은 비율·같은 크기 틀에, 모바일은 휴대폰 녹화로 */
 function StepMedia({ step, active, mobile = false }: { step: Step; active: boolean; mobile?: boolean }) {
-  if (mobile && step.phoneVideo) {
-    return (
-      <DeviceFrame variant="phone" className="mx-auto max-w-[300px]">
-        <AppVideo video={step.phoneVideo} active={active} />
-      </DeviceFrame>
-    );
-  }
-  if (mobile) {
-    return <AppScreen shot={graphShot} sizes="92vw" />;
-  }
   return (
-    <DeviceFrame label={step.video?.label ?? graphShot.label} className={styles.stageFrame}>
-      <div className={styles.stageBox}>
-        {step.video ? (
-          <AppVideo video={step.video} active={active} className="h-full w-full object-cover" />
-        ) : (
-          <Image
-            src={graphShot.src}
-            alt={graphShot.alt}
-            fill
-            sizes="(max-width: 1600px) 60vw, 980px"
-            className="object-contain p-[4%]"
-          />
-        )}
-      </div>
-    </DeviceFrame>
+    <figure className={styles.stepFigure}>
+      {mobile ? (
+        step.phoneVideo ? (
+          <DeviceFrame variant="phone" className="mx-auto max-w-[270px]">
+            <AppVideo video={step.phoneVideo} active={active} />
+          </DeviceFrame>
+        ) : <AppScreen shot={graphShot} sizes="92vw" />
+      ) : (
+        <DeviceFrame label={step.video?.label ?? graphShot.label} className={styles.stageFrame}>
+          <div className={styles.stageBox}>
+            {step.video ? <AppVideo video={step.video} active={active} className="h-full w-full" /> :
+              <Image src={graphShot.src} alt={graphShot.alt} fill sizes="(max-width: 1023px) 90vw, 60vw" className="object-contain p-[4%]" />}
+          </div>
+        </DeviceFrame>
+      )}
+      <figcaption className={styles.watchCaption}>
+        <span><ArrowUpRight size={14} aria-hidden="true" /> 여기 보세요</span>
+        {step.watch}
+      </figcaption>
+    </figure>
   );
 }
 
-/** 데스크톱: 화면에 고정된 무대에서 스크롤 위치에 따라 단계와 실제 화면이 넘어갑니다. */
 function PinnedStory() {
   const sectionRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-
-  useScrollProgress(sectionRef, (progress) => {
+  useScrollProgress(sectionRef, progress => {
     setActive(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
     sectionRef.current?.style.setProperty("--story", progress.toFixed(4));
   });
 
+  function jumpTo(index: number) {
+    const section = sectionRef.current;
+    if (!section) return;
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    const travel = section.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + (index + 0.1) / steps.length * travel, behavior: "smooth" });
+  }
+
   return (
-    <section ref={sectionRef} className="relative hidden lg:block" style={{ height: `${steps.length * 110 + 10}vh` }}>
-      <div className="sticky top-0 flex h-dvh items-center overflow-hidden pt-16">
-        <div className={cn(styles.shell, styles.storyGrid)}>
-          <div className="grid grid-cols-[2.5rem_1fr] gap-7">
-            <ol className={styles.storyRail} aria-hidden="true">
+    <section ref={sectionRef} className={styles.pinnedStory} aria-label="다섯 단계 학습 안내">
+      {steps.map((step, index) => (
+        <span key={step.key} className={styles.storySnapPoint} aria-hidden="true"
+          style={{ "--snap-position": (index + 0.1) / steps.length } as CSSProperties} />
+      ))}
+      <div className={styles.storySticky}>
+        <div className={styles.shell}>
+          <nav className={styles.storyNav} aria-label="학습 단계 바로 보기">
+            {steps.map((step, index) => (
+              <button type="button" key={step.key} aria-current={active === index ? "step" : undefined}
+                onClick={() => jumpTo(index)} className={cn(styles.storyNavItem, active === index && styles.storyNavActive)}>
+                <span>0{index + 1}</span>{step.label}
+              </button>
+            ))}
+          </nav>
+          <div className={styles.storyGrid}>
+            <div className={styles.storyCopyStack}>
               {steps.map((step, index) => (
-                <li key={step.key} className={cn(styles.storyRailDot, index <= active && styles.storyRailDotOn)}>
-                  {String(index + 1).padStart(2, "0")}
-                </li>
-              ))}
-            </ol>
-            <div className="relative min-h-[28rem]">
-              {steps.map((step, index) => (
-                <div
-                  key={step.key}
-                  className={cn(styles.storyText, index === active && styles.storyTextShown)}
-                  aria-hidden={index !== active}
-                >
+                <div key={step.key} className={cn(styles.storyText, index === active && styles.storyTextShown)}
+                  aria-hidden={index !== active} inert={index !== active}>
                   <StepText index={index} />
                 </div>
               ))}
             </div>
+            <div className={styles.storyStage}>
+              <div className={styles.panelGlow} aria-hidden="true" />
+              {steps.map((step, index) => (
+                <div key={step.key} className={cn(styles.storyPanel, index === active && styles.storyPanelShown, index < active && styles.storyPanelPast)}
+                  aria-hidden={index !== active} inert={index !== active}>
+                  <StepMedia step={step} active={index === active} />
+                </div>
+              ))}
+            </div>
           </div>
-
-          <div className={styles.storyStage}>
-            <div className={styles.panelGlow} aria-hidden="true" />
-            {steps.map((step, index) => (
-              <div
-                key={step.key}
-                className={cn(styles.storyPanel, index === active && styles.storyPanelShown, index < active && styles.storyPanelPast)}
-                aria-hidden={index !== active}
-              >
-                <StepMedia step={step} active={index === active} />
-              </div>
-            ))}
-          </div>
+          <p className={styles.storyScrollHint}>스크롤하면 다음 단계로 이어져요 <ArrowDown size={13} aria-hidden="true" /></p>
         </div>
       </div>
     </section>
   );
 }
 
-/** 모바일·태블릿: 단계마다 설명 → 실제 화면 순서로 쌓입니다. */
 function StackedStory() {
   return (
-    <div className={cn(styles.shell, "space-y-24 pb-12 lg:hidden")}>
+    <div className={cn(styles.shell, styles.stackedStory)}>
       {steps.map((step, index) => (
-        <div key={step.key} className="mx-auto max-w-[760px]">
-          <Reveal>
-            <StepText index={index} compact />
+        <article key={step.key} className={styles.stackedStep}>
+          <Reveal><StepText index={index} /></Reveal>
+          <Reveal delay={100}>
+            <div className="sm:hidden"><StepMedia step={step} active mobile /></div>
+            <div className="hidden sm:block"><StepMedia step={step} active /></div>
           </Reveal>
-          <Reveal delay={120} className="mt-9">
-            <div className="sm:hidden">
-              <StepMedia step={step} active mobile />
-            </div>
-            <div className="hidden sm:block">
-              <StepMedia step={step} active />
-            </div>
-          </Reveal>
-        </div>
+        </article>
       ))}
     </div>
   );
@@ -229,25 +173,16 @@ function StackedStory() {
 
 export function FeatureStory() {
   return (
-    <section aria-labelledby="story-title" className="relative">
-      <div className={cn(styles.shell, "pt-24 lg:pt-32")}>
+    <section id="how-it-works" aria-labelledby="story-title" className={styles.storySection}>
+      <div className={cn(styles.shell, styles.sectionIntro)}>
         <Reveal>
-          <p className={cn(styles.eyebrow, "text-brand")}>LearnCraft로 공부하면</p>
-          <h2 id="story-title" className={cn(styles.sectionTitle, "mt-4")}>
-            질문 하나가
-            <br />
-            제대로 된 공부가 되기까지.
-          </h2>
-          <p className="mt-5 flex items-center gap-2 text-[.92rem] font-medium text-ink-4">
-            <span className={styles.liveDot} aria-hidden="true" />
-            모든 화면은 실제 LearnCraft에서 질문하고 녹화했어요.
-          </p>
+          <p className={styles.eyebrow}>나에게 맞는 공부의 순서</p>
+          <h2 id="story-title" className={styles.sectionTitle}>질문 하나에서,<br /><span className={styles.accentText}>내가 아는 것</span> 하나로.</h2>
         </Reveal>
+        <p className={styles.sectionDescription}>단원을 고르는 순간부터 시험 전 복습까지.<br />실제 LearnCraft 화면으로 따라가 보세요.</p>
       </div>
-      <div className="mt-16 lg:mt-0">
-        <PinnedStory />
-        <StackedStory />
-      </div>
+      <PinnedStory />
+      <StackedStory />
     </section>
   );
 }

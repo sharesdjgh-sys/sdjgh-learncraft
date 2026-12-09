@@ -1,90 +1,86 @@
+"use client";
+
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useRef, useState } from "react";
+import { ArrowUpRight, X, ZoomIn } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { featuredVisuals, moreVisuals, type LandingVisualItem } from "./landing-data";
 import { Reveal } from "./scroll-kit";
 import styles from "./landing.module.css";
 
-function VisualCaption({ item }: { item: LandingVisualItem }) {
-  return (
-    <figcaption className={styles.showcaseCaption}>
-      <p className="flex items-center gap-2 text-[.92rem] font-bold text-ink">
-        <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-[.72rem] font-bold text-brand-dark">{item.subject}</span>
-        {item.label}
-      </p>
-      <p className="mt-1.5 text-[.88rem] leading-6 text-ink-3">{item.caption}</p>
-    </figcaption>
-  );
-}
+const items = [...featuredVisuals, ...moreVisuals];
+const subjects = ["전체", "수학", "한국사", "통합과학", "통합사회"];
 
-/** 실제 답변에 그려진 그림을 바둑판(벤토) 배치로 한눈에 보여 줍니다. */
 export function VisualShowcase() {
+  const [subject, setSubject] = useState("전체");
+  const [selected, setSelected] = useState<LandingVisualItem | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const visible = subject === "전체" ? items : items.filter(item => item.subject === subject);
+
+  function openImage(item: LandingVisualItem, trigger: HTMLButtonElement) {
+    triggerRef.current = trigger;
+    setSelected(item);
+    dialogRef.current?.showModal();
+  }
+
   return (
-    <section aria-labelledby="visual-title" className={styles.showcase}>
+    <section id="visuals" aria-labelledby="visual-title" className={styles.showcase}>
       <div className={styles.showcaseAurora} aria-hidden="true" />
-      <div className={cn(styles.shell, "relative py-24 sm:py-32")}>
-        <Reveal className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
+      <div className={cn(styles.shell, styles.showcaseInner)}>
+        <Reveal className={styles.sectionIntro}>
           <div>
-            <p className={cn(styles.eyebrow, "text-violet-300")}>그림으로 배우는 과목들</p>
-            <h2 id="visual-title" className={cn(styles.sectionTitle, "mt-4 text-white")}>
-              말로 어려운 건,
-              <br />
-              그림으로 그려 줘요.
-            </h2>
+            <p className={styles.eyebrow}>눈으로 이해하는 공부</p>
+            <h2 id="visual-title" className={styles.sectionTitle}>“그림으로 보여 줘.”<br /><span className={styles.showcaseAccent}>이 한마디면 돼요.</span></h2>
           </div>
-          <p className="max-w-[31rem] text-[1rem] leading-8 text-white/65 [text-wrap:pretty] lg:justify-self-end">
-            지도, 개념 그림, 그래프, 도형, 흐름도까지. 답변에 그림이 필요하면 LearnCraft가 그 자리에서 정확하게
-            그려 넣어요. 아래는 모두 LearnCraft가 직접 그린 그림이에요.
-          </p>
+          <p className={styles.sectionDescription}>그래프부터 시대 지도까지.<br />실제 답변에 나온 시각 자료를 살펴보세요.</p>
         </Reveal>
-
-        {/* 첫 줄: 두 그림의 높이가 같도록 원래 비율만큼 폭을 나눕니다. */}
-        <div className={cn(styles.showcaseRow, "mt-12 sm:mt-16")}>
-          {featuredVisuals.map((item, index) => (
-            <Reveal
-              key={item.id}
-              delay={index * 120}
-              className={styles.showcaseFeatured}
-              style={{ "--aspect": item.image.width / item.image.height } as CSSProperties}
-            >
-              <figure className={styles.showcaseCard}>
-                <Image
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  width={item.image.width}
-                  height={item.image.height}
-                  sizes="(max-width: 1023px) 100vw, 60vw"
-                  className="block h-auto w-full"
-                />
-                <VisualCaption item={item} />
-              </figure>
-            </Reveal>
+        <div className={styles.galleryToolbar}>
+          <div className={styles.subjectFilters} role="group" aria-label="시각 자료 과목 선택">
+            {subjects.map(value => (
+              <button type="button" key={value} aria-pressed={subject === value}
+                className={cn(styles.subjectFilter, subject === value && styles.subjectFilterActive)}
+                onClick={() => setSubject(value)}>{value}</button>
+            ))}
+          </div>
+          <p className={styles.galleryHint}><ZoomIn size={15} aria-hidden="true" /> 그림을 누르면 크게 볼 수 있어요</p>
+        </div>
+        <p className="sr-only" aria-live="polite">{subject} 시각 자료 {visible.length}개</p>
+        <div className={cn(styles.showcaseGrid, subject !== "전체" && styles.showcaseFiltered)}>
+          {visible.map((item, index) => (
+            <button type="button" key={item.id} className={cn(styles.showcaseCard, subject === "전체" && index < 2 && styles.showcaseFeatured)}
+              onClick={event => openImage(item, event.currentTarget)} aria-label={item.label + " 크게 보기"}>
+              <span className={styles.showcaseImage}>
+                <Image src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height}
+                  sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 40vw" />
+                <span className={styles.zoomBadge} aria-hidden="true"><ZoomIn size={18} /></span>
+              </span>
+              <span className={styles.showcaseCaption}>
+                <span className={styles.subjectLabel}>{item.subject}</span>
+                <span className={styles.visualTitle}>{item.label}<ArrowUpRight size={19} aria-hidden="true" /></span>
+                <span className={styles.visualDescription}>{item.caption}</span>
+              </span>
+            </button>
           ))}
         </div>
-
-        {/* 둘째 줄: 같은 크기 카드 세 장 */}
-        <div className="mt-4 grid gap-4 sm:mt-5 sm:gap-5 md:grid-cols-3">
-          {moreVisuals.map((item, index) => (
-            <Reveal key={item.id} delay={index * 100}>
-              <figure className={cn(styles.showcaseCard, "h-full")}>
-                <div
-                  className={styles.showcaseBox}
-                  style={{ "--aspect": item.image.width / item.image.height } as CSSProperties}
-                >
-                  <Image
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    fill
-                    sizes="(max-width: 767px) 100vw, 33vw"
-                    className="object-contain"
-                  />
-                </div>
-                <VisualCaption item={item} />
-              </figure>
-            </Reveal>
-          ))}
-        </div>
+        <p className={styles.galleryFootnote}>실제 생성 예시예요. 질문과 단원에 따라 답변과 그림은 달라질 수 있어요.</p>
       </div>
+      <dialog ref={dialogRef} className={styles.visualDialog} aria-labelledby="visual-dialog-title"
+        onClick={event => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}
+        onClose={() => { setSelected(null); triggerRef.current?.focus({ preventScroll: true }); }}>
+        {selected && (
+          <div className={styles.dialogContent}>
+            <div className={styles.dialogHeader}>
+              <div><p className={styles.subjectLabel}>{selected.subject}</p><h3 id="visual-dialog-title">{selected.label}</h3></div>
+              <button type="button" autoFocus aria-label="확대 이미지 닫기" onClick={() => dialogRef.current?.close()}><X size={22} /></button>
+            </div>
+            <div className={styles.dialogImage}>
+              <Image src={selected.image.src} alt={selected.image.alt} width={selected.image.width} height={selected.image.height} sizes="90vw" />
+            </div>
+            <p className={styles.dialogCaption}>{selected.caption}</p>
+          </div>
+        )}
+      </dialog>
     </section>
   );
 }

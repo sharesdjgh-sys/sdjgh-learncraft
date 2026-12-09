@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpenText, ChartSpline, ClipboardCheck, Layers } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpenText, ChartSpline, Check, Lightbulb, MousePointer2 } from "lucide-react";
 import { SmartCampusSso } from "@/components/auth/smart-campus-sso";
 import { cn } from "@/lib/utils";
 import { DeviceFrame } from "./app-screen";
@@ -11,85 +11,89 @@ import { videos } from "./landing-data";
 import { useScrollProgress } from "./scroll-kit";
 import styles from "./landing.module.css";
 
-const highlights = [
-  { icon: BookOpenText, label: "교과서 단원 기준" },
-  { icon: Layers, label: "4단계 답변 방식" },
-  { icon: ChartSpline, label: "그래프·지도 자동" },
-  { icon: ClipboardCheck, label: "확인 문제·북마크" },
+const scenes = [
+  { label: "그림으로 보고 싶어", icon: ChartSpline, question: "이차함수, 그래프로 설명해 줘.", caption: "질문하면, 풀이 옆에 그래프가 함께 그려져요.", desktop: videos.askDesktop, phone: videos.askPhone },
+  { label: "더 쉽게 알고 싶어", icon: Lightbulb, question: "아직 어려워. 더 쉽게 설명해 줘.", caption: "‘더 쉽게 설명’을 누르면 비유로 다시 풀어 줘요.", desktop: videos.easier, phone: videos.phoneEasier },
+  { label: "직접 풀어보고 싶어", icon: Check, question: "내가 이해했는지 문제로 확인할래.", caption: "확인 문제를 풀고, 힌트와 채점으로 점검해요.", desktop: videos.quiz, phone: videos.phoneQuiz },
 ];
 
 export function Hero() {
+  const [selected, setSelected] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
-
-  useScrollProgress(
-    stageRef,
-    (progress) => {
-      // 처음엔 살짝 비스듬히 놓여 있다가 스크롤하면 정면으로 돌아옵니다.
-      const tilt = Math.max(0, 1 - progress * 3);
-      stageRef.current?.style.setProperty("--tilt", tilt.toFixed(4));
-    },
-    "pass",
-  );
+  const scene = scenes[selected];
+  useScrollProgress(stageRef, (progress) => {
+    stageRef.current?.style.setProperty("--tilt", Math.max(0, 1 - progress * 3).toFixed(4));
+  }, "pass");
 
   return (
-    <section className={styles.hero}>
+    <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.heroGlow} aria-hidden="true" />
       <div className={cn(styles.shell, styles.heroGrid)}>
-        <div className="relative text-center lg:text-left">
-          <p className={cn(styles.heroIn, "inline-flex items-center gap-2 rounded-full border border-brand/15 bg-surface/80 px-3.5 py-1.5 text-[.8rem] font-bold text-brand-dark backdrop-blur")}>
-            <span className="size-1.5 rounded-full bg-brand" />
-            서대전여고 학생을 위한 AI 튜터
+        <div className={styles.heroCopy}>
+          <p className={cn(styles.heroIn, styles.schoolTag)}>
+            <BookOpenText size={15} aria-hidden="true" /> 서대전여고 학생을 위한 AI 튜터
           </p>
-          <h1 className={cn(styles.heroIn, styles.heroTitle, "mt-6")} style={{ animationDelay: "80ms" }}>
-            우리 학교 교과서를
-            <br />
-            <span className={styles.gradientText}>아는 AI 튜터.</span>
+          <h1 id="hero-title" className={cn(styles.heroIn, styles.heroTitle)}>
+            막힌 순간을,<br />
+            <span className={styles.heroHighlight}>이해하는 순간으로.</span>
           </h1>
-          <p
-            className={cn(styles.heroIn, "mx-auto mt-6 max-w-[34rem] text-[1.02rem] leading-8 text-ink-3 sm:text-[1.12rem] lg:mx-0")}
-            style={{ animationDelay: "160ms" }}
-          >
-            배운 범위 안에서, 내 수준에 맞게, 그래프까지 그려 설명해요. 이해했는지 바로 확인하고, 저장해 두고 시험 전에
-            다시 볼 수 있어요.
+          <p className={cn(styles.heroIn, styles.heroDescription)}>
+            우리 학교 교과서를 기준으로,<br />
+            내 눈높이에 맞춰 설명하는 <strong>LearnCraft.</strong>
           </p>
-          <div className={cn(styles.heroIn, "mt-9 flex flex-col items-center gap-4 lg:items-start")} style={{ animationDelay: "240ms" }}>
+          <p className={styles.heroSubcopy}>묻고, 그림으로 이해하고, 문제로 확인해요.</p>
+          <div className={styles.heroActions}>
             <Link href="/login" className={styles.primaryCta}>
-              학교 계정으로 시작하기
-              <ArrowRight size={18} aria-hidden="true" />
+              학교 계정으로 시작하기 <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <div className="w-full max-w-[28rem]">
-              <SmartCampusSso />
-            </div>
+            <a href="#how-it-works" className={styles.textLink}>
+              어떻게 공부하나요? <ArrowDown size={16} aria-hidden="true" />
+            </a>
           </div>
-          <ul
-            className={cn(styles.heroIn, "mx-auto mt-10 grid max-w-[34rem] grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-6 text-left lg:mx-0")}
-            style={{ animationDelay: "320ms" }}
-          >
-            {highlights.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-2.5 text-[.9rem] font-semibold text-ink-2">
-                <span className="grid size-8 shrink-0 place-items-center rounded-[10px] bg-brand-soft text-brand-dark">
-                  <Icon size={16} aria-hidden="true" />
-                </span>
-                {label}
-              </li>
-            ))}
-          </ul>
+          <div className={styles.ssoSlot}><SmartCampusSso /></div>
+          <div className={styles.heroFootnote}>
+            <span><Check size={14} aria-hidden="true" /> 교과서 단원에 맞춰</span>
+            <span><Check size={14} aria-hidden="true" /> 나에게 맞는 설명으로</span>
+          </div>
         </div>
 
-        <div ref={stageRef} className={cn(styles.heroStage, styles.heroIn)} style={{ animationDelay: "200ms" }}>
-          <div className={styles.heroTilt}>
-            <DeviceFrame label={videos.askDesktop.label} className="hidden sm:block">
-              <AppVideo video={videos.askDesktop} />
+        <div ref={stageRef} className={cn(styles.heroStage, styles.heroIn)}>
+          <div className={styles.demoLabel}>
+            <span className={styles.demoBadge}>실제 사용 장면</span>
+            <span><MousePointer2 size={13} aria-hidden="true" /> 궁금한 상황을 골라 보세요</span>
+          </div>
+          <div className={styles.sceneTabs} role="group" aria-label="보고 싶은 학습 장면">
+            {scenes.map(({ label, icon: Icon }, index) => (
+              <button type="button" key={label} aria-pressed={selected === index} aria-controls="hero-demo"
+                className={cn(styles.sceneTab, selected === index && styles.sceneTabActive)}
+                onClick={() => setSelected(index)}>
+                <Icon size={15} aria-hidden="true" /> {label}
+              </button>
+            ))}
+          </div>
+          <div id="hero-demo" className={styles.heroTilt}>
+            <div className={styles.questionBubble}>
+              <span className={styles.questionAvatar} aria-hidden="true">나</span>
+              <p aria-live="polite">{scene.question}</p>
+              <span className={styles.questionArrow} aria-hidden="true"><ArrowRight size={16} /></span>
+            </div>
+            <DeviceFrame label={scene.desktop.label} className="hidden sm:block">
+              <AppVideo key={scene.desktop.src} video={scene.desktop} />
             </DeviceFrame>
-            <DeviceFrame variant="phone" className="mx-auto max-w-[300px] sm:hidden">
-              <AppVideo video={videos.askPhone} />
+            <DeviceFrame variant="phone" className="mx-auto max-w-[280px] sm:hidden">
+              <AppVideo key={scene.phone.src} video={scene.phone} />
             </DeviceFrame>
           </div>
-          <p className="mt-4 flex items-center justify-center gap-2 text-[.78rem] font-semibold text-ink-4">
+          <div className={styles.demoCaption} aria-live="polite">
             <span className={styles.liveDot} aria-hidden="true" />
-            실제 화면 녹화 · 질문부터 그래프까지
-          </p>
+            <span>{scene.caption}</span>
+            <span className={styles.demoCount}>0{selected + 1} / 03</span>
+          </div>
         </div>
+      </div>
+      <div className={cn(styles.shell, styles.heroBottom)}>
+        <span>답을 듣는 데서 끝나지 않도록.</span>
+        <a href="#how-it-works">나만의 공부 흐름 발견하기 <ArrowDown size={15} aria-hidden="true" /></a>
       </div>
     </section>
   );

@@ -1,74 +1,89 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Pause, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { LandingVideo } from "./landing-data";
+import styles from "./landing.module.css";
 
-/**
- * 실제 화면 녹화 영상. 화면에 보이고 active일 때만 처음부터 재생하고, 벗어나면 멈춥니다.
- * 움직임 줄이기 설정에서는 재생하지 않고 포스터(마지막 장면)만 보여 줍니다.
- */
-export function AppVideo({
-  video,
-  active = true,
-  className,
-  style,
-}: {
-  video: LandingVideo;
-  active?: boolean;
-  className?: string;
-  style?: CSSProperties;
+/** Visible, active recordings play automatically; explicit pause always takes precedence. */
+export function AppVideo({ video, active = true, className, style }: {
+  video: LandingVideo; active?: boolean; className?: string; style?: CSSProperties;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const visible = useRef(false);
   const activeRef = useRef(active);
+  const userPaused = useRef(false);
+  const explicitPlay = useRef(false);
   const sync = useRef<() => void>(() => {});
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     sync.current = () => {
-      if (reduced) return;
-      if (visible.current && activeRef.current) {
-        if (element.paused) {
-          element.currentTime = 0;
-          void element.play().catch(() => {});
-        }
-      } else if (!element.paused) {
+      const shouldPlay = visible.current && activeRef.current && !document.hidden &&
+        !userPaused.current && (!reduced.matches || explicitPlay.current);
+      if (shouldPlay) {
+        if (element.paused) void element.play().catch(() => {});
+      } else {
         element.pause();
       }
     };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible.current = entry.isIntersecting;
-        sync.current();
-      },
-      { threshold: 0.35 },
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      visible.current = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+      sync.current();
+    }, { threshold: [0, 0.2] });
+    const motionChanged = () => {
+      explicitPlay.current = false;
+      sync.current();
+    };
     observer.observe(element);
-    return () => observer.disconnect();
+    reduced.addEventListener("change", motionChanged);
+    document.addEventListener("visibilitychange", sync.current);
+    const onVisibility = sync.current;
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener("change", motionChanged);
+      document.removeEventListener("visibilitychange", onVisibility);
+      element.pause();
+    };
   }, []);
 
   useEffect(() => {
     activeRef.current = active;
+    if (active && ref.current && !userPaused.current) ref.current.currentTime = 0;
     sync.current();
   }, [active]);
 
+  function togglePlayback() {
+    const element = ref.current;
+    if (!element) return;
+    if (element.paused) {
+      userPaused.current = false;
+      explicitPlay.current = true;
+      void element.play().catch(() => {});
+    } else {
+      userPaused.current = true;
+      element.pause();
+    }
+  }
+
   return (
-    <video
-      ref={ref}
-      src={video.src}
-      poster={video.poster}
-      width={video.width}
-      height={video.height}
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-label={video.description}
-      className={cn("block h-auto w-full bg-white", className)}
-      style={style}
-    />
+    <div className={cn(styles.videoShell, className)} style={style}>
+      <video ref={ref} src={video.src} poster={video.poster} width={video.width} height={video.height}
+        muted loop playsInline preload="none" aria-label={video.description}
+        className={styles.videoElement}
+        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />
+      {failed ? <p className={styles.videoFallback}>화면 이미지로 확인해 주세요.</p> : (
+        <button type="button" onClick={togglePlayback} className={styles.videoControl}
+          aria-label={playing ? "소개 영상 일시정지" : "소개 영상 재생"}>
+          {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+          <span>{playing ? "일시정지" : "재생"}</span>
+        </button>
+      )}
+    </div>
   );
 }

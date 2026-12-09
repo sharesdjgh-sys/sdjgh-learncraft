@@ -1,0 +1,4 @@
+interface:
+  display_name: "작업 완료 팝업"
+  short_description: "작업 요약과 확인 항목을 보여주는 조용한 Windows 완료 팝업"
+  default_prompt: "$task-complete-popup을 사용해 이번 작업과 필요한 검증이 끝나면 무음 완료 팝업을 띄워 주세요."
