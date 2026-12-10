@@ -2,7 +2,7 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppScreen, DeviceFrame } from "./app-screen";
 import { AppVideo } from "./app-video";
@@ -63,6 +63,22 @@ const steps: Step[] = [
     points: ["과목·단원별 정리와 검색", "북마크와 PDF로 복습"],
     video: videos.bookmark, phoneVideo: videos.phoneBookmark,
   },
+];
+
+const brandFilm: LandingVideo = {
+  src: "/images/learncraft-logo-animation.mp4",
+  poster: "/images/learncraft-logo-animation-poster.webp",
+  width: 1280, height: 720,
+  label: "LearnCraft",
+  description: "학습 화면에서 사용하는 움직이는 LearnCraft 연필과 노트 로고",
+};
+
+const journeyPreview = [
+  { title: "단원 선택", description: "내 학년과 과목에서 시작" },
+  { title: "질문", description: "모르는 부분을 내 말로" },
+  { title: "그림으로 이해", description: "그림과 쉬운 설명으로" },
+  { title: "확인 문제", description: "이해했는지 직접 확인" },
+  { title: "복습", description: "저장한 설명 다시 보기" },
 ];
 
 function StepText({ index }: { index: number }) {
@@ -194,14 +210,61 @@ function StackedStory() {
 
 /** Lead with written guidance; the adjacent recording illustrates each step. */
 export function FeatureStory() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  function beginWalkthrough() {
+    const section = sectionRef.current;
+    if (!section) return;
+    const pinned = section.querySelector<HTMLElement>("[data-horizontal-story]");
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    if (pinned && getComputedStyle(pinned).display !== "none") {
+      // Use the same first-scene position as the horizontal navigation; the
+      // document's scroll padding must not leave the track between two scenes.
+      const top = pinned.getBoundingClientRect().top + window.scrollY;
+      const travel = pinned.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + .1 / steps.length * travel, behavior });
+    } else {
+      const firstStep = section.querySelector<HTMLElement>(`.${styles.stackedStep}`);
+      if (!firstStep) return;
+      const offset = window.matchMedia("(max-width: 639px)").matches ? 64 : 92;
+      window.scrollTo({ top: firstStep.getBoundingClientRect().top + window.scrollY - offset, behavior });
+    }
+  }
+
   return (
-    <section id="how-it-works" aria-labelledby="story-title" className={styles.storySection}>
-      <div className={cn(styles.shell, styles.sectionIntro)}>
-        <Reveal>
-          <p className={styles.eyebrow}>나에게 맞는 공부의 순서</p>
-          <h2 id="story-title" className={styles.sectionTitle}>질문 하나에서,<br /><span className={styles.accentText}>내가 아는 것</span> 하나로.</h2>
+    <section ref={sectionRef} id="how-it-works" aria-labelledby="story-title" className={styles.storySection}>
+      <div className={cn(styles.shell, styles.storyIntroduction)} data-study-introduction>
+        <div className={styles.storyOpening}>
+          <Reveal className={styles.storyOpeningCopy}>
+            <p className={styles.eyebrow}>나에게 맞는 공부의 순서</p>
+            <h2 id="story-title" className={styles.storyOpeningTitle}>
+              답을 듣는 데서,<br /><span>이해를 확인하는 데까지.</span>
+            </h2>
+            <p className={styles.storyOpeningDescription}>
+              오늘 배우는 단원에서 궁금한 것을 묻고,<br className="hidden sm:block" />{" "}
+              어려우면 그림과 쉬운 설명으로 다시 이해해요.
+              <span>문제로 확인하고, 저장한 설명으로 복습까지.</span>
+            </p>
+            <button type="button" className={styles.storyBegin} onClick={beginWalkthrough}>
+              내 공부가 이어지는 과정 <ArrowDown size={18} aria-hidden="true" />
+            </button>
+          </Reveal>
+          <Reveal className={styles.storyBrand} delay={160}>
+            <AppVideo video={brandFilm} showControls={false} className={styles.storyBrandFilm} />
+            <p className={styles.storyBrandCaption}>내 교과서와 학년에 맞춘 AI 튜터</p>
+          </Reveal>
+        </div>
+        <Reveal className={styles.storyJourneyPreview} delay={250}>
+          <ol className={styles.storyPreviewSteps} aria-label="이어지는 다섯 단계 학습 과정">
+            {journeyPreview.map((step, index) => (
+              <li key={step.title} style={{ "--step-delay": `${index * 160}ms` } as CSSProperties}>
+                <span className={styles.storyPreviewNumber}>0{index + 1}</span>
+                <strong>{step.title}</strong>
+                <p>{step.description}</p>
+              </li>
+            ))}
+          </ol>
         </Reveal>
-        <p className={styles.sectionDescription}>학년·과목·단원 선택부터 질문과 복습까지.<br />단계별 설명과 실제 화면으로 살펴보세요.</p>
       </div>
       <PinnedStory />
       <StackedStory />
