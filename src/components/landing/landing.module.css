@@ -469,7 +469,18 @@
 }
 
 /* One viewport for the opening story; animate on arrival, not scroll distance. */
-.introSection { display: grid; place-items: center; min-height: calc(100svh - 76px); padding: 5rem clamp(1.25rem, 4vw, 4rem); background: var(--paper); }
+.introSection {
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 76px);
+  padding: 5rem clamp(1.25rem, 4vw, 4rem);
+  background-color: #faf9f6;
+  /* A white wash softens the paper relief; fixed scale keeps the fibers fine on mobile. */
+  background-image: linear-gradient(rgba(255, 255, 255, .56), rgba(255, 255, 255, .56)), url("/images/landing/paper-fibers.webp");
+  background-position: center;
+  background-size: 100% 100%, 840px auto;
+  background-repeat: no-repeat, repeat;
+}
 .introContent { width: 100%; max-width: 1260px; text-align: center; }
 .introEyebrow { margin-bottom: 2rem; color: #706d67; font-size: .85rem; font-weight: 650; letter-spacing: .02em; }
 .introText { width: 100%; color: var(--ink); text-align: center; font-size: clamp(1.3rem, 2.8vw, 2.6rem); font-weight: 780; line-height: 1.65; letter-spacing: -.045em; }
