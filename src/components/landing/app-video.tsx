@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 import type { LandingVideo } from "./landing-data";
 import styles from "./landing.module.css";
 
-/** Visible, active recordings play automatically; explicit pause always takes precedence. */
-export function AppVideo({ video, active = true, showControls = true, className, style }: {
+/** Visible, active recordings autoplay; playback controls are opt-in. */
+export function AppVideo({ video, active = true, showControls = false, className, style }: {
   video: LandingVideo; active?: boolean; showControls?: boolean; className?: string; style?: CSSProperties;
 }) {
   const ref = useRef<HTMLVideoElement>(null);

@@ -1,100 +1,125 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowDown, ArrowRight, BookOpenText, ChartSpline, Check, Lightbulb, MousePointer2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Cloud, X } from "lucide-react";
 import { SmartCampusSso } from "@/components/auth/smart-campus-sso";
+import example from "@/data/landing-answer-example.json";
 import { cn } from "@/lib/utils";
-import { DeviceFrame } from "./app-screen";
-import { AppVideo } from "./app-video";
-import { videos } from "./landing-data";
-import { useScrollProgress } from "./scroll-kit";
-import styles from "./landing.module.css";
+import shared from "./landing.module.css";
+import styles from "./hero-concept.module.css";
 
-const scenes = [
-  { label: "그림으로 보고 싶어", icon: ChartSpline, question: "이차함수, 그래프로 설명해 줘.", caption: "질문하면, 풀이 옆에 그래프가 함께 그려져요.", desktop: videos.askDesktop, phone: videos.askPhone },
-  { label: "더 쉽게 알고 싶어", icon: Lightbulb, question: "아직 어려워. 더 쉽게 설명해 줘.", caption: "‘더 쉽게 설명’을 누르면 비유로 다시 풀어 줘요.", desktop: videos.easier, phone: videos.phoneEasier },
-  { label: "직접 풀어보고 싶어", icon: Check, question: "내가 이해했는지 문제로 확인할래.", caption: "확인 문제를 풀고, 힌트와 채점으로 점검해요.", desktop: videos.quiz, phone: videos.phoneQuiz },
-];
+// Preserve the captured question in the source record; simplify its displayed typography.
+const displayQuestion = example.question.replace(/[「」]/g, "");
+
+const OriginalAnswer = dynamic(() => import("@/components/ui/markdown").then(module => module.Markdown), {
+  loading: () => <p>답변을 불러오고 있어요.</p>,
+});
 
 export function Hero() {
-  const [selected, setSelected] = useState(0);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const scene = scenes[selected];
-  useScrollProgress(stageRef, (progress) => {
-    stageRef.current?.style.setProperty("--tilt", Math.max(0, 1 - progress * 3).toFixed(4));
-  }, "pass");
+  const [mobileAnswer, setMobileAnswer] = useState<"general" | "learncraft">("learncraft");
+  const [originalOpen, setOriginalOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const auroraRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const aurora = auroraRef.current;
+    if (!aurora) return;
+    let visible = false;
+    const syncMotion = () => aurora.toggleAttribute("data-active", visible && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncMotion();
+    });
+    observer.observe(aurora);
+    document.addEventListener("visibilitychange", syncMotion);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", syncMotion);
+    };
+  }, []);
+  useEffect(() => {
+    if (!originalOpen) return;
+    const previous = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    return () => { document.documentElement.style.overflow = previous; };
+  }, [originalOpen]);
+  function openOriginal() {
+    setOriginalOpen(true);
+    dialogRef.current?.showModal();
+  }
 
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.heroGlow} aria-hidden="true" />
-      <div className={cn(styles.shell, styles.heroGrid)}>
-        <div className={styles.heroCopy}>
-          <p className={cn(styles.heroIn, styles.schoolTag)}>
-            <BookOpenText size={15} aria-hidden="true" /> 서대전여고 학생을 위한 AI 튜터
-          </p>
-          <h1 id="hero-title" className={cn(styles.heroIn, styles.heroTitle)}>
-            막힌 순간을,<br />
-            <span className={styles.heroHighlight}>이해하는 순간으로.</span>
+      <div ref={auroraRef} className={styles.aurora} aria-hidden="true"><div className={styles.auroraRibbons} /></div>
+      <div className={cn(shared.shell, styles.layout)}>
+        <div className={styles.copy}>
+          <p className={styles.eyebrow}><span aria-hidden="true" />우리 학교에서 배우는 AI, LearnCraft</p>
+          <h1 id="hero-title" className={styles.title}>
+            <span>같은 질문에도,</span>
+            <span><span className={styles.marked}>설명은<svg viewBox="0 0 220 16" fill="none" aria-hidden="true"><path d="M4 10Q108 0 216 7M16 15Q104 8 199 13" pathLength="1" /></svg></span></span>
+            <span>달라집니다.</span>
           </h1>
-          <p className={cn(styles.heroIn, styles.heroDescription)}>
-            우리 학교 교과서를 기준으로,<br />
-            내 눈높이에 맞춰 설명하는 <strong>LearnCraft.</strong>
-          </p>
-          <p className={styles.heroSubcopy}>묻고, 그림으로 이해하고, 문제로 확인해요.</p>
-          <div className={styles.heroActions}>
-            <Link href="/login" className={styles.primaryCta}>
-              학교 계정으로 시작하기 <ArrowRight size={18} aria-hidden="true" />
-            </Link>
-            <a href="#how-it-works" className={styles.textLink}>
-              어떻게 공부하나요? <ArrowDown size={16} aria-hidden="true" />
-            </a>
-          </div>
+          <p className={styles.description}>작품 속 상황을 따라가며,<br /><strong>낯선 개념을 내 말로 이해해요.</strong></p>
+          <a href="#why-learncraft" className={styles.storyLink}>어떤 차이가 있는지 살펴보세요<span><ArrowDown size={19} aria-hidden="true" /></span></a>
           <div className={styles.ssoSlot}><SmartCampusSso /></div>
-          <div className={styles.heroFootnote}>
-            <span><Check size={14} aria-hidden="true" /> 교과서 단원에 맞춰</span>
-            <span><Check size={14} aria-hidden="true" /> 나에게 맞는 설명으로</span>
-          </div>
         </div>
-
-        <div ref={stageRef} className={cn(styles.heroStage, styles.heroIn)}>
-          <div className={styles.demoLabel}>
-            <span className={styles.demoBadge}>실제 사용 장면</span>
-            <span><MousePointer2 size={13} aria-hidden="true" /> 궁금한 상황을 골라 보세요</span>
+        <figure className={styles.comparisonScene} aria-label="같은 국어 질문에 대한 일반 AI와 LearnCraft의 실제 답변 발췌">
+          <div className={styles.question}>
+            <span className={styles.questionLabel}>국어 · 같은 작품, 같은 질문</span>
+            <p>{displayQuestion}</p><ArrowUpRight size={21} aria-hidden="true" />
           </div>
-          <div className={styles.sceneTabs} role="group" aria-label="보고 싶은 학습 장면">
-            {scenes.map(({ label, icon: Icon }, index) => (
-              <button type="button" key={label} aria-pressed={selected === index} aria-controls="hero-demo"
-                className={cn(styles.sceneTab, selected === index && styles.sceneTabActive)}
-                onClick={() => setSelected(index)}>
-                <Icon size={15} aria-hidden="true" /> {label}
-              </button>
-            ))}
+          <div className={styles.mobileSwitch} aria-label="살펴볼 실제 답변 선택">
+            <button type="button" aria-pressed={mobileAnswer === "general"} onClick={() => setMobileAnswer("general")}>AI에게 물었을 때</button>
+            <button type="button" aria-pressed={mobileAnswer === "learncraft"} onClick={() => setMobileAnswer("learncraft")}>LearnCraft로 배울 때</button>
           </div>
-          <div id="hero-demo" className={styles.heroTilt}>
-            <div className={styles.questionBubble}>
-              <span className={styles.questionAvatar} aria-hidden="true">나</span>
-              <p aria-live="polite">{scene.question}</p>
-              <span className={styles.questionArrow} aria-hidden="true"><ArrowRight size={16} /></span>
+          <div className={styles.answers}>
+            <article className={styles.generalAnswer} data-active={mobileAnswer === "general"}>
+              <header className={styles.answerHeader}><h2>AI에게 물었을 때</h2><span>실제 답변 발췌</span></header>
+              <p className={styles.answerContext}>질문만 입력한 답변</p>
+              <div className={styles.generalBody}>
+                <p className={styles.excerptTitle}>이리가 상징하는 것</p>
+                <blockquote className={styles.literaryQuote}>이강백의 희곡 「파수꾼」에서 이리는 실제로 존재하지 않는 허구적 존재로, 권력자가 지배 체제를 유지하기 위해 인위적으로 만들어낸 가상의 위협(공포의 대상)을 상징합니다.</blockquote>
+                <p className={styles.quoteFollowing}>이어서 권력 유지의 수단, 허위와 기만,<br />당대 현실에 대한 우의를 설명해요.</p>
+              </div>
+              <p className={styles.answerSummary}>상징의 의미와 시대적 배경</p>
+            </article>
+            <article className={styles.learncraftAnswer} data-active={mobileAnswer === "learncraft"}>
+              <header className={styles.answerHeader}><h2>LearnCraft로 배울 때<span className={styles.brandDot} aria-hidden="true" /></h2><span>실제 답변 발췌</span></header>
+              <p className={styles.answerContext}>1학년 · 공통국어 1 · 개념부터</p>
+              <div className={styles.ourBody}>
+                <p className={styles.storyExcerpt}>마을의 촌장은 <strong className={styles.sweep}>이리가 없다는 진실</strong>을 이미 알고 있으면서도 계속해서 이리의 존재를 믿게 만들어요.</p>
+                <div className={styles.symbolScene} aria-label="촌장이 이리라는 가상의 공포를 이용해 마을 사람들을 통제하는 관계. 흰 구름은 숨겨진 진실.">
+                  <div className={styles.symbolRow}>
+                    <div className={styles.symbolNode}><strong>촌장</strong><small>지배 권력</small></div>
+                    <ArrowRight size={16} className={styles.symbolArrow} aria-hidden="true" />
+                    <div className={styles.symbolFear}><strong>이리</strong><small>가상의 공포</small></div>
+                    <ArrowRight size={16} className={styles.symbolArrow} aria-hidden="true" />
+                    <div className={styles.symbolNode}><strong>마을 사람들</strong><small>통제 대상</small></div>
+                  </div>
+                  <div className={styles.symbolTruth}><Cloud size={22} aria-hidden="true" /><span><strong>흰 구름</strong>은 은폐된 진실</span></div>
+                </div>
+                <div className={styles.checkPreview}><span><Check size={14} aria-hidden="true" />확인 질문</span><p>파수꾼 다가 실제로 목격한,<br />‘진실’을 상징하는 소재는 무엇일까요?</p></div>
+              </div>
+              <p className={styles.answerSummary}>작품 속 상황 → 관계도 → 이해 확인</p>
+            </article>
+          </div>
+          <figcaption className={styles.evidenceCaption}><span>실제 답변 일부를 발췌해 재구성했어요.</span><button type="button" onClick={openOriginal}>전체 답변 · 비교 조건<ArrowRight size={13} aria-hidden="true" /></button></figcaption>
+        </figure>
+      </div>
+      <div className={cn(shared.shell, styles.footer)}><span>질문 하나가, 나의 이해가 되는 곳.</span><a href="#why-learncraft">LearnCraft의 이야기를 이어서<ArrowDown size={14} aria-hidden="true" /></a></div>
+      <dialog ref={dialogRef} className={styles.originalDialog} aria-labelledby="original-answer-title" onClose={() => setOriginalOpen(false)} onClick={event => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}>
+        <div className={styles.dialogPanel}>
+          <header className={styles.dialogHeader}><div><p>같은 질문, 실제 응답 기록</p><h2 id="original-answer-title">{displayQuestion}</h2></div><button type="button" onClick={() => dialogRef.current?.close()} aria-label="전체 답변 닫기"><X size={22} /></button></header>
+          <div className={styles.originalScroll}>
+            <p className={styles.methodNote}>{example.date}에 각 서비스의 새 대화에서 같은 질문을 한 번씩 입력한 결과예요. LearnCraft는 기본 화면의 ‘개념부터’ 설정과 선택한 단원 정보를 반영했어요. 첫 화면의 관계도와 확인 질문은 실제 응답을 발췌·축약해 재구성했어요. 아래는 화면 서식만 정리한 두 답변의 전체 내용이에요.</p>
+            <div className={styles.originalColumns}>
+              <article><h3>AI에게 물었을 때</h3><p className={styles.conditions}>{example.general.conditions}</p>{originalOpen && <OriginalAnswer>{example.general.response}</OriginalAnswer>}</article>
+              <article><h3>LearnCraft로 배울 때</h3><p className={styles.conditions}>{example.learncraft.conditions}</p>{originalOpen && <OriginalAnswer>{example.learncraft.response}</OriginalAnswer>}</article>
             </div>
-            <DeviceFrame label={scene.desktop.label} className="hidden sm:block">
-              <AppVideo key={scene.desktop.src} video={scene.desktop} />
-            </DeviceFrame>
-            <DeviceFrame variant="phone" className="mx-auto max-w-[280px] sm:hidden">
-              <AppVideo key={scene.phone.src} video={scene.phone} />
-            </DeviceFrame>
-          </div>
-          <div className={styles.demoCaption} aria-live="polite">
-            <span className={styles.liveDot} aria-hidden="true" />
-            <span>{scene.caption}</span>
-            <span className={styles.demoCount}>0{selected + 1} / 03</span>
+            <p className={styles.methodNote}>한 질문에 대한 사례이며 답변은 모드·설정·대화 맥락에 따라 달라질 수 있어요. 일반 AI도 작품 해석과 시각 자료, 연습 문제를 제공할 수 있어요. 이 사례는 국어 지식의 유무나 정답률을 비교한 것이 아니에요.</p>
           </div>
         </div>
-      </div>
-      <div className={cn(styles.shell, styles.heroBottom)}>
-        <span>답을 듣는 데서 끝나지 않도록.</span>
-        <a href="#how-it-works">나만의 공부 흐름 발견하기 <ArrowDown size={15} aria-hidden="true" /></a>
-      </div>
+      </dialog>
     </section>
   );
 }

@@ -33,7 +33,7 @@ export function LearningPath() {
 
   return <ol ref={list} className={styles.learningPath} aria-label="LearnCraft 공부 순서">
     {steps.map(([title, description], index) => (
-      <li key={title} style={{ "--step-delay": `${index * 220}ms` } as CSSProperties}>
+      <li key={title} style={{ "--step-delay": `${index * 650}ms` } as CSSProperties}>
         <span>{String(index + 1).padStart(2, "0")}</span>
         <strong><span className={styles.markerText}>{title}</span></strong>
         <small>{description}</small>

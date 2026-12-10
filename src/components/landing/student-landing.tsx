@@ -16,10 +16,10 @@ import { VisualShowcase } from "./visual-showcase";
 import styles from "./landing.module.css";
 
 const manifestoLines = [
-  { text: "AI는 많은 것을 알지만, 내가 어디까지 배웠는지는 몰라요." },
-  { text: "그래서 설명이 길고 어렵고, 안 배운 내용까지 나오죠." },
-  { text: "LearnCraft는 내가 배우는 교과서와 학년을 기준으로,", accent: true },
-  { text: "우리가 쉽게 이해할 수 있는 방법으로 설명해요.", accent: true },
+  { text: "AI의 설명이 정확해도, 나에게는 어려울 수 있어요." },
+  { text: "낯선 용어나 아직 안 배운 내용이 나올 수 있으니까요." },
+  { text: "LearnCraft는 선택한 학년·과목·단원을 기준으로,", accent: true },
+  { text: "이해를 돕는 설명과 확인 문제, 복습을 이어 줘요.", accent: true },
 ];
 
 const questions = [
