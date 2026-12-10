@@ -13,7 +13,7 @@ import styles from "./landing.module.css";
 type Step = {
   key: string; label: string; title: [string, string];
   body: Array<{ text: string; emphasis: string }>;
-  question: string; points: string[];
+  points: string[];
   video?: LandingVideo; phoneVideo?: LandingVideo;
   selection?: string[];
 };
@@ -22,9 +22,8 @@ const steps: Step[] = [
     key: "textbook", label: "학년·과목·단원 고르기", title: ["내 학년과 과목부터,", "오늘 공부할 단원까지."],
     body: [
       { text: "내 학년과 과목을 고른 뒤, ", emphasis: "교과서 목차에서 단원을 선택해요." },
-      { text: "무엇부터 물어볼지 막막하다면 ", emphasis: "학습 목표와 질문 예시부터 살펴보세요." },
+      { text: "학습 목표로 배울 내용을 확인하고, ", emphasis: "질문 예시로 공부를 시작해요." },
     ],
-    question: "내가 배우는 내용으로 시작하고 싶어.",
     points: ["우리 학교 교과서 목차", "질문이 막막할 땐 예시부터"],
     selection: ["학년", "과목", "단원"],
     video: videos.selection, phoneVideo: videos.phoneSelection,
@@ -32,10 +31,9 @@ const steps: Step[] = [
   {
     key: "question", label: "질문하고 이해하기", title: ["고른 단원에서,", "궁금한 것부터."],
     body: [
-      { text: "궁금한 내용을 직접 적거나 ", emphasis: "질문 예시로 시작해 보세요." },
-      { text: "설명이 어렵다면 ", emphasis: "‘더 쉽게 설명’으로 다시 물어보세요." },
+      { text: "단원을 골랐다면 ", emphasis: "모르는 부분을 내 말로 물어보세요." },
+      { text: "한 번에 이해되지 않아도 괜찮아요. ", emphasis: "‘더 쉽게 설명’으로 다시 물어봐요." },
     ],
-    question: "이 부분이 왜 이렇게 되는지 모르겠어.",
     points: ["직접 질문하거나 예시로 시작", "4가지 답변 방식과 쉬운 재설명"],
     video: videos.askDesktop, phoneVideo: videos.askPhone,
   },
@@ -43,18 +41,16 @@ const steps: Step[] = [
     key: "visual", label: "그림으로 이해하기", title: ["글로 안 풀리면,", "그림으로."],
     body: [
       { text: "식만 봐서는 감이 오지 않을 때, ", emphasis: "그래프를 함께 요청해 보세요." },
-      { text: "꼭짓점과 대칭축을 짚으며 ", emphasis: "식과 그림을 연결해 이해해요." },
+      { text: "꼭짓점과 대칭축을 눈으로 짚으며 ", emphasis: "식이 나타내는 모양을 이해해요." },
     ],
-    question: "이 식은 어떤 모양의 그래프야?",
     points: ["설명과 그림을 한 화면에서", "그래프·지도·도형·흐름도"],
   },
   {
     key: "quiz", label: "직접 확인하기", title: ["알 것 같다면,", "한 문제."],
     body: [
       { text: "방금 배운 내용으로 ", emphasis: "확인 문제를 직접 풀어봐요." },
-      { text: "막히면 힌트를 열고, ", emphasis: "채점과 풀이로 이해를 점검해요." },
+      { text: "막히면 힌트를 열어 다시 생각해 보고, ", emphasis: "채점과 풀이로 이해를 점검해요." },
     ],
-    question: "진짜 이해한 건지 확인하고 싶어.",
     points: ["필요한 만큼 단계별 힌트", "바로 확인하는 채점과 풀이"],
     video: videos.quiz, phoneVideo: videos.phoneQuiz,
   },
@@ -62,9 +58,8 @@ const steps: Step[] = [
     key: "review", label: "다시 꺼내 보기", title: ["좋은 설명은,", "내 북마크에."],
     body: [
       { text: "다시 보고 싶은 설명은 ", emphasis: "북마크에 저장해 두세요." },
-      { text: "과목·단원별로 찾거나 ", emphasis: "그림이 담긴 PDF로 꺼내 보세요." },
+      { text: "복습할 때 과목·단원별로 찾아보고, ", emphasis: "그림이 담긴 PDF로도 꺼내 봐요." },
     ],
-    question: "이 설명, 시험 전에 다시 보고 싶어.",
     points: ["과목·단원별 정리와 검색", "북마크와 PDF로 복습"],
     video: videos.bookmark, phoneVideo: videos.phoneBookmark,
   },
@@ -75,16 +70,15 @@ function StepText({ index }: { index: number }) {
   return (
     <div className={styles.stepCopy}>
       <div className={styles.stepHeading}>
-      <p className={styles.stepNumber}><span>0{index + 1}</span> {step.label}</p>
-      <p className={styles.studentQuestion}>“{step.question}”</p>
-      <h3 className={styles.storyTitle}>{step.title[0]}<br /><span>{step.title[1]}</span></h3>
-      {step.selection && (
-        <ol className={styles.selectionSequence} aria-label="학습 범위 선택 순서">
-          {step.selection.map((label, index) => (
-            <li key={label}><span>{index + 1}</span>{label}</li>
-          ))}
-        </ol>
-      )}
+        <p className={styles.stepNumber}><span>0{index + 1}</span> {step.label}</p>
+        <h3 className={styles.storyTitle}>{step.title[0]}<br /><span>{step.title[1]}</span></h3>
+        {step.selection && (
+          <ol className={styles.selectionSequence} aria-label="학습 범위 선택 순서">
+            {step.selection.map((label, index) => (
+              <li key={label}><span>{index + 1}</span>{label}</li>
+            ))}
+          </ol>
+        )}
       </div>
       <div className={styles.stepBody}>{step.body.map(({ text, emphasis }) => (
         <p key={emphasis}>{text}<strong>{emphasis}</strong></p>

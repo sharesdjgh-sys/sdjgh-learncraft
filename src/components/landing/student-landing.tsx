@@ -5,6 +5,7 @@ import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 import { Comparison } from "./comparison";
 import { FeatureStory } from "./feature-story";
+import { StudyFlowFilm } from "./study-flow-film";
 import { Hero } from "./hero";
 import { LandingNavigation } from "./landing-navigation";
 import { LandingInstallButton } from "./landing-install-button";
@@ -50,10 +51,7 @@ export function StudentLanding() {
         <section id="learning-flow" className={styles.learningBridgeSection} aria-labelledby="bridge-title">
           <div className={cn(styles.shell, styles.learningBridge)}>
             <Reveal className={styles.bridgeArt}>
-              <span className={styles.artOrbit} aria-hidden="true" />
-              <Image src="/images/landing/learning-notebook.webp" alt="" width={1000} height={1000}
-                sizes="(max-width: 639px) 75vw, 360px" className={styles.notebookArt} />
-              <span className={styles.artSticker}>묻고, 풀고, 다시 보고.</span>
+              <StudyFlowFilm />
             </Reveal>
             <Reveal className={styles.bridgeCopy}>
               <p className={styles.eyebrow}>혼자 공부해도, 혼자 막히지 않게</p>

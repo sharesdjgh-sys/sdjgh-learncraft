@@ -7,8 +7,8 @@ import type { LandingVideo } from "./landing-data";
 import styles from "./landing.module.css";
 
 /** Visible, active recordings play automatically; explicit pause always takes precedence. */
-export function AppVideo({ video, active = true, className, style }: {
-  video: LandingVideo; active?: boolean; className?: string; style?: CSSProperties;
+export function AppVideo({ video, active = true, showControls = true, className, style }: {
+  video: LandingVideo; active?: boolean; showControls?: boolean; className?: string; style?: CSSProperties;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const visible = useRef(false);
@@ -77,7 +77,7 @@ export function AppVideo({ video, active = true, className, style }: {
         muted loop playsInline preload="none" aria-label={video.description}
         className={styles.videoElement}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />
-      {failed ? <p className={styles.videoFallback}>화면 이미지로 확인해 주세요.</p> : (
+      {failed ? <p className={styles.videoFallback}>화면 이미지로 확인해 주세요.</p> : showControls && (
         <button type="button" onClick={togglePlayback} className={styles.videoControl}
           aria-label={playing ? "소개 영상 일시정지" : "소개 영상 재생"}>
           {playing ? <Pause size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}

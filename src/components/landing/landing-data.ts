@@ -1,6 +1,7 @@
 // 학생용 소개 페이지 데이터
-// - 영상과 캡처는 모두 실제 LearnCraft에서 질문하고 받은 화면입니다
+// - videos와 캡처는 실제 LearnCraft에서 질문하고 받은 화면입니다
 //   (public/videos/landing, public/images/landing).
+// - studyFlowFilm은 원래 노트 일러스트를 Gemini API로 애니메이션화한 영상입니다.
 // - 시각 자료 전시의 일부 카드는 앱의 실제 렌더러로 고정 데이터를 그립니다 (AI 호출 없음).
 
 export type LandingScreen = {
@@ -24,6 +25,11 @@ export type LandingVideo = {
 function video(name: string, width: number, height: number, label: string, description: string): LandingVideo {
   return { src: `/videos/landing/${name}.mp4`, poster: `/videos/landing/${name}.webp`, width, height, label, description };
 }
+
+export const studyFlowFilm: LandingVideo = video(
+  "photosynthesis-notebook-readable", 1280, 720, "광합성, 그림으로 쉽게 이해해요.",
+  "노트의 복잡한 광합성 설명에서 빛·물·이산화탄소를 골라내면 종이 식물이 펼쳐집니다. 빛이 잎에 닿고, 물은 뿌리에서 잎으로, 이산화탄소는 공기에서 잎으로 이동한 뒤 양분이 만들어지는 일러스트 애니메이션",
+);
 
 export const videos = {
   askDesktop: video(
