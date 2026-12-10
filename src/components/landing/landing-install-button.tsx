@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AppWindow, Download, Share, X } from "lucide-react";
 import { usePwaInstall } from "@/components/pwa/pwa-provider";
+import styles from "./closing-invitation.module.css";
 
 /** 모바일·태블릿 방문자에게 홈 화면 추가(또는 이미 설치된 앱 열기) 버튼을 함께 보여 줍니다. */
 export function LandingInstallButton() {
@@ -21,7 +22,7 @@ export function LandingInstallButton() {
       {installedOnDevice ? (
         <a
           href="/learn?launch=pwa"
-          className="inline-flex min-h-14 items-center justify-center gap-2 rounded-[14px] border border-white/30 bg-white/10 px-5 text-[.96rem] font-bold text-white transition hover:bg-white/18 min-[1024px]:hidden"
+          className={styles.installButton}
         >
           <AppWindow size={18} aria-hidden="true" />
           설치된 앱으로 열기
@@ -30,7 +31,7 @@ export function LandingInstallButton() {
         <button
           type="button"
           onClick={() => void handleInstall()}
-          className="inline-flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-[14px] border border-white/30 bg-white/10 px-5 text-[.96rem] font-bold text-white transition hover:bg-white/18 min-[1024px]:hidden"
+          className={styles.installButton}
         >
           <Download size={18} aria-hidden="true" />
           홈 화면에 추가

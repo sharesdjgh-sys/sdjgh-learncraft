@@ -15,6 +15,12 @@
   word-break: keep-all;
 }
 .page section[id] { scroll-margin-top: 6rem; }
+/* Keep landing scroll controls available without competing with the content. */
+:global(html):has(.page), .page { scrollbar-width: thin; scrollbar-color: #c9c7c5 transparent; }
+:global(html):has(.page)::-webkit-scrollbar, .page ::-webkit-scrollbar { width: 8px; height: 8px; }
+:global(html):has(.page)::-webkit-scrollbar-track, .page ::-webkit-scrollbar-track { background: transparent; }
+:global(html):has(.page)::-webkit-scrollbar-thumb, .page ::-webkit-scrollbar-thumb { background: #c9c7c5; border: 2px solid transparent; border-radius: 999px; background-clip: padding-box; }
+:global(html):has(.page)::-webkit-scrollbar-thumb:hover, .page ::-webkit-scrollbar-thumb:hover { background-color: #aaa7a4; }
 .page button, .page a { -webkit-tap-highlight-color: transparent; }
 .page button { cursor: pointer; }
 .page button:disabled { cursor: default; }
@@ -34,7 +40,7 @@
 @media (prefers-reduced-motion: reduce) { .headerNavLink { transition: none; } }
 .headerLogin { display: inline-flex; min-height: 42px; gap: .65rem; align-items: center; padding: 0 1.15rem; border-radius: 50px; background: var(--brand); color: white; box-shadow: 0 4px 14px -6px rgba(104, 71, 232, .4); font-size: .83rem; font-weight: 700; transition: background .2s, transform .2s; }
 .headerLogin:hover { background: var(--brand-dark); transform: translateY(-1px); }
-.progressBar { position: absolute; inset: auto 0 -1px; height: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; }
+.progressBar { position: absolute; inset: auto 0 -1px; height: 1px; background: #b9b5c1; transform: scaleX(0); transform-origin: left; }
 .main { padding-top: 76px; }
 .eyebrow { display: flex; align-items: center; gap: .6rem; color: var(--brand); font-size: .82rem; font-weight: 750; letter-spacing: -.015em; }
 .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
@@ -277,11 +283,12 @@
 
 /* Getting started and a compact, native disclosure FAQ. */
 .gettingStarted { display: grid; grid-template-columns: .9fr 1.1fr; gap: 6rem; padding-block: 6rem; }
-.startSteps { display: flex; flex-direction: column; gap: 1.4rem; margin-block: 2.3rem 1.4rem; }
+.gettingStarted .sectionTitle { font-size: clamp(2rem, 3vw, 3.2rem); }
+.startSteps { display: flex; flex-direction: column; gap: 1.8rem; margin-block: 2.3rem 1.8rem; }
 .startSteps li { display: flex; gap: 1rem; }
 .startSteps li > span { display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; background: #efebf7; border-radius: 50%; color: #6d579d; font-size: .75rem; font-weight: 700; }
-.startSteps strong { display: block; font-size: .9rem; font-weight: 700; line-height: 30px; }
-.startSteps p { margin-top: .1rem; color: var(--ink-3); font-size: .8rem; line-height: 1.8; }
+.startSteps strong { display: block; font-size: 1.05rem; font-weight: 700; line-height: 30px; }
+.startSteps p { margin-top: .35rem; color: var(--ink-3); font-size: .94rem; line-height: 1.85; }
 .faqList { padding-top: .5rem; }
 .faqLabel { font-size: .77rem; font-weight: 700; color: #807288; margin-bottom: .9rem; }
 .faqItem { border-top: 1px solid var(--line); }
@@ -293,24 +300,6 @@
 .faqItem p { padding-bottom: 1.5rem; padding-right: 1.5rem; font-size: .87rem; line-height: 1.9; color: var(--ink-3); }
 .faqNote { margin-top: 1.3rem; display: flex; align-items: center; gap: .5rem; font-size: .73rem; color: #817989; }
 
-/* Closing statement. */
-.finale { position: relative; overflow: hidden; isolation: isolate; color: white; background: #493675; }
-.finaleGlow { position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 90% 10%, #9272c678, transparent 65%); }
-.finaleInner { padding-block: 5rem; display: grid; grid-template-columns: 1.4fr .6fr; align-items: center; gap: 2rem; }
-.finaleEyebrow { color: #d5c6ef; font-size: .8rem; font-weight: 650; }
-.displayTitle { margin-top: 1.2rem; font-size: clamp(2.2rem, 4.3vw, 4.5rem); line-height: 1.2; font-weight: 760; letter-spacing: -.055em; text-wrap: balance; }
-.displayTitle > span { color: #deecb7; }
-.finaleDescription { margin-top: 1.5rem; font-size: .95rem; color: #d5c8e5; }
-.finaleActions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-.primaryCtaLight { background: #f3f6e8; color: #39314d; box-shadow: 0 10px 25px #24123533; }
-.primaryCtaLight:hover { background: white; color: #493675; }
-.finaleNote { display: flex; align-items: center; gap: .4rem; margin-top: 1.3rem; color: #c8b8dd; font-size: .72rem; }
-.finaleGraphic { display: grid; grid-template-columns: 1fr 1fr; align-items: center; justify-items: center; max-width: 330px; justify-self: end; position: relative; }
-.graphicQuestion, .graphicAnswer { display: grid; place-items: center; width: 130px; height: 160px; font-family: Georgia, serif; font-size: 7rem; line-height: 1; border-radius: 22px; box-shadow: 0 12px 0 #28143b29; }
-.graphicQuestion { background: #b7a0d7; color: #493675; transform: rotate(-13deg) translateY(-15px); }
-.graphicAnswer { background: #deecb7; color: #58653b; transform: rotate(10deg) translateY(20px); }
-.finaleGraphic > svg { position: absolute; left: 44%; top: -35px; color: #f4eec8; transform: rotate(-70deg); }
-.graphicCaption { grid-column: 1 / -1; margin-top: 3rem; font-size: .72rem; color: #d3c2e7; }
 .footer { background: #f5f3ef; border-top: 1px solid #e5e0e9; padding-block: 2rem; }
 .footerInner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .footerSchool { display: flex; align-items: center; gap: 1.5rem; }
@@ -355,7 +344,6 @@
   .showcaseFeatured .showcaseImage, .showcaseImage { height: 250px; }
   .galleryHint { display: none; }
   .gettingStarted { gap: 2.5rem; }
-  .finaleGraphic { transform: scale(.8); transform-origin: right; }
   .headerNav { gap: .45rem; }
   .headerNavLink { width: 46px; height: 46px; padding: 0; }
   .headerNavLabel { display: none; }
@@ -401,12 +389,6 @@
   .gettingStarted { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 3.5rem; }
   .faqItem summary { font-size: .86rem; padding-block: 1.15rem; }
   .faqItem p { font-size: .82rem; }
-  .finaleInner { grid-template-columns: 1fr; padding-block: 3.5rem; }
-  .finaleGraphic { display: none; }
-  .displayTitle { font-size: 2.15rem; }
-  .finaleEyebrow { font-size: .73rem; }
-  .finaleDescription { font-size: .85rem; }
-  .finaleNote { font-size: .65rem; }
   .footerInner { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .footerSchool { flex-direction: column; align-items: flex-start; gap: 1rem; }
 }
@@ -425,7 +407,7 @@
   :global(html):has(.page) { scroll-behavior: auto; }
 }
 
-/* School-specific learning flow compared with general-purpose assistants. */
+/* Curriculum-based learning flow compared with general-purpose assistants. */
 .comparisonSection { background: #f5f2fa; border-bottom: 1px solid #e6e0ee; }
 .comparisonLayout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: 3.5rem; padding-block: 6rem; align-items: start; }
 .comparisonIntro { position: sticky; top: 7rem; }

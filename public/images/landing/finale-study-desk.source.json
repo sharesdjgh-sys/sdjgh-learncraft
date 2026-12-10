@@ -1,0 +1,9 @@
+{
+  "tool": "built-in image_gen",
+  "purpose": "Decorative stationery background for the final LearnCraft invitation; learning content is composed separately from actual product output.",
+  "generatedAt": "2026-12-10T15:12:22.814Z",
+  "width": 1536,
+  "height": 1024,
+  "promptFile": "finale-study-desk.prompt.txt",
+  "processing": "WebP encoding only; original composition preserved."
+}

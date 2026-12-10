@@ -94,7 +94,7 @@
   .description { display: none; }
   .heading h2 { font-size: clamp(1.55rem, 6vw, 1.9rem); }
   .eyebrow { font-size: .68rem; margin-bottom: .45rem; }
-  .filters { flex-wrap: nowrap; overflow-x: auto; padding-block: 2px 5px; scrollbar-width: thin; scrollbar-color: #d8d0e5 transparent; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; padding-block: 2px 5px; scrollbar-width: thin; scrollbar-color: #c9c7c5 transparent; }
   .filters button { flex-shrink: 0; padding-inline: .8rem; font-size: .72rem; min-height: 34px; }
   .count > span:last-child { margin-left: .2rem; font-size: .61rem; }
   .count > span:last-child { display: none; }

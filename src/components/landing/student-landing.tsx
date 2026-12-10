@@ -1,14 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpenText, Check, ChevronRight, Plus } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpenText, ChevronRight, Plus } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 import { Comparison } from "./comparison";
+import { ClosingInvitation } from "./closing-invitation";
 import { FeatureStory } from "./feature-story";
 import { StudyFlowFilm } from "./study-flow-film";
 import { Hero } from "./hero";
 import { LandingNavigation } from "./landing-navigation";
-import { LandingInstallButton } from "./landing-install-button";
 import { LearningPath } from "./learning-path";
 import { LandingScrollSnap } from "./landing-scroll-snap";
 import { Reveal, ScrollIntroText, ScrollProgressBar, TextMarkerSweep } from "./scroll-kit";
@@ -23,10 +23,10 @@ const manifestoLines = [
 ];
 
 const questions = [
-  { title: "처음인데, 뭘 물어보면 좋을까요?", body: "로그인한 뒤 학년·과목·단원을 골라 보세요. 학습 화면의 질문 예시로 시작해도 좋아요. ‘이 개념을 쉽게 설명해 줘’처럼 지금 궁금한 것을 편하게 적어보세요." },
+  { title: "무엇부터 물어봐야 할지 모르겠어요.", body: "‘이 개념을 쉽게 설명해 줘’, ‘이 둘은 뭐가 달라?’처럼 수업에서 헷갈렸던 부분을 물어보세요. 질문을 길게 정리할 필요는 없어요. 학습 화면에 나오는 질문 예시로 시작해도 좋아요." },
   { title: "설명이 너무 어렵거나 답이 이상하면요?", body: "어려운 설명은 ‘더 쉽게 설명’으로 다시 물어보세요. AI는 틀릴 수 있으니 중요한 답은 교과서와 학교 공식 해설을 함께 확인해 주세요. 채점 기준은 담당 선생님 안내가 우선이에요." },
   { title: "휴대폰에서도 쓸 수 있나요?", body: "네. 휴대폰 브라우저에서도 이용할 수 있어요. 홈 화면에 추가하면 앱처럼 열 수 있고, iPhone은 Safari의 공유 메뉴에서 ‘홈 화면에 추가’를 선택하면 돼요." },
-  { title: "나중에 다시 보려면 어떻게 하나요?", body: "답변의 북마크 버튼을 눌러 직접 저장해 주세요. 학습 북마크에서 과목과 단원별로 찾아볼 수 있어요. 하루에 질문할 수 있는 남은 횟수는 학습 화면에서 확인할 수 있어요." },
+  { title: "이해한 내용을 나중에 다시 보고 싶어요.", body: "다시 보고 싶은 답변에서 ‘북마크’를 눌러 주세요. 학습 북마크에 모인 설명을 과목·단원별로 찾아볼 수 있어요. 시험 전에는 저장한 설명을 꺼내 보며 복습해 보세요." },
 ];
 
 export function StudentLanding() {
@@ -68,17 +68,17 @@ export function StudentLanding() {
 
         <section id="getting-started" className={cn(styles.shell, styles.gettingStarted)} aria-labelledby="start-title">
           <Reveal>
-            <p className={styles.eyebrow}>준비는 간단해요</p>
-            <h2 id="start-title" className={styles.sectionTitle}>처음이어도,<br />이렇게 시작해요.</h2>
+            <p className={styles.eyebrow}>LearnCraft가 처음이라면</p>
+            <h2 id="start-title" className={styles.sectionTitle}>지금 배우는 단원에서,<br /><span className={styles.accentText}>첫 질문을 시작해요.</span></h2>
             <ol className={styles.startSteps}>
-              <li><span>1</span><div><strong>학교 계정으로 로그인</strong><p>학교에서 받은 학번 또는 아이디를 준비해요.</p></div></li>
-              <li><span>2</span><div><strong>오늘 공부할 단원 선택</strong><p>학년과 과목을 고르고 교과서 목차를 찾아요.</p></div></li>
-              <li><span>3</span><div><strong>궁금한 것 하나 질문</strong><p>어디서 막혔는지 한 문장으로 시작하면 돼요.</p></div></li>
+              <li><span>1</span><div><strong>내 계정으로 로그인해요</strong><p>학교에서 안내받은 학번 또는 아이디와 비밀번호를 입력해요.</p></div></li>
+              <li><span>2</span><div><strong>학년·과목·단원을 골라요</strong><p>내 학년과 과목을 고른 뒤, 교과서 목차에서 지금 배우는 단원을 선택해요.</p></div></li>
+              <li><span>3</span><div><strong>막힌 부분을 내 말로 물어봐요</strong><p>‘여기가 왜 이렇게 되는지 모르겠어.’ 궁금한 부분부터 편하게 적어 보세요.</p></div></li>
             </ol>
-            <Link href="/login" className={styles.textLink}>내 단원으로 시작하기 <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link href="/login" className={styles.textLink}>로그인하고 시작하기 <ArrowRight size={16} aria-hidden="true" /></Link>
           </Reveal>
           <Reveal className={styles.faqList} delay={100}>
-            <p className={styles.faqLabel}>미리 궁금할 것들</p>
+            <p className={styles.faqLabel}>처음 사용할 때 궁금한 점</p>
             {questions.map(({ title, body }, index) => (
               <details key={title} className={styles.faqItem} open={index === 0}>
                 <summary>{title}<Plus size={18} aria-hidden="true" /></summary>
@@ -89,25 +89,7 @@ export function StudentLanding() {
           </Reveal>
         </section>
 
-        <section className={styles.finale} aria-labelledby="finale-title">
-          <div className={styles.finaleGlow} aria-hidden="true" />
-          <div className={cn(styles.shell, styles.finaleInner)}>
-            <Reveal>
-              <p className={styles.finaleEyebrow}>이제, 나의 공부를 시작할 시간</p>
-              <h2 id="finale-title" className={styles.displayTitle}>오늘의 “모르겠어”가<br />내일의 <span>“알겠어!”</span>로.</h2>
-              <p className={styles.finaleDescription}>오늘 배운 것 중, 딱 하나만 물어보세요.</p>
-              <div className={styles.finaleActions}>
-                <Link href="/login" className={cn(styles.primaryCta, styles.primaryCtaLight)}>학교 계정으로 시작하기 <ArrowRight size={18} aria-hidden="true" /></Link>
-                <LandingInstallButton />
-              </div>
-              <p className={styles.finaleNote}><Check size={14} aria-hidden="true" /> 우리 학교 교과서를 기준으로 · 나만의 속도로</p>
-            </Reveal>
-            <div className={styles.finaleGraphic} aria-hidden="true">
-              <span className={styles.graphicQuestion}>?</span><ArrowDown size={30} /><span className={styles.graphicAnswer}>!</span>
-              <span className={styles.graphicCaption}>질문이 이해로 바뀌는 곳</span>
-            </div>
-          </div>
-        </section>
+        <ClosingInvitation />
       </main>
 
       <footer className={styles.footer}>

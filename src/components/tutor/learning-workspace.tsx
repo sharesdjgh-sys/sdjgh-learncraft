@@ -6,6 +6,7 @@ import { LearningQuizContext } from "@/components/ui/learning-quiz-context";
 import { learningTextContext } from "@/lib/inline-learning-image";
 import { detachInlineLearningImages } from "@/lib/bookmark-content";
 import { readLearningSession, writeLearningSession } from "@/lib/learning-session-cache";
+import { readLandingQuestion, takeLandingQuestion } from "@/lib/landing-question";
 import Image from "next/image";
 import { UnitVocabulary } from "./unit-vocabulary";
 import { buildChapterVocabulary, chapterVocabularyContext, unitVocabularyTerms, vocabularyExplanationSchema, vocabularyExplanationMarkdown, vocabularyTermKey } from "@/features/vocabulary/content";
@@ -877,6 +878,14 @@ function LearningWorkspaceContent({ units, initialGrade, studentId, studentName,
         setConversationOpen(!restoredHome && !restoredOverview
           && (savedCache?.conversationOpen ?? Boolean(restored?.messages.length)));
       }
+      if (readLandingQuestion()) {
+        setHomeOpen(true);
+        setCourseOverviewOpen(false);
+        setVocabularyOpen(false);
+        setDrawerView("COURSES");
+        setDrawerOpen(true);
+        setNotice("적어 둔 질문으로 공부할 과목과 단원을 골라 주세요.");
+      }
       setSessionReady(true);
     })();
     return () => { cancelled = true; };
@@ -985,7 +994,12 @@ function LearningWorkspaceContent({ units, initialGrade, studentId, studentName,
     });
   }
 
-  function selectUnit(unitId: string) {
+  function selectUnit(unitId: string, restoreLandingQuestion = true) {
+    const landingQuestion = restoreLandingQuestion ? takeLandingQuestion() : null;
+    if (landingQuestion) {
+      setNotice("적어 둔 질문을 가져왔어요. 내용을 확인하고 보내 주세요.");
+      window.setTimeout(() => setNotice(""), 4000);
+    }
     setLearningLevel("FOUNDATION");
     autoScrollRef.current = true;
     setHomeOpen(false);
@@ -1000,6 +1014,7 @@ function LearningWorkspaceContent({ units, initialGrade, studentId, studentName,
       setMessages(currentSession?.messages ?? messages);
       setConversationOpen(false);
       setDrawerOpen(false);
+      if (landingQuestion) setInput(landingQuestion);
       return;
     }
     if (!homeOpen && !courseOverviewOpen) {
@@ -1012,7 +1027,7 @@ function LearningWorkspaceContent({ units, initialGrade, studentId, studentName,
     setSelectedUnitId(unitId);
     setMessages(nextSession?.messages ?? []);
     setConversationOpen(false);
-    setInput("");
+    setInput(landingQuestion ?? "");
     setAttachments([]);
     setAttachmentError("");
     setRetryRequest(null);
@@ -1020,7 +1035,7 @@ function LearningWorkspaceContent({ units, initialGrade, studentId, studentName,
   }
 
   function openVocabulary(unitId: string) {
-    selectUnit(unitId);
+    selectUnit(unitId, false);
     setVocabularyOpen(true);
     setConversationOpen(true);
   }
