@@ -1,0 +1,207 @@
+[
+  {
+    "id": "korean-sound-0",
+    "subject": "국어",
+    "label": "국물 → [궁물], 바뀌는 소리가 보여요.",
+    "caption": "뒤의 ㅁ을 만나 받침 ㄱ이 ㅇ으로 바뀌어요. 도식의 ㄱ → ㅇ을 따라 읽어 보세요.",
+    "format": "발음 과정 도식",
+    "question": "국물은 왜 [궁물]로 읽어? 소리가 바뀌는 과정을 도식으로 보여줘.",
+    "course": "공통국어 1",
+    "unit": "음운의 변동",
+    "capturedAt": "2026-12-10T14:14:48.238Z",
+    "references": [
+      {
+        "title": "국립국어원 · 표준 발음법 제18항",
+        "url": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002"
+      }
+    ],
+    "image": {
+      "src": "/images/landing/subjects/korean-sound-0.webp",
+      "alt": "뒤의 ㅁ을 만나 받침 ㄱ이 ㅇ으로 바뀌어요. 도식의 ㄱ → ㅇ을 따라 읽어 보세요.",
+      "width": 996,
+      "height": 692
+    }
+  },
+  {
+    "id": "english-location-0",
+    "subject": "영어",
+    "label": "다녀왔거나, 아직 가 있거나.",
+    "caption": "been은 돌아온 모습, gone은 아직 제주도에 있는 모습으로 비교했어요. 지금 위치를 보세요.",
+    "format": "상황 비교 그림",
+    "question": "She has been to Jeju랑 She has gone to Jeju는 뭐가 달라? 현재 위치가 확실히 구분되게, 글자 적은 두 칸 그림으로 보여줘.",
+    "course": "공통영어 1",
+    "unit": "Language in Use",
+    "capturedAt": "2026-12-10T14:15:41.331Z",
+    "references": [
+      {
+        "title": "Cambridge Dictionary · Been or gone?",
+        "url": "https://dictionary.cambridge.org/grammar/british-grammar/been-or-gone"
+      }
+    ],
+    "image": {
+      "src": "/images/landing/subjects/english-location-0.webp",
+      "alt": "been은 돌아온 모습, gone은 아직 제주도에 있는 모습으로 비교했어요. 지금 위치를 보세요.",
+      "width": 1200,
+      "height": 896,
+      "original": {
+        "src": "/images/landing/subjects/english-location-0-full.webp",
+        "width": 996,
+        "height": 1037
+      }
+    }
+  },
+  {
+    "id": "math-vertex-0",
+    "subject": "수학",
+    "label": "가장 높은 점에서, 최댓값을 읽어요.",
+    "caption": "꼭짓점 (2, 5)의 높이를 보세요. x가 2일 때 y가 가장 큰 5가 돼요.",
+    "format": "함수 그래프",
+    "question": "y = -x² + 4x + 1의 그래프로 최댓값을 알려줘. 그래프에는 꼭짓점을 표시해줘.",
+    "course": "공통수학 1",
+    "unit": "이차함수의 최대, 최소",
+    "capturedAt": "2026-12-10T13:07:41.191Z",
+    "references": [],
+    "image": {
+      "src": "/images/landing/subjects/math-vertex-0.webp",
+      "alt": "꼭짓점 (2, 5)의 높이를 보세요. x가 2일 때 y가 가장 큰 5가 돼요.",
+      "width": 996,
+      "height": 794
+    }
+  },
+  {
+    "id": "science-evaporation-0",
+    "subject": "통합과학",
+    "label": "땀이 마르며, 피부의 열을 가져가요.",
+    "caption": "피부에서 땀방울로 향하는 화살표를 보세요. 물이 증발할 때 열을 흡수해 피부가 시원해져요.",
+    "format": "원리 설명 그림",
+    "question": "땀이 마르면 왜 시원해져? 손등의 땀방울이 열을 흡수해 증발하는 모습을 간단한 그림으로 보여줘.",
+    "course": "통합과학2",
+    "unit": "에너지의 흡수와 방출",
+    "capturedAt": "2026-12-10T14:16:28.375Z",
+    "references": [
+      {
+        "title": "American Chemical Society · Don’t Sweat It",
+        "url": "https://www.acs.org/content/dam/acsorg/education/resources/k-8/science-activities/articles/dont-sweat-it.pdf"
+      }
+    ],
+    "image": {
+      "src": "/images/landing/subjects/science-evaporation-0.webp",
+      "alt": "피부에서 땀방울로 향하는 화살표를 보세요. 물이 증발할 때 열을 흡수해 피부가 시원해져요.",
+      "width": 1200,
+      "height": 896,
+      "original": {
+        "src": "/images/landing/subjects/science-evaporation-0-full.webp",
+        "width": 996,
+        "height": 1074
+      }
+    }
+  },
+  {
+    "id": "social-movie-cost-0",
+    "subject": "통합사회",
+    "label": "표값 외에, 포기한 알바비도 있어요.",
+    "caption": "표값 1만 원에 포기한 알바비 2만 원을 더해요. 이 예시의 기회비용은 3만 원이에요.",
+    "format": "비용 비교 그래프",
+    "question": "영화표는 1만원이고, 영화를 안 보면 알바로 2만원을 벌 수 있어. 영화의 기회비용을 그래프로 보여줘.",
+    "course": "통합사회2",
+    "unit": "합리적 선택과 경제 주체의 역할",
+    "capturedAt": "2026-12-10T14:11:40.531Z",
+    "references": [
+      {
+        "title": "시사경제용어사전 · 기회비용",
+        "url": "https://mofe.go.kr/sisa/dictionary/detail?idx=393"
+      }
+    ],
+    "image": {
+      "src": "/images/landing/subjects/social-movie-cost-0.webp",
+      "alt": "표값 1만 원에 포기한 알바비 2만 원을 더해요. 이 예시의 기회비용은 3만 원이에요.",
+      "width": 996,
+      "height": 782
+    }
+  },
+  {
+    "id": "history-capital-0",
+    "subject": "한국사",
+    "label": "수도를 옮긴 방향이, 지도에 보여요.",
+    "caption": "국내성 → 평양 → 한강을 따라가 보세요. 남쪽으로 옮긴 수도와 남진의 방향이 연결돼요.",
+    "format": "시대 지도",
+    "question": "장수왕은 왜 평양으로 수도를 옮겼어? 국내성, 평양, 한강의 위치를 시대 지도로 보여줘.",
+    "course": "한국사1",
+    "unit": "고대 국가의 성장",
+    "capturedAt": "2026-12-10T14:12:32.977Z",
+    "references": [
+      {
+        "title": "국사편찬위원회 · 평양 천도와 남진",
+        "url": "https://contents.history.go.kr/mobile/hm/view.do?levelId=hm_009_0050"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 평양천도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0071979"
+      }
+    ],
+    "image": {
+      "src": "/images/landing/subjects/history-capital-0.webp",
+      "alt": "국내성 → 평양 → 한강을 따라가 보세요. 남쪽으로 옮긴 수도와 남진의 방향이 연결돼요.",
+      "width": 936,
+      "height": 525,
+      "original": {
+        "src": "/images/landing/subjects/history-capital-0-full.webp",
+        "width": 996,
+        "height": 981
+      }
+    }
+  },
+  {
+    "id": "music-rhythm-0",
+    "subject": "음악",
+    "label": "음표 수는 달라도, 한 마디는 네 박.",
+    "caption": "위는 4분음표 4개, 아래는 8분음표 8개예요. 음표 길이가 절반이라 두 마디 모두 4박이에요.",
+    "format": "박자 비교 악보",
+    "question": "4분음표와 8분음표의 길이가 어떻게 달라? 4분의 4박자 두 마디짜리 쉬운 예시 악보로 보여줘.",
+    "course": "음악",
+    "unit": "리듬과 악곡 구성 / 신체 타악 및 놀이 연계 창작",
+    "capturedAt": "2026-12-10T13:29:00.148Z",
+    "references": [],
+    "image": {
+      "src": "/images/landing/subjects/music-rhythm-0.webp",
+      "alt": "위는 4분음표 4개, 아래는 8분음표 8개예요. 음표 길이가 절반이라 두 마디 모두 4박이에요.",
+      "width": 996,
+      "height": 708
+    }
+  },
+  {
+    "id": "art-ssireum-0",
+    "subject": "미술",
+    "label": "둘러앉은 사람들, 가운데 모이는 시선.",
+    "caption": "위아래 구경꾼이 가운데 공간을 둥글게 감싸요. 그 중심에 두 씨름꾼이 놓여 있어요.",
+    "format": "실제 작품 감상",
+    "question": "김홍도의 씨름은 어떤 그림이야? 실제 작품을 보면서 인물 배치와 특징을 알려줘.",
+    "course": "미술",
+    "unit": "오늘의 전통 회화",
+    "capturedAt": "2026-12-10T13:38:29.309Z",
+    "references": [
+      {
+        "title": "국립중앙박물관 · 김홍도 씨름",
+        "url": "https://www.museum.go.kr/MUSEUM/contents/M0504000000.do?relicId=551&schM=view"
+      }
+    ],
+    "attribution": {
+      "artist": "Kim Hong-do",
+      "title": "Danwon Ssireum",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Danwon_Ssireum.jpg",
+      "license": "Public domain",
+      "licenseUrl": ""
+    },
+    "image": {
+      "src": "/images/landing/subjects/art-ssireum-0.webp",
+      "alt": "위아래 구경꾼이 가운데 공간을 둥글게 감싸요. 그 중심에 두 씨름꾼이 놓여 있어요.",
+      "width": 960,
+      "height": 1156,
+      "original": {
+        "src": "/images/landing/subjects/art-ssireum-0-full.webp",
+        "width": 996,
+        "height": 1073
+      }
+    }
+  }
+]

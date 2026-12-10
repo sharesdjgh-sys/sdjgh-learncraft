@@ -1,0 +1,42 @@
+{
+  "id": "science-evaporation",
+  "subject": "통합과학",
+  "unitId": "fe286852-f040-46a0-b9bd-47e44c61eed3",
+  "question": "땀이 마르면 왜 시원해져? 손등의 땀방울이 열을 흡수해 증발하는 모습을 간단한 그림으로 보여줘.",
+  "course": "통합과학2",
+  "unit": "에너지의 흡수와 방출",
+  "grade": 1,
+  "learningLevel": "FOUNDATION",
+  "capturedAt": "2026-12-10T14:16:28.375Z",
+  "method": "Question submitted through the actual LearnCraft learning UI; unedited tutor response rendered by the application.",
+  "responseSha256": "427f07a8f16b32cca75cd2897fd5343d75d7d8f934ec850bf64e9b69e376f66b",
+  "figures": [
+    {
+      "file": "science-evaporation-0.webp",
+      "width": 1200,
+      "height": 896,
+      "caption": "손등 표면의 땀방울이 체온(열에너지)을 흡수하여 수증기로 증발하고, 피부 온도가 내려가는 흡열 현상을 보여주는 교육용 인포그래픽 일러스트",
+      "original": {
+        "file": "science-evaporation-0-full.webp",
+        "width": 996,
+        "height": 1074
+      }
+    }
+  ],
+  "displayTreatment": "Original unedited generated WebP from the actual tutor response, with complete application capture retained for expansion.",
+  "review": {
+    "reviewedAt": "2026-12-10T14:20:34.669Z",
+    "takeaway": "피부에서 땀방울로 향하는 화살표를 보세요. 물이 증발할 때 열을 흡수해 피부가 시원해져요.",
+    "checks": [
+      "열 이동 화살표가 피부에서 땀방울을 향함",
+      "액체 물이 수증기로 되는 상태 변화와 피부 냉각을 설명함",
+      "핵심 한글 라벨 열 흡수·증발·피부·땀방울의 표기 확인"
+    ],
+    "references": [
+      {
+        "title": "American Chemical Society · Don’t Sweat It",
+        "url": "https://www.acs.org/content/dam/acsorg/education/resources/k-8/science-activities/articles/dont-sweat-it.pdf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "history-capital",
+  "subject": "한국사",
+  "unitId": "ae4c9893-20d3-41f9-9d1d-5360ba84bf57",
+  "question": "장수왕은 왜 평양으로 수도를 옮겼어? 국내성, 평양, 한강의 위치를 시대 지도로 보여줘.",
+  "course": "한국사1",
+  "unit": "고대 국가의 성장",
+  "grade": 1,
+  "learningLevel": "FOUNDATION",
+  "capturedAt": "2026-12-10T14:12:32.977Z",
+  "method": "Question submitted through the actual LearnCraft learning UI; unedited tutor response rendered by the application.",
+  "responseSha256": "290576188cc2a640b33f9cb547d0177bd66abea5424b07ff9dba03d9f60c6b04",
+  "figures": [
+    {
+      "file": "history-capital-0.webp",
+      "width": 936,
+      "height": 525,
+      "caption": "5세기 후반 삼국과 가야 (장수왕의 남진)\n고구려\n백제\n신라\n가야\n국내성\n평양\n한강 유역\n탐라\n우산국\n북위\n아이누\n야마토 정권\n크게 보기\n\n시기: 5세기 후반 (고구려의 전성기)\n\n강조 지역: 고구려, 백제, 가야, 신라\n\n→ 평양 천도(427년)\n\n→ 남진 정책\n\n표시 지점: 국내성, 평양, 한강 유역\n\n시대 경계는 5세기 후반 고구려 전성기를 나타낸 대략적인 범위예요.\n\n시대 경계: historical-basemaps(A. Ourednik, GPL-3.0) · 한반도·만주는 교과서 지도를 참고해 다시 그렸어요 · 경계는 대략적인 범위이며 시기에 따라 달라졌어요.\n\n장수왕의 평양 천도와 남진 정책으로 고구려가 한강 유역을 차지한 5세기 후반의 세력 판도와 주요 거점 위치입니다.",
+      "original": {
+        "file": "history-capital-0-full.webp",
+        "width": 996,
+        "height": 981
+      }
+    }
+  ],
+  "displayTreatment": "Map viewport extracted from the actual application capture; full response frame including era and attribution retained for expansion.",
+  "review": {
+    "reviewedAt": "2026-12-10T14:20:34.693Z",
+    "takeaway": "국내성 → 평양 → 한강을 따라가 보세요. 남쪽으로 옮긴 수도와 남진의 방향이 연결돼요.",
+    "checks": [
+      "국내성·평양·한강 표시 및 남쪽으로 이어지는 위치 관계 확인",
+      "427년 천도 경로와 5세기 후반 국경을 같은 시점으로 혼동하지 않도록 확대 원본에 시대 정보 보존",
+      "지도는 남진과의 관련을 보여주며 천도 이유 전체를 지리 하나로 단정하지 않음"
+    ],
+    "references": [
+      {
+        "title": "국사편찬위원회 · 평양 천도와 남진",
+        "url": "https://contents.history.go.kr/mobile/hm/view.do?levelId=hm_009_0050"
+      },
+      {
+        "title": "한국민족문화대백과사전 · 평양천도",
+        "url": "https://encykorea.aks.ac.kr/Article/E0071979"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "music-rhythm",
+  "subject": "음악",
+  "unitId": "7e5dcbcd-7dd8-46c6-92d5-23bc436831d7",
+  "question": "4분음표와 8분음표의 길이가 어떻게 달라? 4분의 4박자 두 마디짜리 쉬운 예시 악보로 보여줘.",
+  "course": "음악",
+  "unit": "리듬과 악곡 구성 / 신체 타악 및 놀이 연계 창작",
+  "grade": 1,
+  "learningLevel": "FOUNDATION",
+  "capturedAt": "2026-12-10T13:29:00.148Z",
+  "method": "Question submitted through the actual LearnCraft learning UI; unedited tutor response rendered by the application.",
+  "responseSha256": "de592f5044fead5149861e0f664fcaca03f6b00a65eb76a89ce788ca43b82799",
+  "figures": [
+    {
+      "file": "music-rhythm-0.webp",
+      "width": 996,
+      "height": 708,
+      "caption": "4분음표와 8분음표의 박자 비교\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n학습용 악보 · 4/4박자 · 높은음자리표\n\n음표 정보 보기\n\n첫 마디는 4분음표 4개(4박), 둘째 마디는 8분음표 8개(4박)로 구성된 4분의 4박자 악보 예시입니다."
+    }
+  ],
+  "review": {
+    "reviewedAt": "2026-12-10T14:20:34.704Z",
+    "takeaway": "위는 4분음표 4개, 아래는 8분음표 8개예요. 음표 길이가 절반이라 두 마디 모두 4박이에요.",
+    "checks": [
+      "4/4 박자 표시 및 첫째 마디 4분음표 4개, 둘째 마디 8분음표 8개 확인",
+      "음표 길이 합이 두 마디 모두 4박이며 원곡이 아닌 학습용 예시"
+    ],
+    "references": []
+  }
+}

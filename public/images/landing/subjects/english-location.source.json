@@ -1,0 +1,41 @@
+{
+  "id": "english-location",
+  "subject": "영어",
+  "unitId": "20000000-0000-4000-8000-030000000003",
+  "question": "She has been to Jeju랑 She has gone to Jeju는 뭐가 달라? 현재 위치가 확실히 구분되게, 글자 적은 두 칸 그림으로 보여줘.",
+  "course": "공통영어 1",
+  "unit": "Language in Use",
+  "grade": 1,
+  "learningLevel": "FOUNDATION",
+  "capturedAt": "2026-12-10T14:15:41.331Z",
+  "method": "Question submitted through the actual LearnCraft learning UI; unedited tutor response rendered by the application.",
+  "responseSha256": "c07e320ab4322dead80767a413141d79e1ab81e70304a456345360109f627537",
+  "figures": [
+    {
+      "file": "english-location-0.webp",
+      "width": 1200,
+      "height": 896,
+      "caption": "has been to와 has gone to의 의미 차이를 현재 주어의 물리적 위치 대비로 보여주는 2분할 학습 인포그래픽",
+      "original": {
+        "file": "english-location-0-full.webp",
+        "width": 996,
+        "height": 1037
+      }
+    }
+  ],
+  "displayTreatment": "Original unedited generated WebP from the actual tutor response, with complete application capture retained for expansion.",
+  "review": {
+    "reviewedAt": "2026-12-10T14:20:34.644Z",
+    "takeaway": "been은 돌아온 모습, gone은 아직 제주도에 있는 모습으로 비교했어요. 지금 위치를 보세요.",
+    "checks": [
+      "집으로 돌아온 예시와 아직 돌아오지 않은 예시가 서로 다른 장면으로 구분됨",
+      "been/gone을 편도·왕복 항공권의 종류로 설명하지 않음"
+    ],
+    "references": [
+      {
+        "title": "Cambridge Dictionary · Been or gone?",
+        "url": "https://dictionary.cambridge.org/grammar/british-grammar/been-or-gone"
+      }
+    ]
+  }
+}

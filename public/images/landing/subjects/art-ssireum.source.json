@@ -1,0 +1,48 @@
+{
+  "id": "art-ssireum",
+  "subject": "미술",
+  "unitId": "71f584e2-42d0-4abf-9030-b732576e9ba1",
+  "question": "김홍도의 씨름은 어떤 그림이야? 실제 작품을 보면서 인물 배치와 특징을 알려줘.",
+  "course": "미술",
+  "unit": "오늘의 전통 회화",
+  "grade": 1,
+  "learningLevel": "FOUNDATION",
+  "capturedAt": "2026-12-10T13:38:29.309Z",
+  "method": "Question submitted through the actual LearnCraft learning UI; unedited tutor response rendered by the application.",
+  "responseSha256": "65fc30cb770b3a1ddc7dca269c34442c2c28e2dbba718b00b763b517d6791fa2",
+  "figures": [
+    {
+      "file": "art-ssireum-0.webp",
+      "width": 960,
+      "height": 1156,
+      "caption": "김홍도 - 씨름\n\nDanwon Ssireum\n\nSsireum\n\nKim Hong-do · Wikimedia Commons 원문 · Public domain · 원본의 축소 이미지\n\n원형 구도 속에 씨름꾼과 구경꾼들의 다양한 감정과 시선을 생동감 있게 담아낸 조선 후기 풍속화",
+      "original": {
+        "file": "art-ssireum-0-full.webp",
+        "width": 996,
+        "height": 1073
+      }
+    }
+  ],
+  "attribution": {
+    "artist": "Kim Hong-do",
+    "title": "Danwon Ssireum",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Danwon_Ssireum.jpg",
+    "license": "Public domain",
+    "licenseUrl": ""
+  },
+  "displayTreatment": "Original reference image selected by the actual tutor response, encoded as WebP without cropping. Complete application capture retained for expansion.",
+  "review": {
+    "reviewedAt": "2026-12-10T14:20:34.720Z",
+    "takeaway": "위아래 구경꾼이 가운데 공간을 둥글게 감싸요. 그 중심에 두 씨름꾼이 놓여 있어요.",
+    "checks": [
+      "실제 김홍도 씨름 작품 원본 사용 및 출처 표시",
+      "위아래 관중 배치와 중앙 두 씨름꾼의 구성에 관한 설명을 국립중앙박물관 해설과 대조"
+    ],
+    "references": [
+      {
+        "title": "국립중앙박물관 · 김홍도 씨름",
+        "url": "https://www.museum.go.kr/MUSEUM/contents/M0504000000.do?relicId=551&schM=view"
+      }
+    ]
+  }
+}

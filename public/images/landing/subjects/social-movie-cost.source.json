@@ -1,0 +1,35 @@
+{
+  "id": "social-movie-cost",
+  "subject": "통합사회",
+  "unitId": "e79fb0a6-1f40-4881-953d-9ac746e08546",
+  "question": "영화표는 1만원이고, 영화를 안 보면 알바로 2만원을 벌 수 있어. 영화의 기회비용을 그래프로 보여줘.",
+  "course": "통합사회2",
+  "unit": "합리적 선택과 경제 주체의 역할",
+  "grade": 1,
+  "learningLevel": "FOUNDATION",
+  "capturedAt": "2026-12-10T14:11:40.531Z",
+  "method": "Question submitted through the actual LearnCraft learning UI; unedited tutor response rendered by the application.",
+  "responseSha256": "de33dc80f2534117e318c28a940f2bcc0015f619cc3d7dd7556e644b5311376b",
+  "figures": [
+    {
+      "file": "social-movie-cost-0.webp",
+      "width": 996,
+      "height": 782,
+      "caption": "영화 관람의 비용 구성\n금액 (원)\n0\n10,000\n20,000\n30,000\n명시적 비용\n암묵적 비용\n총 기회비용\n비용 구분\n금액\n\n학습용 예시 자료\n\n자료 수치 보기"
+    }
+  ],
+  "review": {
+    "reviewedAt": "2026-12-10T14:20:34.680Z",
+    "takeaway": "표값 1만 원에 포기한 알바비 2만 원을 더해요. 이 예시의 기회비용은 3만 원이에요.",
+    "checks": [
+      "그래프 3개 막대 10000·20000·30000과 축 눈금 확인",
+      "명시적 비용 + 암묵적 비용 = 기회비용이며 가상 학습 예시로 명시"
+    ],
+    "references": [
+      {
+        "title": "시사경제용어사전 · 기회비용",
+        "url": "https://mofe.go.kr/sisa/dictionary/detail?idx=393"
+      }
+    ]
+  }
+}

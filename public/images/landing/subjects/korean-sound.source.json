@@ -1,0 +1,35 @@
+{
+  "id": "korean-sound",
+  "subject": "국어",
+  "unitId": "20000000-0000-4000-8000-010000000009",
+  "question": "국물은 왜 [궁물]로 읽어? 소리가 바뀌는 과정을 도식으로 보여줘.",
+  "course": "공통국어 1",
+  "unit": "음운의 변동",
+  "grade": 1,
+  "learningLevel": "FOUNDATION",
+  "capturedAt": "2026-12-10T14:14:48.238Z",
+  "method": "Question submitted through the actual LearnCraft learning UI; unedited tutor response rendered by the application.",
+  "responseSha256": "efeac4775b11cdace9dc1d76ef284e4703d835b06dc20f55670556d66661eba2",
+  "figures": [
+    {
+      "file": "korean-sound-0.webp",
+      "width": 996,
+      "height": 692,
+      "caption": "국물의 비음화 과정\n국물 (표기)\n받침 'ㄱ' + 초성 'ㅁ'\n비음화 (ㄱ → ㅇ 교체)\n[궁물] (실제 발음)\n국물 (표기)\n받침 'ㄱ' + 초성 'ㅁ'\n비음화 (ㄱ → ㅇ 교체)\n[궁물] (실제 발음)\n국물 (표기) → 받침 'ㄱ' + 초성 'ㅁ'\n받침 'ㄱ' + 초성 'ㅁ' → 비음화 (ㄱ → ㅇ 교체)\n비음화 (ㄱ → ㅇ 교체) → [궁물] (실제 발음)\n\n받침 'ㄱ'이 비음 'ㅁ'을 만나 비음 'ㅇ'으로 교체되는 과정"
+    }
+  ],
+  "review": {
+    "reviewedAt": "2026-12-10T14:20:34.619Z",
+    "takeaway": "뒤의 ㅁ을 만나 받침 ㄱ이 ㅇ으로 바뀌어요. 도식의 ㄱ → ㅇ을 따라 읽어 보세요.",
+    "checks": [
+      "표기는 국물, 발음은 [궁물]이며 철자가 바뀌는 것이 아님",
+      "ㅁ 앞에서 받침 ㄱ이 ㅇ으로 교체되는 비음화 순서 확인"
+    ],
+    "references": [
+      {
+        "title": "국립국어원 · 표준 발음법 제18항",
+        "url": "https://korean.go.kr/kornorms/regltn/regltnView.do?regltn_code=0002"
+      }
+    ]
+  }
+}
