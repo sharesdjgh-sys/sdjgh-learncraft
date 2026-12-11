@@ -62,3 +62,32 @@ Desktop.ini
 
 # Local project documents and generated reports
 /docs/
+
+# Unused landing drafts (preserved locally; keep active assets tracked)
+/public/images/landing/hero-concept-prism.prompt.txt
+/public/images/landing/hero-concept-prism.source.json
+/public/images/landing/hero-concept-prism.webp
+/public/images/landing/hero-learning-plant.prompt.txt
+/public/images/landing/hero-learning-plant.source.json
+/public/images/landing/hero-learning-plant.webp
+/public/images/landing/subjects/english-tense-0.webp
+/public/images/landing/subjects/english-tense.source.json
+/public/images/landing/subjects/history-goguryeo-0-full.webp
+/public/images/landing/subjects/history-goguryeo-0.webp
+/public/images/landing/subjects/history-goguryeo.source.json
+/public/images/landing/subjects/korean-relationships-0.webp
+/public/images/landing/subjects/korean-relationships.source.json
+/public/images/landing/subjects/science-cycle-0.webp
+/public/images/landing/subjects/science-cycle.source.json
+/public/images/landing/subjects/science-fossil-0-full.webp
+/public/images/landing/subjects/science-fossil-0.webp
+/public/images/landing/subjects/science-fossil.source.json
+/public/images/landing/subjects/social-cost-chart-0.webp
+/public/images/landing/subjects/social-cost-chart.source.json
+/public/images/landing/subjects/social-opportunity-0.webp
+/public/images/landing/subjects/social-opportunity.source.json
+/public/videos/landing/hero-preview-mobile.mp4
+/public/videos/landing/hero-preview-mobile.webp
+/public/videos/landing/hero-preview.mp4
+/public/videos/landing/hero-preview.source.json
+/public/videos/landing/hero-preview.webp
