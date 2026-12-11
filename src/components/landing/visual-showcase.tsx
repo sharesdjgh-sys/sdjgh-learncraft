@@ -7,6 +7,7 @@ import captures from "@/data/landing-visual-captures.json";
 import { cn } from "@/lib/utils";
 import shared from "./landing.module.css";
 import styles from "./visual-gallery.module.css";
+import { DeviceFrame } from "./app-screen";
 
 type CapturedVisual = {
   id: string; subject: string; label: string; caption: string; question: string;
@@ -16,7 +17,7 @@ type CapturedVisual = {
   image: { src: string; alt: string; width: number; height: number; original?: { src: string; width: number; height: number } };
 };
 const items = captures as CapturedVisual[];
-const slideDuration = 6500;
+const slideDuration = 4000;
 
 export function VisualShowcase() {
   const [page, setPage] = useState(0);
@@ -34,6 +35,7 @@ export function VisualShowcase() {
   const [loadedItem, setLoadedItem] = useState("");
   const [interaction, setInteraction] = useState(0);
   const item = items[page];
+  const [titleLead, ...titleRest] = item.label.split(", ");
   const autoPlaying = inView && tabVisible && !reducedMotion && !paused && !reading && !selected && loadedItem === item.id;
 
   useEffect(() => {
@@ -112,8 +114,7 @@ export function VisualShowcase() {
   return <section ref={sectionRef} id="visuals" aria-labelledby="visual-title" className={styles.showcase}>
     <div className={cn(shared.shell, styles.inner)}>
       <header className={styles.heading}>
-        <div><p className={styles.eyebrow}>눈으로 이해하는 공부</p><h2 id="visual-title">“그림으로 보여 줘.”<br /><span>이 한마디면 돼요.</span></h2></div>
-        <p className={styles.description}>개념을 그린 그림부터 실제 사진, 지도와 악보까지.<br />과목에 맞는 자료로 이해를 도와요.</p>
+        <h2 id="visual-title">눈으로 이해하는 공부</h2>
       </header>
       <div ref={filtersRef} className={styles.filters} role="group" aria-label="시각 자료 과목 선택">
         {items.map((value, index) => <button key={value.id} type="button" aria-pressed={index === page} onClick={() => changeSubject(index)}>{value.subject}</button>)}
@@ -121,18 +122,26 @@ export function VisualShowcase() {
       <div className={styles.viewport} aria-roledescription="캐러셀" aria-label="과목별 실제 시각 자료" onFocusCapture={() => setReading(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setReading(false); }}>
         {item && <div key={item.id} className={styles.page} data-direction={direction < 0 ? "back" : "forward"}>
           <div className={styles.copy}>
-            <p className={styles.subject}>{item.subject}<span>{item.format ?? "실제 답변 캡처"}</span></p>
-            <h3>{item.label}</h3>
-            <blockquote>{item.question}</blockquote>
-            <p className={styles.caption} data-learning-takeaway>{item.caption}</p>
-            <p className={styles.course}>{item.course}<span>{item.unit}</span></p>
-            {item.attribution && <p className={styles.credit}><a href={item.attribution.sourceUrl} target="_blank" rel="noreferrer">{item.attribution.artist} · 작품·사진 출처</a><br /><a href={item.attribution.licenseUrl || item.attribution.sourceUrl} target="_blank" rel="noreferrer">{item.attribution.license}</a></p>}
+            <div className={styles.copyHeading}>
+              <p className={styles.subject}><span className={styles.number}>{String(page + 1).padStart(2, "0")}</span>{item.subject}<span>{item.format ?? "실제 답변 캡처"}</span></p>
+              <h3>{titleLead}{titleRest.length > 0 && <>,<br /><span>{titleRest.join(", ")}</span></>}</h3>
+            </div>
+            <div className={styles.copyBody}>
+              <blockquote>{item.question}</blockquote>
+              <p className={styles.caption} data-learning-takeaway>{item.caption}</p>
+            </div>
+            <div className={styles.copyMeta}>
+              <p className={styles.course}>{item.course}<span>{item.unit}</span></p>
+              {item.attribution && <p className={styles.credit}><a href={item.attribution.sourceUrl} target="_blank" rel="noreferrer">{item.attribution.artist} · 작품·사진 출처</a><br /><a href={item.attribution.licenseUrl || item.attribution.sourceUrl} target="_blank" rel="noreferrer">{item.attribution.license}</a></p>}
+            </div>
           </div>
           <div className={styles.imageStage} style={{ "--image-ratio": item.image.width / item.image.height } as CSSProperties}>
+          <DeviceFrame label={`LearnCraft · ${item.subject} · ${item.format ?? "실제 답변 캡처"}`} className={styles.mediaFrame}>
           <button ref={imageButtonRef} type="button" className={styles.image} onClick={openImage} aria-label={`${item.label} 원본 크게 보기`}>
             <Image src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} sizes="(max-width: 767px) 92vw, 65vw" unoptimized loading="eager" onLoad={() => setLoadedItem(item.id)} />
             <span className={styles.zoom}><ZoomIn size={16} aria-hidden="true" /><span>크게 보기</span></span>
           </button>
+          </DeviceFrame>
           </div>
         </div>}
       </div>

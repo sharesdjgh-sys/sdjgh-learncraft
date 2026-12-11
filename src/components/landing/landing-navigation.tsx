@@ -7,7 +7,6 @@ import styles from "./landing.module.css";
 const items = [
   { id: "how-it-works", label: "공부하는 방법", icon: "study", iconSize: 32 },
   { id: "visuals", label: "눈으로 이해하기", icon: "visuals", iconSize: 28 },
-  { id: "comparison", label: "무엇이 다른가요?", icon: "compare", iconSize: 36 },
   { id: "getting-started", label: "처음이라면", icon: "start", iconSize: 26 },
 ];
 
