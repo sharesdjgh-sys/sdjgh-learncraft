@@ -40,7 +40,7 @@ export function LandingScrollSnap() {
 
       const y = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      const points = Array.from(page!.querySelectorAll<HTMLElement>("main > section, [data-snap-point], #how-it-works article, footer"))
+      const points = Array.from(page!.querySelectorAll<HTMLElement>("main > section, [data-snap-point]"))
         .filter(node => node.getClientRects().length && getComputedStyle(node).scrollSnapAlign !== "none")
         .map(node => {
           const rect = node.getBoundingClientRect();

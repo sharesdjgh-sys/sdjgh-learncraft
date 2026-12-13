@@ -91,7 +91,7 @@
   from { transform: rotate(-2.2deg) skewX(-7deg) scaleX(0); }
   to { transform: rotate(-2.2deg) skewX(-7deg) scaleX(1); }
 }
-.learningBridge { min-height: min(740px, calc(100svh - 76px)); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 3.5rem; padding-top: 5.5rem; padding-bottom: 5.5rem; }
+.learningBridge { min-height: calc(100svh - 76px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: 3.5rem; padding-top: 5.5rem; padding-bottom: 5.5rem; }
 .bridgeArt { position: relative; max-width: 560px; width: 100%; justify-self: center; }
 .bridgeFilm { background: #292636; }
 .bridgeFilm .videoElement { aspect-ratio: 16 / 9; object-fit: contain; mix-blend-mode: lighten; }
@@ -130,58 +130,7 @@
 }
 
 /* Scroll chapter navigation also offers direct, keyboard-accessible jumps. */
-.storySection { background: #f1eff7; border-block: 1px solid #e6e1ef; }
-.storyIntroduction { min-height: calc(100svh - 76px); display: flex; flex-direction: column; justify-content: center; gap: clamp(2rem, 5vh, 4rem); padding-block: clamp(2.5rem, 5vh, 4.5rem); }
-.storyOpening { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: 2rem; }
-.storyOpeningCopy { position: relative; z-index: 1; }
-.storyOpeningTitle { margin-top: 1.3rem; font-size: clamp(2.5rem, 3.7vw, 3.65rem); line-height: 1.3; letter-spacing: -.055em; font-weight: 780; word-break: keep-all; }
-.storyOpeningTitle > span { color: #57418a; }
-.storyOpeningDescription { margin-top: 1.75rem; color: #62576f; font-size: clamp(1.125rem, 1.45vw, 1.375rem); line-height: 1.85; letter-spacing: -.025em; word-break: keep-all; }
-.storyOpeningDescription > span { display: block; margin-top: .55rem; color: #43374f; font-weight: 600; }
-.storyBegin { display: inline-flex; align-items: center; gap: .75rem; min-height: 44px; margin-top: 1.6rem; padding-block: .4rem; border-bottom: 1px solid #9d90b6; color: #57418a; font-size: 1rem; font-weight: 650; transition: color .2s; }
-.storyBegin svg { transition: transform .25s; }
-.storyBegin:hover { color: #2f2149; }
-.storyBegin:hover svg { transform: translateY(4px); }
-.storyBegin:focus-visible { outline: 2px solid #57418a; outline-offset: 6px; border-radius: 2px; }
-.storyBrand { min-width: 0; text-align: center; }
-.storyBrandFilm { background: transparent; mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
-.storyBrandFilm .videoElement { aspect-ratio: 16 / 9; object-fit: contain; mix-blend-mode: multiply; }
-.storyBrandCaption { margin-top: .75rem; font-size: .95rem; font-weight: 600; letter-spacing: -.025em; color: #77668a; }
-.storyPreviewSteps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; }
-.storyPreviewSteps li { --journey-accent: #7650ad; position: relative; border-top: 1px solid #d7d0e2; padding-top: 1.1rem; }
-.storyPreviewSteps li:nth-child(2) { --journey-accent: #2865ad; }
-.storyPreviewSteps li:nth-child(3) { --journey-accent: #18785a; }
-.storyPreviewSteps li:nth-child(4) { --journey-accent: #a75a1c; }
-.storyPreviewSteps li:nth-child(5) { --journey-accent: #ae3f70; }
-.storyPreviewSteps li::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 3px; background: var(--journey-accent); transform-origin: left; }
-.storyPreviewNumber { display: block; color: var(--journey-accent); font-size: 2rem; font-weight: 550; line-height: 1.1; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
-.storyPreviewSteps strong { display: block; margin-top: .65rem; font-size: 1.125rem; font-weight: 700; color: var(--journey-accent); }
-.storyPreviewSteps p { margin-top: .35rem; font-size: .9rem; color: #82748e; word-break: keep-all; }
-@media (prefers-reduced-motion: no-preference) {
-  .storyJourneyPreview[data-shown="false"] .storyPreviewSteps li { opacity: 0; transform: translateY(12px); }
-  .storyJourneyPreview[data-shown="true"] .storyPreviewSteps li { animation: storyPreviewEnter .65s both; animation-delay: var(--step-delay); }
-  .storyJourneyPreview[data-shown="true"] .storyPreviewSteps li::before { animation: storyPreviewLine .85s both; animation-delay: var(--step-delay); }
-}
-@keyframes storyPreviewEnter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes storyPreviewLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@media (max-width: 1023px) {
-  .storyIntroduction { min-height: 0; padding-block: 3.5rem; gap: 2.5rem; }
-  .storyOpening { grid-template-columns: 1fr; gap: 1.5rem; }
-  .storyBrand { width: min(100%, 560px); justify-self: center; }
-  .storyOpeningTitle { font-size: clamp(2rem, 5.5vw, 3.25rem); }
-}
-@media (max-width: 639px) {
-  .storyIntroduction { padding-block: 3rem 2.5rem; gap: 2rem; }
-  .storyOpeningTitle { font-size: clamp(1.85rem, 7.7vw, 2.6rem); }
-  .storyOpeningDescription { margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.85; }
-  .storyBegin { margin-top: 1rem; font-size: .9rem; }
-  .storyBrandCaption { font-size: .8rem; }
-  .storyPreviewSteps { gap: .6rem; }
-  .storyPreviewSteps li { padding-top: .8rem; }
-  .storyPreviewNumber { font-size: 1.4rem; }
-  .storyPreviewSteps strong { margin-top: .5rem; font-size: .78rem; word-break: keep-all; }
-  .storyPreviewSteps p { display: none; }
-}
+.storySection { background: #f1eff7; }
 .pinnedStory { position: relative; display: none; height: 420vh; }
 .storySticky { position: sticky; top: 0; min-height: 100dvh; display: flex; align-items: center; padding-top: 92px; padding-bottom: 1rem; }
 .storyNav { display: grid; grid-template-columns: repeat(5, 1fr); gap: .65rem; border-bottom: 1px solid #dcd6e7; padding-bottom: 1.1rem; }
@@ -235,11 +184,26 @@
 .storyJourneyLine > span { display: block; height: 100%; background: #8b78b0; transform: scaleX(var(--story-completion, .2)); transform-origin: left; }
 .storyCount { color: #5f4c82; font-size: .78rem; font-weight: 650; font-variant-numeric: tabular-nums; }
 .storyCount > span { color: #9f93ad; font-weight: 400; }
-.stackedStory { display: grid; gap: 3rem; padding-block: 2rem 4rem; }
-.stackedStep { display: grid; gap: 2rem; padding-bottom: 3rem; border-bottom: 1px solid #ded7e8; }
-.stackedStep:last-child { border-bottom: 0; padding-bottom: 0; }
-.stackedStep .stageFrame { width: 100%; }
 
+.compactStory { display: grid; gap: 1.7rem; padding-block: 2rem; align-content: center; min-height: calc(100svh - 76px); }
+.compactStory nav { display: grid; grid-template-columns: repeat(5,1fr); border-bottom: 1px solid #dcd6e7; }
+.compactStory button { display: grid; gap: .15rem; justify-items: center; padding-block: .45rem .7rem; font-size: 1rem; font-weight: 650; color: #716580; border-bottom: 3px solid transparent; }
+.compactStory button span { font-size: .75rem; font-variant-numeric: tabular-nums; }
+.compactStory button[aria-current] { color: #5235c6; border-color: currentColor; }
+.compactStep { display: grid; gap: 1.5rem; align-items: center; }
+.compactStep .stepBody { margin-top: 1rem; font-size: clamp(1rem,2vw,1.25rem); line-height: 1.7; }
+.compactStep .storyTitle { font-size: clamp(1.7rem,4vw,2.7rem); margin: 0; }
+.compactStep .stageFrame { width: 100%; }
+@media (min-width: 900px) {
+  .compactStep { grid-template-columns: .85fr 1.15fr; }
+}
+@media (max-width: 639px) {
+  .compactStep figure .phoneFrame { max-width: min(100%, clamp(166px, 46svh - 147px, 316px)); }
+  .compactStory { min-height: calc(100svh - 64px); align-content: start; gap: 1rem; padding-block: .65rem 1rem; }
+  .compactStep { gap: 1rem; }
+  .compactStep .stepBody { margin-top: .6rem; }
+  .compactStep .appWindow { margin-block: 1rem; }
+}
 /* A rich visual gallery, with subject filtering and full-size images. */
 .showcase { position: relative; isolation: isolate; overflow: hidden; background: #242135; color: #fff; }
 .showcaseInner { padding-top: 6rem; padding-bottom: 4rem; }
@@ -284,15 +248,10 @@
 /* Getting started and a compact, native disclosure FAQ. */
 .gettingStarted { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: calc(100svh - 76px); gap: clamp(2.5rem, 5vw, 5rem); padding-block: clamp(1rem, 3svh, 2.5rem); word-break: keep-all; }
 .gettingStarted .sectionTitle { font-size: clamp(2rem, 3vw, 3.2rem); }
-.startSteps { display: flex; flex-direction: column; gap: 1.35rem; margin-block: 1.8rem 1.3rem; }
-.startSteps li { display: flex; align-items: baseline; gap: 1.1rem; }
-.startSteps li > span { width: 2.5rem; flex-shrink: 0; color: #9985b4; font-size: 1.85rem; line-height: 1; font-weight: 550; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.startSteps strong { display: block; color: #30283e; font-size: clamp(1.2rem, 1.55vw, 1.45rem); font-weight: 700; line-height: 1.45; letter-spacing: -.025em; }
-.startSteps p { margin-top: .45rem; color: #5c5368; font-size: 1.0625rem; line-height: 1.8; text-wrap: pretty; }
-.gettingStarted .startLink { min-height: 48px; margin-left: 3.6rem; font-size: 1.0625rem; color: #57418a; border-bottom: 1px solid #b6a6cd; }
+.startHint { margin-block: 1.6rem 1.2rem; font-size: clamp(1.05rem,1.35vw,1.3rem); line-height: 1.85; color: #584d67; }
+.gettingStarted .startLink { min-height: 48px; font-size: 1.0625rem; color: #57418a; border-bottom: 1px solid #b6a6cd; }
 .startLink:focus-visible, .faqItem summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 5px; border-radius: 4px; }
 .faqList { min-width: 0; }
-.faqLabel { font-size: 1.35rem; font-weight: 700; color: #382c4c; letter-spacing: -.03em; margin-bottom: 1.3rem; }
 .faqItem { border-top: 1px solid var(--line); }
 .faqItem:last-of-type { border-bottom: 1px solid var(--line); }
 .faqItem summary { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr) 18px; align-items: baseline; gap: .8rem; padding: 1.25rem 0; color: #382c4c; font-size: 1.125rem; line-height: 1.65; font-weight: 650; cursor: pointer; list-style: none; }
@@ -321,36 +280,18 @@
 @media (min-width: 1024px) and (max-height: 800px) {
   .gettingStarted { padding-block: 1rem; }
   .gettingStarted .sectionTitle { margin-top: .75rem; }
-  .startSteps { margin-block: 1.1rem .75rem; gap: 1rem; }
-  .faqLabel { margin-bottom: 1rem; }
   .faqItem summary { padding-block: 1rem; }
   .faqAnswer { padding-bottom: 1rem; }
   .faqNote { margin-top: 1rem; }
 }
 
-.footer { background: #fcfbff; border-top: 1px solid #eae5f0; padding-block: 2.5rem; }
-.footerInner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
-.footerBrand { min-width: 0; }
-.footerBrand p { margin-top: .75rem; color: #73667f; font-size: .85rem; line-height: 1.7; word-break: keep-all; }
-.footerSchool { display: flex; align-items: center; justify-content: center; }
-.footerSchoolLogo { display: block; width: clamp(260px, 25vw, 320px); max-width: 100%; height: auto; object-fit: contain; }
-.footerCredit { justify-self: end; line-height: 1.8; }
-.footerCredit p { margin-bottom: .35rem; color: #887b93; font-size: .8rem; }
-.footerCredit > span { color: #61556d; font-size: .95rem; white-space: nowrap; }
-.footerCredit strong { margin-left: .3rem; color: #43364f; font-weight: 650; }
-@media (max-width: 900px) {
-  .footerInner { grid-template-columns: 1fr auto; gap: 1.75rem; }
-  .footerCredit { grid-column: 1 / -1; justify-self: stretch; display: flex; align-items: baseline; gap: 1rem; padding-top: 1rem; border-top: 1px solid #eae5f0; }
-  .footerCredit p { margin-bottom: 0; }
-}
 
 /* Responsive layout: avoid a pinned scene when screen height is too small. */
 @media (min-width: 1024px) and (min-height: 650px) {
   .pinnedStory { display: block; }
-  .stackedStory { display: none; }
+  .compactStory { display: none; }
 }
 @media (min-width: 1024px) and (min-height: 650px) and (max-height: 759px) {
-  .storyIntroduction { padding-block: 2rem; gap: 2rem; }
   .storySlide > .stepCopy { gap: .8rem; padding-block: .25rem; }
   .storySlide .stepNumber { font-size: 1rem; }
   .storySlide .stepNumber > span { font-size: 2.1rem; }
@@ -359,9 +300,6 @@
   .storySlide .stepBody p + p { margin-top: .8rem; }
   .storySlide .stepPoints { margin-top: 0; padding-top: .7rem; font-size: 1rem; }
   .storySlide .selectionSequence { margin-top: .6rem; }
-}
-@media (min-width: 1024px) {
-  .stackedStep { grid-template-columns: .8fr 1.2fr; align-items: center; gap: 2rem; }
 }
 @media (max-width: 1199px) {
   .learningPath { grid-template-columns: 1fr; gap: 0; }
@@ -393,19 +331,18 @@
   .primaryCta { min-height: 52px; font-size: .87rem; padding-inline: 1.15rem; border-radius: 13px; }
   .textLink { font-size: .78rem; }
   .videoControl { min-height: 44px; min-width: 44px; font-size: .62rem; bottom: .4rem; right: .4rem; }
-  .learningBridge { min-height: 0; display: flex; flex-direction: column; gap: 1.5rem; padding-top: 2.5rem; padding-bottom: 3rem; }
+  .learningBridge { min-height: calc(100svh - 64px); display: flex; flex-direction: column; justify-content: center; gap: 1.25rem; padding-block: 1.5rem; }
+  .learningBridge .learningPath li { padding-block: .55rem; }
   .bridgeArt { width: 100%; max-width: 380px; }
   .studyIllustrationCaption { margin-top: .65rem; font-size: 1.125rem; }
   .bridgeCopy { width: 100%; }
   .sectionTitle { font-size: 2.05rem; }
   .eyebrow { font-size: .73rem; }
-  .bridgeDescription { font-size: .84rem; }
-  .learningPath { gap: 0; margin-top: 1.5rem; padding-top: 1.2rem; }
+  .bridgeDescription { display: none; }
+  .learningPath { gap: 0; margin-top: 1.25rem; padding-top: .5rem; }
   .learningPath strong { font-size: .82rem; }
   .learningPath small { font-size: .7rem; line-height: 1.7; }
   .sectionDescription { font-size: .84rem; }
-  .stackedStory { gap: 2.5rem; padding-top: 1rem; }
-  .stackedStep { gap: 1.5rem; padding-bottom: 2.5rem; }
   .stepNumber { font-size: 1rem; }
   .stepNumber > span { font-size: 2.5rem; }
   .storyTitle { font-size: clamp(2rem, 9.2vw, 2.5rem); line-height: 1.3; }
@@ -423,30 +360,24 @@
   .dialogContent { padding: 1rem; }
   .dialogImage { height: auto; max-height: 65dvh; }
   .dialogImage img { height: auto; max-height: 65dvh; object-fit: contain; }
-  .gettingStarted { gap: 2rem; padding-block: 2.5rem; }
-  .startSteps { gap: 1.5rem; }
-  .startSteps li { gap: .8rem; }
-  .startSteps li > span { width: 2rem; font-size: 1.65rem; }
-  .startSteps strong { font-size: 1.2rem; }
-  .startSteps p { font-size: 1rem; }
-  .gettingStarted .startLink { margin-left: 2.8rem; }
-  .faqLabel { font-size: 1.25rem; }
-  .faqItem summary { font-size: 1.0625rem; padding-block: 1.1rem; }
+  .gettingStarted { min-height: calc(100svh - 64px); align-content: center; gap: 1.4rem; padding-block: 1.5rem; }
+  .gettingStarted .sectionTitle { font-size: clamp(1.45rem,6.95vw,2.15rem); margin-top: .7rem; }
+  .gettingStarted .startHint { margin-block: .8rem .35rem; font-size: 1rem; line-height: 1.6; }
+  .faqAnswer p { line-height: 1.65; }
+  .faqAnswer p + p { margin-top: .45rem; }
+  .faqAnswer { padding-bottom: 1rem; }
+  .faqItem summary { font-size: 1.0625rem; padding-block: .9rem; }
   .faqItem summary, .faqAnswer { grid-template-columns: 1.5rem minmax(0, 1fr); gap: .65rem; }
   .faqItem summary { grid-template-columns: 1.5rem minmax(0, 1fr) 18px; }
   .faqQuestionMark, .faqAnswerMark { font-size: 1.25rem; }
   .faqAnswer { padding-right: 0; }
-  .footer { padding-block: 2rem; }
-  .footerInner { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
-  .footerSchool { justify-content: flex-start; }
-  .footerSchoolLogo { width: 320px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { transform: none; }
   .reveal { opacity: 1; }
   .pinnedStory { display: none; }
-  .stackedStory { display: grid; }
+  .compactStory { display: grid; }
 }
 
 :global(body):has(.visualDialog[open]) { overflow: hidden; }
@@ -488,16 +419,27 @@
   :global(html):has(.page) { scroll-snap-type: y proximity; }
   .page .main > section { scroll-snap-align: start; scroll-margin-top: 76px; }
   .storySnapPoint { scroll-snap-align: start; scroll-margin-top: 0; }
-  .stackedStep { scroll-snap-align: start; scroll-margin-top: 92px; }
-  .footer { scroll-snap-align: end; }
 }
 @media (min-width: 1024px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
   :global(html):has(.page) { scroll-snap-type: y mandatory; }
-  .page .main > section, .storySnapPoint, .stackedStep { scroll-snap-stop: always; }
-  .learningBridge { min-height: calc(100svh - 76px); }
+  .page .main > section, .storySnapPoint { scroll-snap-stop: always; }
+  .page .main > .storySection { scroll-margin-top: 0; }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .learningBridge { padding-block: 1.4rem; }
+  .learningPath li { padding-block: .5rem; }
+  .storySticky { padding-top: 84px; }
+}
+@media (max-width: 639px) and (max-height: 770px) {
+  .learningBridge { padding-block: 1rem; gap: 1rem; }
+  .bridgeArt { max-width: 44svh; }
+  .learningBridge .sectionTitle { margin-top: .55rem; font-size: 1.8rem; }
+  .gettingStarted { padding-block: 1rem; gap: .8rem; }
+  .faqItem summary { padding-block: .65rem; font-size: 1rem; }
+  .faqNote { margin-top: .75rem; }
 }
 @media (max-width: 639px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
-  .page .main > section, .stackedStep { scroll-margin-top: 64px; }
+  .page .main > section { scroll-margin-top: 64px; }
 }
 @media (max-width: 639px) {
   .introSection { min-height: calc(100svh - 64px); padding-block: 4rem; }

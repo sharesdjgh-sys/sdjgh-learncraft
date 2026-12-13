@@ -1,11 +1,17 @@
-.section { --header-height: 76px; position: relative; isolation: isolate; height: calc(100svh - var(--header-height)); color: #29243d; background: #fcfbff; }
+.section { --header-height: 76px; position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: calc(100svh - var(--header-height)); color: #29243d; background: #fcfbff; }
 .section[id][aria-labelledby] { scroll-margin-top: var(--header-height); }
 .aurora { opacity: .65; }
-.inner { max-width: 1640px; height: 100%; margin-inline: auto; padding: clamp(1.5rem, 4svh, 3rem) clamp(1.25rem, 4.5vw, 5rem); display: grid; grid-template-columns: 1.2fr .8fr; gap: 1rem; align-items: center; }
+.inner { width: 100%; max-width: 1640px; flex: 1; margin-inline: auto; padding: clamp(1.5rem, 4svh, 3rem) clamp(1.25rem, 4.5vw, 5rem); display: grid; grid-template-columns: 1.2fr .8fr; gap: 1rem; align-items: center; }
 .copy { position: relative; z-index: 1; }
 .eyebrow { color: #75638f; font-size: .95rem; font-weight: 600; }
 .title { margin-top: 1.4rem; font-size: clamp(2.4rem, 4vw, 4.3rem); line-height: 1.35; font-weight: 780; letter-spacing: -.055em; word-break: keep-all; }
-.title span { color: #57418a; }
+.title span { position: relative; white-space: nowrap; color: #6447d8; }
+.title svg { position: absolute; left: -3%; bottom: -.08em; width: 107%; height: .25em; fill: none; stroke: #aa8af0; stroke-width: 4; stroke-linecap: round; }
+.footer { position: relative; width: min(calc(100% - 9vw), 1480px); margin: 0 auto; border-top: 1px solid #51417826; padding-block: clamp(1.25rem,3.5svh,2.5rem); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.footer img { width: clamp(230px,20vw,280px); height: auto; }
+.footer p { font-size: .875rem; color: #766a85; }
+.footer span { margin-left: 1.2rem; color: #4b405e; }
+.footer strong { margin-left: .25rem; font-weight: 700; }
 .description { margin-top: 1.8rem; font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.85; color: #665b75; word-break: keep-all; }
 .cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 2.5rem; min-height: 58px; margin-top: 2.3rem; padding: .95rem 1.5rem; border-radius: 10px; background: #6447d8; color: white; font-size: 1.125rem; font-weight: 650; transition: background .2s; }
 .cta:hover { background: #5035bb; }
@@ -15,21 +21,26 @@
 .brand { min-width: 0; text-align: center; }
 .film { width: 100%; mix-blend-mode: multiply; mask-image: radial-gradient(ellipse at center, #000 30%, #000e 48%, transparent 72%); }
 .film video { width: 100%; height: auto; }
-.brand p { color: #7a698e; font-size: .9rem; font-weight: 550; margin-top: .8rem; }
 @media (max-width: 1023px) {
-  .inner { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; text-align: center; gap: 1rem; }
-  .title { font-size: clamp(1.85rem, 4.6vw, 3.5rem); }
-  .brand { width: min(320px, 55vw); justify-self: center; }
-  .brand p { display: none; }
+  .inner { grid-template-columns: 1fr; align-content: center; text-align: center; gap: 1rem; }
+  .title { font-size: clamp(min(7.5vw,1.85rem), 4.6vw, 3.5rem); }
+  .brand { width: min(340px, 68vw); justify-self: center; grid-row: 1; }
   .eyebrow { font-size: .8rem; }
   .description { margin-top: 1.2rem; font-size: 1.05rem; }
   .cta { margin-top: 1.5rem; }
 }
-@media (max-width: 639px) { .section { --header-height: 64px; } }
+@media (max-width: 639px) {
+  .section { --header-height: 64px; }
+  .footer { flex-direction: column; gap: .7rem; padding-block: 1rem max(1rem,env(safe-area-inset-bottom)); }
+  .footer img { width: 210px; }
+  .footer p { font-size: .8rem; }
+  .footer span { margin-left: .65rem; }
+  .description { font-size: clamp(.9rem,4vw,1.05rem); }
+}
 @media (max-height: 680px) and (max-width: 1023px) {
   .inner { padding-block: 1rem; gap: .3rem; }
   .title { margin-top: .75rem; font-size: clamp(1.65rem, 5.2vw, 2.3rem); }
-  .description { margin-top: .75rem; font-size: 1rem; }
+  .description { margin-top: .75rem; font-size: .9rem; }
   .cta { margin-top: 1rem; min-height: 50px; font-size: 1rem; }
   .brand { width: min(200px, 45vw); }
 }

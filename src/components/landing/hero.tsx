@@ -106,7 +106,6 @@ export function Hero() {
           <figcaption className={styles.evidenceCaption}><span>실제 답변 일부를 발췌해 재구성했어요.</span><button type="button" onClick={openOriginal}>전체 답변 · 비교 조건<ArrowRight size={13} aria-hidden="true" /></button></figcaption>
         </figure>
       </div>
-      <div className={cn(shared.shell, styles.footer)}><span>질문 하나가, 나의 이해가 되는 곳.</span><a href="#why-learncraft">LearnCraft의 이야기를 이어서<ArrowDown size={14} aria-hidden="true" /></a></div>
       <dialog ref={dialogRef} className={styles.originalDialog} aria-labelledby="original-answer-title" onClose={() => setOriginalOpen(false)} onClick={event => { if (event.target === event.currentTarget) dialogRef.current?.close(); }}>
         <div className={styles.dialogPanel}>
           <header className={styles.dialogHeader}><div><p>같은 질문, 실제 응답 기록</p><h2 id="original-answer-title">{displayQuestion}</h2></div><button type="button" onClick={() => dialogRef.current?.close()} aria-label="전체 답변 닫기"><X size={22} /></button></header>

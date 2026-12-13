@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Pause, Play, X, ZoomIn } from "lucide-react";
 import captures from "@/data/landing-visual-captures.json";
 import { cn } from "@/lib/utils";
 import shared from "./landing.module.css";
 import styles from "./visual-gallery.module.css";
-import { DeviceFrame } from "./app-screen";
+import { LessonDiagram } from "./lesson-diagram";
 
 type CapturedVisual = {
   id: string; subject: string; label: string; caption: string; question: string;
@@ -16,7 +16,23 @@ type CapturedVisual = {
   attribution?: { artist: string; title: string; sourceUrl: string; license: string; licenseUrl: string };
   image: { src: string; alt: string; width: number; height: number; original?: { src: string; width: number; height: number } };
 };
-const items = captures as CapturedVisual[];
+// Keep the captured prompts and original assets separate from the edited exhibit.
+const lessons = [
+  { id: "english-location-0", title: ["제주도에 갔다면,", "지금은 어디에 있을까?"], takeaway: "has been to는 다녀왔다는 뜻이에요. has gone to는 그곳으로 떠나 아직 돌아오지 않았다는 뜻이죠.", cue: "사진을 든 손과 여행 가방을 비교해 보세요." },
+  { id: "science-evaporation-0", title: ["땀이 마르면", "왜 시원해질까?"], takeaway: "땀이 수증기로 바뀌려면 열이 필요해요. 그 열을 피부에서 가져가니까 피부가 시원해져요.", cue: "빨간 화살표를 따라 열이 어디로 가는지 보세요." },
+  { id: "korean-sound-0", title: ["‘국물’이라고 쓰고", "왜 [궁물]로 읽을까?"], takeaway: "뒤에 오는 ㅁ의 영향으로 받침 ㄱ이 ㅇ으로 바뀌어요. 이렇게 콧소리로 바뀌는 현상을 비음화라고 해요.", cue: "‘박물관’도 소리 내어 읽어 보세요.", diagram: "pronunciation" },
+  { id: "history-capital-0", title: ["장수왕은 왜 수도를", "평양으로 옮겼을까?"], takeaway: "국내성보다 남쪽에 있는 평양으로 수도를 옮기면, 한강 유역으로 나아가기 유리했어요.", cue: "국내성, 평양, 한강 유역을 차례로 짚어 보세요." },
+  { id: "math-vertex-0", title: ["y = −x² + 4x + 1", "가장 높은 점은 어디일까?"], takeaway: "그래프가 올라가다 다시 내려가기 시작하는 점이 꼭짓점이에요. x가 2일 때, y는 가장 큰 값인 5가 돼요.", cue: "꼭짓점에서 왼쪽으로 점선을 따라가 보세요.", diagram: "vertex" },
+  { id: "art-ssireum-0", title: ["김홍도의 〈씨름〉,", "왜 가운데에 눈이 갈까?"], takeaway: "위아래에 모인 구경꾼들이 두 씨름꾼을 둥글게 둘러싸고 있어요. 사람들의 시선도 가운데로 모이죠.", cue: "구경꾼이 바라보는 곳을 따라가 보세요." },
+  { id: "social-movie-cost-0", title: ["영화표는 만 원인데,", "기회비용은 3만 원?"], takeaway: "영화 대신 아르바이트로 2만 원을 벌 수 있었다면, 쓴 돈 1만 원에 벌지 못한 2만 원도 더해야 해요.", cue: "돈을 낸 부분과 포기한 부분을 나눠 보세요.", diagram: "cost" },
+  { id: "music-rhythm-0", title: ["음표가 두 배인데,", "어떻게 똑같이 네 박일까?"], takeaway: "4분의 4박자에서 4분음표 하나는 한 박이에요. 8분음표는 반 박이라서 두 개가 모여야 한 박이 돼요.", cue: "한 박에 한 번씩, 그다음엔 두 번씩 손뼉을 쳐 보세요.", diagram: "rhythm" },
+] as const;
+
+const items = lessons.map(lesson => {
+  const capture = captures.find(entry => entry.id === lesson.id);
+  if (!capture) throw new Error(`Missing landing capture: ${lesson.id}`);
+  return { ...capture as CapturedVisual, ...lesson, diagram: "diagram" in lesson ? lesson.diagram : undefined };
+});
 const slideDuration = 4000;
 
 export function VisualShowcase() {
@@ -31,12 +47,11 @@ export function VisualShowcase() {
   const [tabVisible, setTabVisible] = useState(true);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [reading, setReading] = useState(false);
   const [loadedItem, setLoadedItem] = useState("");
-  const [interaction, setInteraction] = useState(0);
+  const [failedItem, setFailedItem] = useState("");
   const item = items[page];
-  const [titleLead, ...titleRest] = item.label.split(", ");
-  const autoPlaying = inView && tabVisible && !reducedMotion && !paused && !reading && !selected && loadedItem === item.id;
+  const [hovering, setHovering] = useState(false);
+  const autoPlaying = inView && tabVisible && !reducedMotion && !paused && !hovering && !selected && (!!item.diagram || loadedItem === item.id || failedItem === item.id);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -64,7 +79,7 @@ export function VisualShowcase() {
       setPage(current => (current + 1) % items.length);
     }, slideDuration);
     return () => window.clearTimeout(timer);
-  }, [autoPlaying, page, interaction]);
+  }, [autoPlaying, page]);
 
   useEffect(() => {
     const filters = filtersRef.current;
@@ -82,7 +97,7 @@ export function VisualShowcase() {
     // Warm adjacent captures so paging does not wait for image processing.
     for (const offset of [-1, 1]) {
       const neighbor = items[(page + offset + items.length) % items.length];
-      if (neighbor && neighbor.id !== item.id) {
+      if (neighbor && !neighbor.diagram && neighbor.id !== item.id) {
         const image = new window.Image();
         image.src = neighbor.image.src;
       }
@@ -97,16 +112,17 @@ export function VisualShowcase() {
   }, [selected]);
 
   function changeSubject(index: number) {
-    setInteraction(current => current + 1);
+    setPaused(true);
     setDirection(index >= page ? 1 : -1);
     setPage(index);
   }
   function changePage(value: number) {
-    setInteraction(current => current + 1);
+    setPaused(true);
     setDirection(value);
     setPage(current => (current + value + items.length) % items.length);
   }
   function openImage() {
+    setPaused(true);
     setSelected(item);
     dialogRef.current?.showModal();
   }
@@ -115,44 +131,41 @@ export function VisualShowcase() {
     <div className={cn(shared.shell, styles.inner)}>
       <header className={styles.heading}>
         <h2 id="visual-title">눈으로 이해하는 공부</h2>
+        <div className={styles.arrows} role="group" aria-label="시각 자료 넘기기">
+          {!reducedMotion && <button type="button" onClick={() => { setHovering(false); setPaused(current => !current); }} aria-label={paused ? "자동 전환 시작" : "자동 전환 멈추기"}>{paused ? <Play size={16} /> : <Pause size={16} />}</button>}
+          <button type="button" onClick={() => changePage(-1)} aria-label="이전 시각 자료"><ArrowLeft size={21} /></button>
+          <button type="button" onClick={() => changePage(1)} aria-label="다음 시각 자료"><ArrowRight size={21} /></button>
+        </div>
       </header>
       <div ref={filtersRef} className={styles.filters} role="group" aria-label="시각 자료 과목 선택">
-        {items.map((value, index) => <button key={value.id} type="button" aria-pressed={index === page} onClick={() => changeSubject(index)}>{value.subject}</button>)}
+        {items.map((value, index) => <button key={value.id} type="button" aria-pressed={index === page} onClick={() => changeSubject(index)}>
+          {value.subject}
+          {index === page && autoPlaying && <span className={styles.timer} style={{ animationDuration: `${slideDuration}ms` }} />}
+        </button>)}
       </div>
-      <div className={styles.viewport} aria-roledescription="캐러셀" aria-label="과목별 실제 시각 자료" onFocusCapture={() => setReading(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setReading(false); }}>
-        {item && <div key={item.id} className={styles.page} data-direction={direction < 0 ? "back" : "forward"}>
-          <div className={styles.copy}>
-            <div className={styles.copyHeading}>
-              <p className={styles.subject}><span className={styles.number}>{String(page + 1).padStart(2, "0")}</span>{item.subject}<span>{item.format ?? "실제 답변 캡처"}</span></p>
-              <h3>{titleLead}{titleRest.length > 0 && <>,<br /><span>{titleRest.join(", ")}</span></>}</h3>
-            </div>
-            <div className={styles.copyBody}>
-              <blockquote>{item.question}</blockquote>
-              <p className={styles.caption} data-learning-takeaway>{item.caption}</p>
-            </div>
-            <div className={styles.copyMeta}>
-              <p className={styles.course}>{item.course}<span>{item.unit}</span></p>
-              {item.attribution && <p className={styles.credit}><a href={item.attribution.sourceUrl} target="_blank" rel="noreferrer">{item.attribution.artist} · 작품·사진 출처</a><br /><a href={item.attribution.licenseUrl || item.attribution.sourceUrl} target="_blank" rel="noreferrer">{item.attribution.license}</a></p>}
-            </div>
+      <div className={styles.viewport} role="group" aria-roledescription="캐러셀" aria-label="과목별 학습 예시"
+        onMouseMove={() => setHovering(true)} onMouseLeave={() => setHovering(false)}
+        onFocusCapture={() => setPaused(true)}>
+        <div key={item.id} className={styles.page} data-direction={direction < 0 ? "back" : "forward"}>
+          <div className={styles.copy} aria-live={paused || reducedMotion ? "polite" : "off"}>
+            <p className={styles.course}>{item.course} · {item.unit.split(" / ")[0]}</p>
+            <h3>{item.title[0]}<br /><span>{item.title[1]}</span></h3>
+            <p className={styles.caption} data-learning-takeaway>{item.takeaway}</p>
+            <p className={styles.cue}>{item.cue}</p>
           </div>
-          <div className={styles.imageStage} style={{ "--image-ratio": item.image.width / item.image.height } as CSSProperties}>
-          <DeviceFrame label={`LearnCraft · ${item.subject} · ${item.format ?? "실제 답변 캡처"}`} className={styles.mediaFrame}>
-          <button ref={imageButtonRef} type="button" className={styles.image} onClick={openImage} aria-label={`${item.label} 원본 크게 보기`}>
-            <Image src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} sizes="(max-width: 767px) 92vw, 65vw" unoptimized loading="eager" onLoad={() => setLoadedItem(item.id)} />
-            <span className={styles.zoom}><ZoomIn size={16} aria-hidden="true" /><span>크게 보기</span></span>
+          <button ref={imageButtonRef} type="button" className={styles.image} onClick={openImage} aria-label={`${item.subject} 실제 질문과 원본 자료 보기`}>
+            {item.diagram ? <LessonDiagram name={item.diagram} /> :
+              failedItem === item.id ? <span>{item.image.alt}</span> :
+              <Image src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} unoptimized loading="eager"
+                onLoad={() => setLoadedItem(item.id)} onError={() => setFailedItem(item.id)} />}
+            <span className={styles.zoom}><ZoomIn size={16} aria-hidden="true" />원본 보기</span>
           </button>
-          </DeviceFrame>
-          </div>
-        </div>}
-      </div>
-      <div className={styles.controls}>
-        <p className={styles.count} aria-live={paused || reading || reducedMotion ? "polite" : "off"} aria-atomic="true"><strong>{String(page + 1).padStart(2, "0")}</strong><span>/ {String(items.length).padStart(2, "0")}</span><span>{item.subject} · {item.format}</span></p>
-        <div className={styles.arrows} role="group" aria-label="시각 자료 넘기기">
-          {!reducedMotion && <button type="button" className={styles.autoplay} onClick={() => setPaused(current => !current)} aria-label={paused ? "자동 전환 시작" : "자동 전환 멈추기"}>{paused ? <Play size={15} /> : <Pause size={15} />}</button>}
-          <button type="button" onClick={() => changePage(-1)} aria-label="이전 시각 자료"><ArrowLeft size={20} /></button><button type="button" onClick={() => changePage(1)} aria-label="다음 시각 자료"><ArrowRight size={20} /></button>
         </div>
       </div>
-      <p className={styles.note}>실제 LearnCraft 응답에서 캡처했어요. 질문과 단원에 따라 답변과 그림은 달라질 수 있어요.</p>
+      <div className={styles.note}>
+        <p>실제 LearnCraft 답변을 바탕으로 질문과 설명을 다듬었어요.{item.diagram && " 그림은 이해를 돕기 위해 다시 그렸어요."}</p>
+        {item.attribution && <a href={item.attribution.sourceUrl} target="_blank" rel="noreferrer">{item.attribution.artist} · {item.attribution.license}</a>}
+      </div>
     </div>
     <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="visual-dialog-title" onClick={event => { if (event.target === event.currentTarget) dialogRef.current?.close(); }} onClose={() => { setSelected(null); imageButtonRef.current?.focus({ preventScroll: true }); }}>
       {selected && <div className={styles.dialogContent}>

@@ -5,8 +5,8 @@ import Image from "next/image";
 import styles from "./landing.module.css";
 
 const items = [
-  { id: "how-it-works", label: "공부하는 방법", icon: "study", iconSize: 32 },
   { id: "visuals", label: "눈으로 이해하기", icon: "visuals", iconSize: 28 },
+  { id: "how-it-works", label: "공부하는 방법", icon: "study", iconSize: 32 },
   { id: "getting-started", label: "처음이라면", icon: "start", iconSize: 26 },
 ];
 
