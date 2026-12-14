@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpenText, Plus } from "lucide-react";
+import { ArrowRight, BookOpenText, Plus } from "lucide-react";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 import { ClosingInvitation } from "./closing-invitation";
@@ -37,7 +37,7 @@ export function StudentLanding() {
         <div className={cn(styles.shell, styles.headerInner)}>
           <Logo />
           <LandingNavigation />
-          <Link href="/login" className={styles.headerLogin}>로그인 <ArrowUpRight size={14} aria-hidden="true" /></Link>
+          <Link href="/login" className={styles.headerLogin}>로그인 <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <ScrollProgressBar />
       </header>
