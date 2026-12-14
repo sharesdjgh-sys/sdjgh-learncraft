@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -96,19 +96,21 @@ function StepText({ index }: { index: number }) {
   );
 }
 
-function StepMedia({ step, active, mobile = false }: { step: Step; active: boolean; mobile?: boolean }) {
+function StepMedia({ step, active, mobile = false, onEnded }: {
+  step: Step; active: boolean; mobile?: boolean; onEnded?: () => void;
+}) {
   return (
     <figure className={styles.stepFigure}>
       {mobile ? (
         step.phoneVideo ? (
           <DeviceFrame variant="phone" className="mx-auto max-w-[340px]">
-            <AppVideo video={step.phoneVideo} active={active} />
+            <AppVideo video={step.phoneVideo} active={active} onEnded={onEnded} />
           </DeviceFrame>
         ) : <AppScreen shot={graphShot} sizes="92vw" />
       ) : (
         <DeviceFrame label={step.video?.label ?? graphShot.label} className={styles.stageFrame}>
           <div className={styles.stageBox}>
-            {step.video ? <AppVideo video={step.video} active={active} className="h-full w-full" /> :
+            {step.video ? <AppVideo video={step.video} active={active} onEnded={onEnded} className="h-full w-full" /> :
               <Image src={graphShot.src} alt={graphShot.alt} fill sizes="(max-width: 1023px) 90vw, 60vw" className="object-contain p-[4%]" />}
           </div>
         </DeviceFrame>
@@ -182,11 +184,46 @@ function PinnedStory() {
   );
 }
 
+const graphReadingTime = 6000;
+
 function CompactStory() {
+  const storyRef = useRef<HTMLDivElement>(null);
   const [current, setCurrent] = useState(0);
+  const [autoAdvance, setAutoAdvance] = useState(false);
   const step = steps[current];
+  const advance = useCallback(() => {
+    setCurrent(index => (index + 1) % steps.length);
+  }, []);
+
+  useEffect(() => {
+    const story = storyRef.current;
+    if (!story) return;
+    const mobile = window.matchMedia("(max-width: 1023px) and (prefers-reduced-motion: no-preference)");
+    let inView = false;
+    const sync = () => setAutoAdvance(mobile.matches && inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= .4;
+      sync();
+    }, { threshold: [0, .4] });
+    observer.observe(story);
+    mobile.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      mobile.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  // The graph is the only step without a recording to signal completion.
+  useEffect(() => {
+    if (!autoAdvance || step.video || step.phoneVideo) return;
+    const timer = window.setTimeout(advance, graphReadingTime);
+    return () => window.clearTimeout(timer);
+  }, [autoAdvance, step, advance]);
+
   return (
-    <div className={cn(styles.shell, styles.compactStory)}>
+    <div ref={storyRef} className={cn(styles.shell, styles.compactStory)}>
       <nav aria-label="학습 단계 선택">
         {steps.map((entry, index) => (
           <button key={entry.key} type="button" aria-current={current === index ? "step" : undefined}
@@ -195,13 +232,13 @@ function CompactStory() {
           </button>
         ))}
       </nav>
-      <article key={step.key} className={styles.compactStep} aria-live="polite">
+      <article key={step.key} className={styles.compactStep} aria-live={autoAdvance ? "off" : "polite"}>
         <div>
           <h3 className={styles.storyTitle}>{step.title[0]}<br /><span>{step.title[1]}</span></h3>
           <p className={styles.stepBody}>{step.summary}</p>
         </div>
-        <div className="sm:hidden"><StepMedia step={step} active mobile /></div>
-        <div className="hidden sm:block"><StepMedia step={step} active /></div>
+        <div className="sm:hidden"><StepMedia step={step} active mobile onEnded={autoAdvance ? advance : undefined} /></div>
+        <div className="hidden sm:block"><StepMedia step={step} active onEnded={autoAdvance ? advance : undefined} /></div>
       </article>
     </div>
   );

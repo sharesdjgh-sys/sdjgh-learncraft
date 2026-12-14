@@ -7,8 +7,9 @@ import type { LandingVideo } from "./landing-data";
 import styles from "./landing.module.css";
 
 /** Visible, active recordings autoplay; playback controls are opt-in. */
-export function AppVideo({ video, active = true, showControls = false, className, style }: {
+export function AppVideo({ video, active = true, showControls = false, className, style, onEnded }: {
   video: LandingVideo; active?: boolean; showControls?: boolean; className?: string; style?: CSSProperties;
+  onEnded?: () => void;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const visible = useRef(false);
@@ -74,7 +75,8 @@ export function AppVideo({ video, active = true, showControls = false, className
   return (
     <div className={cn(styles.videoShell, className)} style={style}>
       <video ref={ref} src={video.src} poster={video.poster} width={video.width} height={video.height}
-        muted loop playsInline preload="none" aria-label={video.description}
+        muted loop={!onEnded} playsInline preload="none" aria-label={video.description}
+        onEnded={onEnded}
         className={styles.videoElement}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setFailed(true)} />
       {failed ? <p className={styles.videoFallback}>화면 이미지로 확인해 주세요.</p> : showControls && (
