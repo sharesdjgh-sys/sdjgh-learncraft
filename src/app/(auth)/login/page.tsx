@@ -9,10 +9,23 @@ import {
   isLocalAdminLoginAvailable,
 } from "@/lib/auth";
 import { LoginForm } from "./login-form";
+import { LoginIntroLink } from "./login-intro-link";
 import { SmartCampusSso } from "@/components/auth/smart-campus-sso";
 
 export const metadata = { title: "로그인" };
 export const dynamic = "force-dynamic";
+
+function LoginBrand() {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-col items-start gap-3 sm:gap-4 lg:gap-5">
+        <Logo className="max-[440px]:[&>span]:aspect-[40/9] max-[440px]:[&>span]:h-auto max-[440px]:[&>span]:w-[40vw]" />
+        <p className="flex items-center gap-2 text-xs font-extrabold tracking-[.12em] text-brand max-[420px]:text-[.65rem] max-[420px]:tracking-[.07em] max-[360px]:text-[.57rem]"><span className="h-px w-5 bg-brand/50 max-[420px]:hidden" /> LEARNCRAFT SCHOOL</p>
+      </div>
+      <LoginIntroLink />
+    </div>
+  );
+}
 
 export default async function LoginPage() {
   const session = await getSession();
@@ -24,10 +37,7 @@ export default async function LoginPage() {
         <section className="login-story relative hidden min-h-[700px] flex-col justify-between overflow-hidden border-r border-line p-12 lg:flex">
           <div className="login-story-mark" aria-hidden="true"><Route size={190} /></div>
           <div>
-            <div className="flex flex-col items-start gap-5">
-              <Logo />
-              <p className="flex items-center gap-2 text-[.74rem] font-extrabold tracking-[.14em] text-brand"><span className="h-px w-5 bg-brand/50" /> LEARNCRAFT SCHOOL</p>
-            </div>
+            <LoginBrand />
             <h1 className="font-learning mt-7 text-[2.55rem] font-bold leading-[1.38] tracking-[-0.055em] text-ink text-balance">
               교육과정을 따라,<br />질문으로 이해를 넓혀요
             </h1>
@@ -44,12 +54,8 @@ export default async function LoginPage() {
 
         <section className="login-form-panel min-h-[calc(100dvh-2.5rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] min-w-0 px-5 py-7 sm:min-h-0 sm:px-10 sm:py-11 lg:flex lg:min-h-[700px] lg:items-center lg:px-14">
           <div className="mx-auto w-full min-w-0 max-w-[31rem]">
-            <div className="flex flex-col items-start gap-5 lg:hidden">
-              <Logo />
-              <p className="flex items-center gap-2 text-[.75rem] font-extrabold tracking-[.12em] text-brand"><span className="h-px w-5 bg-brand/50" /> LEARNCRAFT SCHOOL</p>
-            </div>
-
-            <p className="hidden items-center gap-2 text-[.75rem] font-extrabold tracking-[.12em] text-brand lg:flex"><span className="h-px w-5 bg-brand/50" /> LEARNCRAFT SCHOOL</p>
+            <div className="lg:hidden"><LoginBrand /></div>
+            <p className="hidden items-center gap-2 text-xs font-extrabold tracking-[.12em] text-brand lg:flex"><span className="h-px w-5 bg-brand/50" /> LEARNCRAFT SCHOOL</p>
             <h2 className="font-learning mt-6 text-[2rem] font-bold tracking-[-0.045em] text-ink sm:text-[2.3rem] lg:mt-4">학습 공간에 로그인</h2>
             <p className="mt-2 max-w-[28rem] text-[.9rem] leading-6 text-ink-3">학교에서 받은 학번 또는 아이디와 비밀번호를 입력해 주세요. 학생·선생님·관리자 계정 모두 같은 방식으로 로그인합니다.</p>
 

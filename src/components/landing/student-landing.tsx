@@ -28,22 +28,22 @@ const questions = [
   { title: "좋은 설명을 다시 보려면요?", lead: "답변의 ‘북마크’를 눌러 저장해 두세요.", body: "학습 북마크에서 과목·단원별로 다시 찾을 수 있어요. 시험 전에는 저장한 설명을 꺼내 보며 복습해 보세요." },
 ];
 
-export function StudentLanding() {
+export function StudentLanding({ isPreview }: { isPreview: boolean }) {
   return (
     <div data-landing-page className={cn(styles.page, "min-h-dvh")}>
       <LandingScrollSnap />
       <a href="#main" className={styles.skipLink}>본문으로 건너뛰기</a>
       <header className={styles.header}>
         <div className={cn(styles.shell, styles.headerInner)}>
-          <Logo />
+          <Logo href={isPreview ? "#main" : "/"} />
           <LandingNavigation />
-          <Link href="/login" className={styles.headerLogin}>로그인 <ArrowRight size={17} aria-hidden="true" /></Link>
+          <Link href="/login" prefetch={false} className={styles.headerLogin}>로그인 <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <ScrollProgressBar />
       </header>
 
       <main id="main" className={styles.main}>
-        <Hero />
+        <Hero isPreview={isPreview} />
 
         <ScrollIntroText lines={manifestoLines} />
 
@@ -69,7 +69,7 @@ export function StudentLanding() {
             <p className={styles.eyebrow}>LearnCraft가 처음이라면</p>
             <h2 id="start-title" className={styles.sectionTitle}>어디서부터 <br className="hidden sm:block" /><span className={styles.accentText}>시작하면 될까요?</span></h2>
             <p className={styles.startHint}>학교에서 안내받은 학번 또는 아이디로 로그인하고,<br className="hidden xl:block" /> 오늘 공부할 단원을 골라 보세요.</p>
-            <Link href="/login" className={cn(styles.textLink, styles.startLink)}>로그인하고 시작하기 <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link href="/login" prefetch={false} className={cn(styles.textLink, styles.startLink)}>로그인하고 시작하기 <ArrowRight size={18} aria-hidden="true" /></Link>
           </Reveal>
           <Reveal className={styles.faqList} delay={100}>
             {questions.map(({ title, lead, body }, index) => (

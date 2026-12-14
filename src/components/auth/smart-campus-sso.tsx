@@ -24,7 +24,9 @@ export function SmartCampusSso() {
 
     let parentOrigin: string;
     try {
-      parentOrigin = new URL(document.referrer).origin;
+      // A full navigation from the preview to /login makes the referrer LearnCraft
+      // itself. Use the browser-reported immediate parent when available.
+      parentOrigin = window.location.ancestorOrigins?.[0] ?? new URL(document.referrer).origin;
     } catch {
       return;
     }

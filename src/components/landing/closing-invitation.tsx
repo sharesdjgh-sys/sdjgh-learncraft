@@ -14,7 +14,7 @@ export function ClosingInvitation() {
           <p className={styles.eyebrow}>LearnCraft와 함께</p>
           <h2 id="finale-title" className={styles.title}>내 수준에서 시작해,<br /><span>내 말로<svg viewBox="0 0 180 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q74 1 175 7Q119 8 87 15" /></svg></span> 설명할 수 있도록.</h2>
           <p className={styles.description}>내일 배울 단원도, 오늘 헷갈린 문제도.<br />내 교과서에 맞춘 AI 튜터와 함께 공부해요.</p>
-          <Link href="/login" className={styles.cta}>맞춤 학습 시작하기 <ArrowUpRight size={22} aria-hidden="true" /></Link>
+          <Link href="/login" prefetch={false} className={styles.cta}>맞춤 학습 시작하기 <ArrowUpRight size={22} aria-hidden="true" /></Link>
         </div>
         <div className={styles.brand}>
           <AppVideo showControls={false} className={styles.film} video={{ src: "/images/learncraft-logo-animation.mp4", poster: "/images/learncraft-logo-animation-poster.webp", width: 1280, height: 720, label: "LearnCraft", description: "움직이는 LearnCraft 연필과 노트 로고" }} />

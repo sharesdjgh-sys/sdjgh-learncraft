@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-export function Logo({ compact = false, className }: { compact?: boolean; className?: string }) {
+export function Logo({ compact = false, className, href = "/" }: { compact?: boolean; className?: string; href?: "/" | "#main" }) {
   return (
-    <Link href="/" className={cn("inline-flex shrink-0 items-center rounded-lg", className)} aria-label="LearnCraft 홈">
+    <Link href={href} className={cn("inline-flex shrink-0 items-center rounded-lg", className)} aria-label="LearnCraft 홈">
       {compact ? (
         <span className="font-learning relative grid size-8 place-items-center rounded-[10px] border border-line bg-surface text-sm font-bold text-brand-dark shadow-[var(--lift-1)]" aria-hidden="true">
           L

@@ -17,9 +17,10 @@ export default async function HomePage({
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
   const { preview } = await searchParams;
-  if (preview !== "1" && preview !== "true") {
+  const isPreview = preview === "1" || preview === "true";
+  if (!isPreview) {
     const user = await getSession();
     if (user) redirect(homeForRole(user.role));
   }
-  return <StudentLanding />;
+  return <StudentLanding isPreview={isPreview} />;
 }

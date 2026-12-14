@@ -16,7 +16,7 @@ const OriginalAnswer = dynamic(() => import("@/components/ui/markdown").then(mod
   loading: () => <p>답변을 불러오고 있어요.</p>,
 });
 
-export function Hero() {
+export function Hero({ isPreview }: { isPreview: boolean }) {
   const [mobileAnswer, setMobileAnswer] = useState<"general" | "learncraft">("learncraft");
   const [originalOpen, setOriginalOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -61,7 +61,8 @@ export function Hero() {
           </h1>
           <p className={styles.description}>작품 속 상황을 따라가며,<br /><strong>낯선 개념을 내 말로 이해해요.</strong></p>
           <a href="#why-learncraft" className={styles.storyLink}>어떤 차이가 있는지 살펴보세요<span><ArrowDown size={19} aria-hidden="true" /></span></a>
-          <div className={styles.ssoSlot}><SmartCampusSso /></div>
+          {/* Preview must not announce readiness or accept tokens before a login link is chosen. */}
+          {!isPreview && <div className={styles.ssoSlot}><SmartCampusSso /></div>}
         </div>
         <figure className={styles.comparisonScene} aria-label="같은 국어 질문에 대한 일반 AI와 LearnCraft의 실제 답변 발췌">
           <div className={styles.question}>

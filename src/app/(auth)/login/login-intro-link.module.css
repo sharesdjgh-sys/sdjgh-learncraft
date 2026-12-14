@@ -1,0 +1,52 @@
+.link {
+  --intro-cycle: 4.8s;
+  display: grid;
+  flex: none;
+  place-items: center;
+  gap: 5px;
+  margin-left: auto;
+  border-radius: 12px;
+  color: #5233b0;
+  font-size: .9375rem;
+  line-height: 1.35;
+  font-weight: 750;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+
+.link:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+
+@media (max-width: 440px) {
+  .link { font-size: clamp(.8rem, 3.6vw, .875rem); }
+  .link img { width: 44px; height: 44px; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .link img {
+    transform-origin: 50% 78%;
+    animation: bulbNudge var(--intro-cycle) ease-in-out infinite;
+  }
+
+  @supports (background-clip: text) or (-webkit-background-clip: text) {
+    .link span {
+      background: linear-gradient(108deg, #4d2eaf 37%, #7347da 45%, #a984f8 50%, #7347da 55%, #4d2eaf 63%);
+      background-size: 260% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShine var(--intro-cycle) linear infinite;
+    }
+  }
+}
+
+/* Keep the label still between passes. */
+@keyframes textShine {
+  0%, 7% { background-position: 100% 0; }
+  41%, 100% { background-position: 0 0; }
+}
+
+@keyframes bulbNudge {
+  0%, 5%, 24%, 100% { transform: none; }
+  12% { transform: translateY(-2px) rotate(-6deg); }
+  18% { transform: translateY(-1px) rotate(2deg); }
+}
